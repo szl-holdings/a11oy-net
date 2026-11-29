@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import pathlib
@@ -58,6 +59,7 @@ PUBLIC_PROOF_ROUTES = (
     ("/record/", "text/html", "RECORD · a11oy proof registry"),
     ("/diligence/", "text/html", "a11oy Diligence Room"),
     ("/diagrams/", "text/html", "Evidence diagrams · A11oy Proof"),
+    ("/estate/hf-current.json", "application/json", "canonical_membership_source"),
 )
 MAX_PUBLIC_PROOF_BYTES = 2 * 1024 * 1024
 
@@ -588,23 +590,34 @@ def probe_headers(
     }
 
 
+PUBLIC_INVENTORY_PATHS = frozenset({
+    "/public-inventory.json",
+    "/estate/hf-current.json",
+})
+
+
 def probe_public_proof_routes(
     *,
     opener: Callable[..., Any] | None = None,
+    source_root: pathlib.Path | None = None,
 ) -> dict[str, Any]:
-    """Read five exact public GET routes without auth, redirects or payments.
+    """Read seven canonical public GET routes and compare both inventories to source.
 
     A 200 with the wrong media type, marker or truncated JSON is not a PASS.
     Status, media type and fixed error codes are emitted; upstream bodies,
     arbitrary response headers and exception text never enter the receipt.
     """
     opener = opener or open_no_redirect
+    if source_root is None:
+        source_root = pathlib.Path(__file__).resolve().parents[1]
     results: list[dict[str, Any]] = []
     errors: list[str] = []
     for path, media_type, marker in PUBLIC_PROOF_ROUTES:
         url = f"{SURFACE}{path}"
         code = "PASS"
         status: int | None = None
+        expected_sha256: str | None = None
+        actual_sha256: str | None = None
         request = urllib.request.Request(
             url,
             headers={
@@ -641,6 +654,20 @@ def probe_public_proof_routes(
                                     code = "INVALID_PUBLIC_DOCUMENT"
                             elif marker.casefold() not in rendered.casefold():
                                 code = "MISSING_PUBLIC_HTML_MARKER"
+                            if code == "PASS" and path in PUBLIC_INVENTORY_PATHS:
+                                actual_sha256 = hashlib.sha256(body).hexdigest()
+                                try:
+                                    expected_body = (
+                                        source_root / path.lstrip("/")
+                                    ).read_bytes()
+                                except OSError:
+                                    code = "LOCAL_SOURCE_UNAVAILABLE"
+                                else:
+                                    expected_sha256 = hashlib.sha256(
+                                        expected_body
+                                    ).hexdigest()
+                                    if actual_sha256 != expected_sha256:
+                                        code = "INVENTORY_SHA256_MISMATCH"
                         except (UnicodeError, ValueError, ProbeError):
                             code = "INVALID_PUBLIC_DOCUMENT"
         except urllib.error.HTTPError as exc:
@@ -658,12 +685,16 @@ def probe_public_proof_routes(
             code = "TRANSPORT_UNAVAILABLE"
         if code != "PASS":
             errors.append(f"{path}: {code}")
-        results.append({
+        result: dict[str, Any] = {
             "path": path,
             "http_status": status,
             "status": "PASS" if code == "PASS" else "FAIL",
             "code": code,
-        })
+        }
+        if path in PUBLIC_INVENTORY_PATHS:
+            result["expected_sha256"] = expected_sha256
+            result["actual_sha256"] = actual_sha256
+        results.append(result)
     return {
         "status": "PASS" if not errors else "FAIL",
         "paths_checked": len(results),
@@ -671,8 +702,8 @@ def probe_public_proof_routes(
         "errors": errors,
         "meaning": (
             "Anonymous exact-origin GET reachability and bounded document-shape "
-            "validation for six published proof routes; not a paid settlement, "
-            "browser-universal availability, or application-readiness claim."
+            "validation for seven published proof routes. The full and compact "
+            "inventory bodies must match the exact checked-out release bytes."
         ),
     }
 
