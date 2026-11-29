@@ -115,6 +115,7 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Create signed refresh branch and propose PR
+        id: propose
         if: steps.generate.outputs.changed == 'true' && env.OPEN_PR == 'true'
         shell: bash
         env:
@@ -156,6 +157,7 @@ jobs:
           if pr_url="$(gh pr create --base main --head "${branch}" \
               --title "chore(hf-inventory): regenerate public Hub inventory (${OBSERVED_AT})" \
               --body "${body}" 2> "${RUNNER_TEMP}/pr.err")"; then
+            echo "pr_url=${pr_url}" >> "${GITHUB_OUTPUT}"
             echo "::notice title=Refresh PR opened::${pr_url} (${TOKEN_KIND})"
             echo "Refresh PR: ${pr_url}" >> "${GITHUB_STEP_SUMMARY}"
             if [ "${TOKEN_KIND}" = "github-token" ]; then
@@ -175,3 +177,10 @@ jobs:
               echo "Open the PR: ${compare}"
             } >> "${GITHUB_STEP_SUMMARY}"
           fi
+
+      - name: Check validation and review handoff
+        if: always() && steps.generate.outputs.changed == 'true'
+        env:
+          VALIDATORS: ${{ steps.validate.outputs.status }}
+          PR_URL: ${{ steps.propose.outputs.pr_url }}
+        run: python3 scripts/check_hf_refresh_outcome.py

@@ -38,7 +38,6 @@ class EvidenceBindingsTest(unittest.TestCase):
             self.copy_contracts(root)
             cases = (
                 ("estate/hf-current.json", ("evidence_class",)),
-                ("models.json", ("models", 0, "bench", "evidence_class")),
                 ("models.json", ("local_nexus_kernel", "tests", "evidence_class")),
                 ("spaces.json", ("hub_presence", "evidence_class")),
                 ("pypi-provenance-2026-10-01.json", ("evidence_class",)),
@@ -56,6 +55,16 @@ class EvidenceBindingsTest(unittest.TestCase):
                 with self.subTest(name=name, keys=keys):
                     self.assertIn(name, " ".join(validate_documents(root)))
                 target.write_text(original, encoding="utf-8")
+
+            # Public membership and ordering change. Place an explicitly unbound
+            # benchmark in the copied fixture even when every real benchmark is absent.
+            models = root / "models.json"
+            original = models.read_text(encoding="utf-8")
+            model_fixture = json.loads(original)
+            model_fixture["models"].append({"id": "fixture", "bench": {"evidence_class": "MEASURED"}})
+            models.write_text(json.dumps(model_fixture), encoding="utf-8")
+            self.assertIn(".bench: evidence_uri is required", " ".join(validate_documents(root)))
+            models.write_text(original, encoding="utf-8")
 
             spaces = root / "spaces.json"
             record = json.loads(spaces.read_text(encoding="utf-8"))
