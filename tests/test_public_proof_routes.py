@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import http.client
 import pathlib
 import sys
+import tempfile
 import unittest
 import urllib.error
 from urllib.parse import urlsplit
@@ -55,7 +57,7 @@ class PublicProofReadbackTests(unittest.TestCase):
         content_type = "application/json" if path.endswith(".json") else "text/html"
         return Response(request.full_url, data_path.read_bytes(), content_type=content_type)
 
-    def test_six_exact_public_paths_pass_using_checked_in_fixtures(self) -> None:
+    def test_seven_exact_public_paths_pass_using_checked_in_fixtures(self) -> None:
         seen = []
 
         def open_fixture(request, *, timeout):
@@ -64,12 +66,52 @@ class PublicProofReadbackTests(unittest.TestCase):
 
         result = edge.probe_public_proof_routes(opener=open_fixture)
         self.assertEqual(result["status"], "PASS")
-        self.assertEqual(result["paths_checked"], 6)
+        self.assertEqual(result["paths_checked"], 7)
         self.assertEqual(result["errors"], [])
         self.assertEqual(
             seen, [edge.SURFACE + path for path, _, _ in edge.PUBLIC_PROOF_ROUTES]
         )
         self.assertTrue(all(row["http_status"] == 200 for row in result["results"]))
+
+    def test_both_inventory_digests_match_only_for_the_published_inventory_routes(self) -> None:
+        receipt = edge.probe_public_proof_routes(opener=self.published_fixture)
+        inventories = {"/public-inventory.json", "/estate/hf-current.json"}
+        for row in receipt["results"]:
+            with self.subTest(path=row["path"]):
+                if row["path"] in inventories:
+                    expected = hashlib.sha256((ROOT / row["path"][1:]).read_bytes()).hexdigest()
+                    self.assertEqual(row["actual_sha256"], expected)
+                    self.assertEqual(row["expected_sha256"], expected)
+                else:
+                    self.assertNotIn("actual_sha256", row)
+                    self.assertNotIn("expected_sha256", row)
+
+    def test_well_formed_stale_inventories_fail_even_when_marker_is_valid(self) -> None:
+        for path in ("/public-inventory.json", "/estate/hf-current.json"):
+            with self.subTest(path=path):
+                def stale(request, *, timeout):
+                    response = self.published_fixture(request, timeout=timeout)
+                    if urlsplit(request.full_url).path == path:
+                        response.body = b'{"canonical_membership_source":{"counts":{"models":0}}}'
+                    return response
+
+                receipt = edge.probe_public_proof_routes(opener=stale)
+                rows = {row["path"]: row for row in receipt["results"]}
+                self.assertEqual(receipt["status"], "FAIL")
+                self.assertEqual(receipt["errors"], [f"{path}: INVENTORY_SHA256_MISMATCH"])
+                self.assertNotEqual(rows[path]["expected_sha256"], rows[path]["actual_sha256"])
+
+    def test_missing_local_sources_are_reported_independently_of_transport(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = edge.probe_public_proof_routes(
+                opener=self.published_fixture, source_root=pathlib.Path(directory)
+            )
+        self.assertEqual(len(receipt["errors"]), 2)
+        for row in receipt["results"]:
+            if row["path"] in edge.PUBLIC_INVENTORY_PATHS:
+                self.assertEqual(row["code"], "LOCAL_SOURCE_UNAVAILABLE")
+                self.assertIsNone(row["expected_sha256"])
+                self.assertEqual(len(row["actual_sha256"]), 64)
 
     def test_managed_challenge_refuses_without_echoing_private_headers(self) -> None:
         secret = "fixture-secret-not-for-receipt"
@@ -82,7 +124,7 @@ class PublicProofReadbackTests(unittest.TestCase):
 
         result = edge.probe_public_proof_routes(opener=challenge)
         self.assertEqual(result["status"], "FAIL")
-        self.assertEqual(len(result["errors"]), 6)
+        self.assertEqual(len(result["errors"]), 7)
         self.assertEqual(result["results"][0]["code"], "EDGE_MANAGED_CHALLENGE")
         self.assertNotIn(secret, str(result))
 
