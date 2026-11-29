@@ -1200,7 +1200,12 @@ def check() -> None:
     # the canonical public membership ledger includes the repository.
     # Holography is an A11oy product route, not an invented separate Hub Space.
     # The historical 2026-09-26 dossier record remains unmodified below.
-    assert source.count('<span class="stack-truth">REPORTED</span>') == 14
+    assert source.count('<span class="stack-truth">REPORTED</span>') == 11
+    assert source.count('<span class="stack-truth">HISTORICAL</span>') == 3
+    for label in ("SZL-Khipu-1.5B", "KHIPU-R2", "WILLAY"):
+        card = next(line for line in source.splitlines() if f"<h3>{label}</h3>" in line)
+        assert '<div class="stack-card">' in card and "HISTORICAL" in card
+        assert "href=" not in card, f"{label} is a dated record with no verified public listing"
     assert source.count('<span class="stack-truth">NOT FOUND</span>') == 0
     assert "ANATOMY V5" not in source
     assert "ANATOMY · NEURAL QUANT V7" in source

@@ -8,7 +8,7 @@
     "implementation": "static GitHub Pages JSON on the proof origin"
   },
   "reader_guide": "Every public Hub model card is classified here by scripts/generate_hf_inventory.py from the unauthenticated author listing; counts live in the hub block and in /estate/hf-current.json, never in prose. Private repositories are NOT_OBSERVED. A bench block is carried forward from the prior curated record only while its source file is still listed and the class is unchanged; otherwise it is null and remains REPORTED without the benchmark bytes. The KEEP / fold cut stays /spaces.json policy, not a Hub count. This file does not stamp OPERATIONAL or LIVE. Energy is UNAVAILABLE until RAPL/NVML is MEASURED. GPU train is UNAVAILABLE from this runtime. Evaluate kernels and adapters on a-11-oy.com; this origin only indexes the cards.",
-  "captured_at": "2026-11-02T03:46:18Z",
+  "captured_at": "2026-11-29T05:24:50Z",
   "evidence_class": "SNAPSHOT",
   "method": "Unauthenticated Hugging Face API GET /api/models?author=SZLHOLDINGS with expanded sibling file lists; class rules in scripts/generate_hf_inventory.py classify_model(). File presence only: no weight is downloaded, loaded, or evaluated.",
   "operational": false,
@@ -19,20 +19,20 @@
   "p0_joblib": "open",
   "hub": {
     "org": "SZLHOLDINGS",
-    "models": 41,
-    "datasets": 38,
-    "spaces": 40,
+    "models": 73,
+    "datasets": 173,
+    "spaces": 76,
     "kernels": 14,
     "private": "NOT_OBSERVED",
     "listing": "https://huggingface.co/SZLHOLDINGS",
     "source": "/public-inventory.json"
   },
   "counts": {
-    "TRAINED_WEIGHTS": 18,
-    "ROADMAP_EMPTY": 1,
-    "NANO_SYNTHETIC": 6,
-    "KERNEL_SOFTWARE": 4,
-    "CODE_OR_SCRIPTS": 12
+    "TRAINED_WEIGHTS": 48,
+    "ROADMAP_EMPTY": 0,
+    "NANO_SYNTHETIC": 4,
+    "KERNEL_SOFTWARE": 2,
+    "CODE_OR_SCRIPTS": 19
   },
   "classes": {
     "TRAINED_WEIGHTS": "safetensors, GGUF, or PEFT adapter bytes present",
@@ -45,37 +45,13 @@
     {
       "id": "SZLHOLDINGS/A11OY-MINI",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "llama.cpp",
-      "files": 30,
+      "pipeline": null,
+      "library": null,
+      "files": 19,
       "weights": [
-        "Modelfile.a11oy-r2.gguf",
-        "a11oy-mini-f16.gguf",
-        "a11oy-mini-q4_k_m.gguf",
-        "a11oy-mini-r2-BF16-mmproj.gguf",
-        "a11oy-mini-r2-Q4_K_M.gguf"
+        "final/adapter_model.safetensors"
       ],
-      "bench": {
-        "source": "conversion_receipt.json",
-        "evidence_class": "REPORTED"
-      },
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/KHIPU-R2",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 21,
-      "weights": [
-        "adapter_model.safetensors",
-        "model.safetensors"
-      ],
-      "bench": {
-        "source": "eval_measured.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
@@ -84,14 +60,11 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 9,
+      "files": 12,
       "weights": [
         "mini_embed.npz"
       ],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
@@ -100,14 +73,11 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 9,
+      "files": 12,
       "weights": [
         "moons.npz"
       ],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
@@ -116,52 +86,50 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 8,
+      "files": 12,
       "weights": [
         "receipt_agent.npz"
       ],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
     {
-      "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
+      "id": "SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
-      "library": "transformers",
-      "files": 20,
+      "library": "peft",
+      "files": 21,
       "weights": [
-        "adapter/adapter_model.safetensors",
-        "model.safetensors"
+        "adapter_model.safetensors"
       ],
-      "bench": {
-        "source": "eval_receipt.signed.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
     {
-      "id": "SZLHOLDINGS/SZL-Khipu-1.5B",
+      "id": "SZLHOLDINGS/SZL-Creative-1.7B",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
-      "library": "transformers",
-      "files": 36,
+      "library": "peft",
+      "files": 15,
       "weights": [
-        "adapter/adapter_model.safetensors",
-        "model.safetensors"
+        "adapter_model.safetensors"
       ],
-      "bench": {
-        "source": "eval_receipt.signed.json",
-        "evaluated_at": "2026-07-14T02:01:28Z",
-        "planValid": "11/11",
-        "groundingCorrect": "4/5",
-        "abstainCorrect": "2/6",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Doctrine-Abstain-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
       "operational": false,
       "trained": true
     },
@@ -170,7 +138,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "llama.cpp",
-      "files": 16,
+      "files": 41,
       "weights": [
         "SZL-Khipu-1.5B-F16.gguf",
         "SZL-Khipu-1.5B-Q4_K_M.gguf",
@@ -187,12 +155,168 @@
     {
       "id": "SZLHOLDINGS/SZL-Khipu-1.5B-abstain",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
-      "files": 19,
+      "files": 39,
       "weights": [
         "khipu-abstain-adapter/adapter_model.safetensors",
         "khipu-f16.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Lean-Invariants-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 21,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Math-Honesty-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 16,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Measurement-Honesty-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-MiniEmbed-0.8B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 16,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 9,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Paper-Reader-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Puzzle-Reasoner-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 16,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Quant-Research-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Qwen2.5-7B-Instruct-GGUF",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "llama.cpp",
+      "files": 3,
+      "weights": [
+        "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-ScienceQA-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 15,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Triage-0.8B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 17,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -203,44 +327,59 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 8,
+      "files": 12,
       "weights": [
         "tiny_khipu.npz"
       ],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "evidence_class": "REPORTED"
-      },
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/WILLAY",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 27,
-      "weights": [
-        "adapter-unsloth/adapter_model.safetensors",
-        "adapter_model.safetensors",
-        "model.safetensors",
-        "willay.npz"
-      ],
-      "bench": {
-        "source": "adapter-unsloth/training_receipt.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
     {
       "id": "SZLHOLDINGS/YARQA-ATTN",
-      "class": "NANO_SYNTHETIC",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 7,
+      "files": 10,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/a11oy-code-r1-candidate",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 30,
       "weights": [
-        "yarqa_attn.npz"
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/a11oy-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 23,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/a11oy-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 14,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -248,29 +387,14 @@
     },
     {
       "id": "SZLHOLDINGS/a11oy-v19-substrate",
-      "class": "CODE_OR_SCRIPTS",
+      "class": "TRAINED_WEIGHTS",
       "pipeline": null,
       "library": null,
-      "files": 53,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/brain-navigator-r2",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 18,
+      "files": 19,
       "weights": [
-        "adapter_model.safetensors",
-        "model.safetensors"
+        "final/adapter_model.safetensors"
       ],
-      "bench": {
-        "source": "eval_report.json",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": true
     },
@@ -279,7 +403,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "transformers",
-      "files": 31,
+      "files": 52,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
@@ -301,7 +425,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 26,
+      "files": 47,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
@@ -320,7 +444,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 38,
+      "files": 60,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
@@ -339,7 +463,61 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 10,
+      "files": 33,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/counsel-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 37,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/counsel-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/finance-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 37,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/finance-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -349,21 +527,35 @@
     },
     {
       "id": "SZLHOLDINGS/governed-inference-meter",
-      "class": "KERNEL_SOFTWARE",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
-      "library": "kernels",
-      "files": 26,
+      "library": null,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
       "trained": false
     },
     {
+      "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 38,
+      "weights": [
+        "adapter_model.safetensors",
+        "model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/khipu-r3",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 17,
+      "files": 41,
       "weights": [
         "adapter_model.safetensors",
         "model.safetensors"
@@ -376,11 +568,227 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/killinchu-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 37,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/killinchu-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/lyte-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 37,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/lyte-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-r4-mix1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 32,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-flagship54-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 1334,
+      "weights": [
+        "checkpoint-1000/adapter_model.safetensors",
+        "checkpoint-10000/adapter_model.safetensors",
+        "checkpoint-10250/adapter_model.safetensors",
+        "checkpoint-10500/adapter_model.safetensors",
+        "checkpoint-10750/adapter_model.safetensors",
+        "checkpoint-11000/adapter_model.safetensors",
+        "checkpoint-11250/adapter_model.safetensors",
+        "checkpoint-11500/adapter_model.safetensors",
+        "checkpoint-11750/adapter_model.safetensors",
+        "checkpoint-12000/adapter_model.safetensors",
+        "checkpoint-12250/adapter_model.safetensors",
+        "checkpoint-1250/adapter_model.safetensors",
+        "checkpoint-12500/adapter_model.safetensors",
+        "checkpoint-12750/adapter_model.safetensors",
+        "checkpoint-13000/adapter_model.safetensors",
+        "checkpoint-13250/adapter_model.safetensors",
+        "checkpoint-13500/adapter_model.safetensors",
+        "checkpoint-13750/adapter_model.safetensors",
+        "checkpoint-14000/adapter_model.safetensors",
+        "checkpoint-14250/adapter_model.safetensors",
+        "checkpoint-14500/adapter_model.safetensors",
+        "checkpoint-14750/adapter_model.safetensors",
+        "checkpoint-1500/adapter_model.safetensors",
+        "checkpoint-15000/adapter_model.safetensors",
+        "checkpoint-15250/adapter_model.safetensors",
+        "checkpoint-15500/adapter_model.safetensors",
+        "checkpoint-15750/adapter_model.safetensors",
+        "checkpoint-16000/adapter_model.safetensors",
+        "checkpoint-16250/adapter_model.safetensors",
+        "checkpoint-16500/adapter_model.safetensors",
+        "checkpoint-16750/adapter_model.safetensors",
+        "checkpoint-17000/adapter_model.safetensors",
+        "checkpoint-17250/adapter_model.safetensors",
+        "checkpoint-1750/adapter_model.safetensors",
+        "checkpoint-17500/adapter_model.safetensors",
+        "checkpoint-17750/adapter_model.safetensors",
+        "checkpoint-18000/adapter_model.safetensors",
+        "checkpoint-18250/adapter_model.safetensors",
+        "checkpoint-18500/adapter_model.safetensors",
+        "checkpoint-18750/adapter_model.safetensors",
+        "checkpoint-19000/adapter_model.safetensors",
+        "checkpoint-19250/adapter_model.safetensors",
+        "checkpoint-19500/adapter_model.safetensors",
+        "checkpoint-19750/adapter_model.safetensors",
+        "checkpoint-2000/adapter_model.safetensors",
+        "checkpoint-20000/adapter_model.safetensors",
+        "checkpoint-20250/adapter_model.safetensors",
+        "checkpoint-20500/adapter_model.safetensors",
+        "checkpoint-20750/adapter_model.safetensors",
+        "checkpoint-21000/adapter_model.safetensors",
+        "checkpoint-21250/adapter_model.safetensors",
+        "checkpoint-21500/adapter_model.safetensors",
+        "checkpoint-21750/adapter_model.safetensors",
+        "checkpoint-22000/adapter_model.safetensors",
+        "checkpoint-22250/adapter_model.safetensors",
+        "checkpoint-2250/adapter_model.safetensors",
+        "checkpoint-22500/adapter_model.safetensors",
+        "checkpoint-22750/adapter_model.safetensors",
+        "checkpoint-23000/adapter_model.safetensors",
+        "checkpoint-23250/adapter_model.safetensors",
+        "checkpoint-23500/adapter_model.safetensors",
+        "checkpoint-23750/adapter_model.safetensors",
+        "checkpoint-24000/adapter_model.safetensors",
+        "checkpoint-2414/adapter_model.safetensors",
+        "checkpoint-24250/adapter_model.safetensors",
+        "checkpoint-24500/adapter_model.safetensors",
+        "checkpoint-24750/adapter_model.safetensors",
+        "checkpoint-250/adapter_model.safetensors",
+        "checkpoint-2500/adapter_model.safetensors",
+        "checkpoint-25000/adapter_model.safetensors",
+        "checkpoint-2750/adapter_model.safetensors",
+        "checkpoint-3000/adapter_model.safetensors",
+        "checkpoint-3001/adapter_model.safetensors",
+        "checkpoint-3123/adapter_model.safetensors",
+        "checkpoint-3250/adapter_model.safetensors",
+        "checkpoint-3415/adapter_model.safetensors",
+        "checkpoint-3500/adapter_model.safetensors",
+        "checkpoint-3625/adapter_model.safetensors",
+        "checkpoint-3720/adapter_model.safetensors",
+        "checkpoint-3750/adapter_model.safetensors",
+        "checkpoint-3763/adapter_model.safetensors",
+        "checkpoint-4000/adapter_model.safetensors",
+        "checkpoint-4100/adapter_model.safetensors",
+        "checkpoint-4250/adapter_model.safetensors",
+        "checkpoint-4500/adapter_model.safetensors",
+        "checkpoint-4577/adapter_model.safetensors",
+        "checkpoint-4750/adapter_model.safetensors",
+        "checkpoint-500/adapter_model.safetensors",
+        "checkpoint-5000/adapter_model.safetensors",
+        "checkpoint-5250/adapter_model.safetensors",
+        "checkpoint-5500/adapter_model.safetensors",
+        "checkpoint-5750/adapter_model.safetensors",
+        "checkpoint-6000/adapter_model.safetensors",
+        "checkpoint-6250/adapter_model.safetensors",
+        "checkpoint-6500/adapter_model.safetensors",
+        "checkpoint-6750/adapter_model.safetensors",
+        "checkpoint-7000/adapter_model.safetensors",
+        "checkpoint-7250/adapter_model.safetensors",
+        "checkpoint-750/adapter_model.safetensors",
+        "checkpoint-7500/adapter_model.safetensors",
+        "checkpoint-7750/adapter_model.safetensors",
+        "checkpoint-8000/adapter_model.safetensors",
+        "checkpoint-8250/adapter_model.safetensors",
+        "checkpoint-8500/adapter_model.safetensors",
+        "checkpoint-8750/adapter_model.safetensors",
+        "checkpoint-9000/adapter_model.safetensors",
+        "checkpoint-9250/adapter_model.safetensors",
+        "checkpoint-9500/adapter_model.safetensors",
+        "checkpoint-9750/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/sentra-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 37,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/sentra-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/szl-block-kv",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 5,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -399,10 +807,10 @@
     },
     {
       "id": "SZLHOLDINGS/szl-energy-attest",
-      "class": "ROADMAP_EMPTY",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 3,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -424,7 +832,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 17,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -435,7 +843,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 12,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -457,51 +865,33 @@
       "class": "KERNEL_SOFTWARE",
       "pipeline": null,
       "library": "kernels",
-      "files": 61,
+      "files": 19,
       "weights": [
         "vectors.npz"
       ],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "tests": "29 passed in 2.59s",
-        "weights_trained": false,
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": false
     },
     {
       "id": "SZLHOLDINGS/szl-khipu",
-      "class": "NANO_SYNTHETIC",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": "numpy",
-      "files": 196,
-      "weights": [
-        "artifacts/mini_embed.npz",
-        "artifacts/moons.npz",
-        "artifacts/receipt_agent.npz",
-        "artifacts/tiny_khipu.npz",
-        "lambda_gate.npz"
-      ],
-      "bench": {
-        "source": "artifacts/TRAINING_RECEIPT.json",
-        "note": "kit/atelier artifacts, not a 1.5B trainer",
-        "evidence_class": "REPORTED"
-      },
+      "files": 62,
+      "weights": [],
+      "bench": null,
       "operational": false,
-      "trained": true
+      "trained": false
     },
     {
       "id": "SZLHOLDINGS/szl-khipu-kernels",
       "class": "KERNEL_SOFTWARE",
       "pipeline": null,
       "library": "kernels",
-      "files": 40,
+      "files": 10,
       "weights": [],
-      "bench": {
-        "source": "kernels/receipt_attn.py",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": false
     },
@@ -510,7 +900,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 31,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -521,7 +911,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 5,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -529,16 +919,12 @@
     },
     {
       "id": "SZLHOLDINGS/szl-nemo",
-      "class": "KERNEL_SOFTWARE",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 16,
+      "files": 10,
       "weights": [],
-      "bench": {
-        "source": "BENCH.laptop-blackwell.json",
-        "note": "P0-JOBLIB remains open. sklearn surrogate is not a LoRA.",
-        "evidence_class": "REPORTED"
-      },
+      "bench": null,
       "operational": false,
       "trained": false
     },
@@ -547,7 +933,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 11,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -569,18 +955,31 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 5,
+      "files": 10,
       "weights": [],
       "bench": null,
       "operational": false,
       "trained": false
     },
     {
+      "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 23,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 40,
+      "files": 64,
       "weights": [
         "adapter_model.safetensors",
         "salvaged-merge/model.safetensors"
@@ -594,23 +993,21 @@
     },
     {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "transformers",
-      "files": 8,
-      "weights": [
-        "model.safetensors"
-      ],
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 10,
+      "weights": [],
       "bench": null,
       "operational": false,
-      "trained": true
+      "trained": false
     },
     {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 20,
+      "files": 41,
       "weights": [
         "adapter_model.safetensors",
         "model.safetensors"
@@ -623,11 +1020,29 @@
       "trained": true
     },
     {
-      "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
+      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 10,
+      "files": 84,
+      "weights": [
+        "adapter_model.safetensors",
+        "checkpoint-100/adapter_model.safetensors",
+        "checkpoint-150/adapter_model.safetensors",
+        "checkpoint-200/adapter_model.safetensors",
+        "checkpoint-50/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 22,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -636,23 +1051,65 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 10,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
       "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 10,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/terra-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 119,
+      "files": 37,
       "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/terra-r2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 13,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/willay-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 43,
+      "weights": [
+        "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
-        "adapters/seed-011/adapter_model.safetensors",
-        "adapters/seed-023/adapter_model.safetensors",
-        "adapters/seed-037/adapter_model.safetensors",
-        "adapters/seed-053/adapter_model.safetensors",
-        "adapters/seed-071/adapter_model.safetensors",
-        "checkpoint-132/adapter_model.safetensors",
-        "checkpoint-198/adapter_model.safetensors",
-        "checkpoint-264/adapter_model.safetensors",
-        "checkpoint-396/adapter_model.safetensors",
-        "checkpoint-66/adapter_model.safetensors"
+        "model.safetensors",
+        "willay.npz"
       ],
       "bench": null,
       "operational": false,
