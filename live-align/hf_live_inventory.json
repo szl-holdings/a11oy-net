@@ -7,22 +7,22 @@
     "runtime_stage": "HUB_REPORTED_STAGE_ONLY_NOT_A_HEALTH_PROBE"
   },
   "counts": {
-    "datasets": 173,
+    "datasets": 172,
     "kernels": 14,
-    "models": 73,
+    "models": 89,
     "spaces": 76
   },
   "drift_vs_committed_snapshots": [
     {
       "field": "models",
-      "live_public": 73,
+      "live_public": 89,
       "site": 44,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
     },
     {
       "field": "datasets",
-      "live_public": 173,
+      "live_public": 172,
       "site": 38,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
@@ -36,14 +36,14 @@
     },
     {
       "field": "models",
-      "live_public": 73,
+      "live_public": 89,
       "site": 44,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
     },
     {
       "field": "datasets",
-      "live_public": 173,
+      "live_public": 172,
       "site": 30,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
@@ -85,7 +85,7 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-11-29T05:24:50Z",
+  "observed_at": "2026-12-02T05:32:06Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
@@ -121,6 +121,7 @@
     "SZLHOLDINGS/newton-trust-upgrade",
     "SZLHOLDINGS/nexus",
     "SZLHOLDINGS/oac-system-health-lab",
+    "SZLHOLDINGS/prove-it",
     "SZLHOLDINGS/puriq-markets",
     "SZLHOLDINGS/sentra",
     "SZLHOLDINGS/szl-atelier",
@@ -130,6 +131,7 @@
     "SZLHOLDINGS/szl-command-center",
     "SZLHOLDINGS/szl-command-lab",
     "SZLHOLDINGS/szl-constellation",
+    "SZLHOLDINGS/szl-cram-demo",
     "SZLHOLDINGS/szl-cyber-shield",
     "SZLHOLDINGS/szl-dream-architect",
     "SZLHOLDINGS/szl-energy-hologram",
@@ -146,6 +148,7 @@
     "SZLHOLDINGS/szl-muhu-frontier",
     "SZLHOLDINGS/szl-provenance-pitch",
     "SZLHOLDINGS/szl-receipt-constellation",
+    "SZLHOLDINGS/szl-receipts-chain",
     "SZLHOLDINGS/szl-research-council",
     "SZLHOLDINGS/szl-router-control",
     "SZLHOLDINGS/szl-science-gate-studio",
@@ -165,7 +168,6 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 73,
-    "SLEEPING": 3
+    "RUNNING": 76
   }
 }
