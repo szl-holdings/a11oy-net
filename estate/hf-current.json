@@ -14,7 +14,7 @@
       }
     ],
     "model_quality_inferred": false,
-    "observed_at": "2026-12-05T04:00:47Z",
+    "observed_at": "2026-12-05T05:18:05Z",
     "production_authorization": false,
     "retained_source_path": "/estate/canonical-hf-manifest.json",
     "runtime_readiness_inferred": false,
@@ -38,11 +38,11 @@
       "visibility": "public-only"
     },
     "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-    "source_git_blob": "8724826c878ad4531441875de9d175edde08bd5a",
+    "source_git_blob": "ae8e685a53dbcfd8dbb1c197ff074aef2b9c8e9d",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "3d78025528fae91f1f0db5abf72bb4f42ce1c29c",
-    "source_sha256": "e449df1cb3742b49e66a06ed3e1b5258755e9e5f6cbb22bfc5404f6e3de10406"
+    "source_revision": "e10354b26d33714adecdd07e32f32694cb1584bf",
+    "source_sha256": "470a83ccc08ed4d223befb93f36bee735ae55f017d835e987043bc1aeec6dc30"
   },
   "claim_boundaries": {
     "collections_and_buckets": "OUTSIDE_REPOSITORY_MEMBERSHIP_SCOPE",
@@ -117,15 +117,15 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-05T05:19:16Z",
-  "observed_date": "2026-12-05",
+  "observed_at": "2026-12-06T05:24:54Z",
+  "observed_date": "2026-12-06",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "schema": "szl.hf-current/v2",
   "source": "/public-inventory.json",
-  "source_content_sha256": "f1e63a43ccd924a25edb246191460f1ade51b0a89a4407b339fe23fb7b2c46c1",
+  "source_content_sha256": "af6d5f787de0c62fd9476ab188b0948b3a68a2be53e07c9df7b014e5dcff688b",
   "spaces_by_runtime_stage": {
-    "RUNNING": 68,
-    "SLEEPING": 9
+    "RUNNING": 71,
+    "SLEEPING": 6
   }
 }

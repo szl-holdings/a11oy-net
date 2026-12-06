@@ -88,7 +88,7 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-05T05:19:16Z",
+  "observed_at": "2026-12-06T05:24:54Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
@@ -131,9 +131,11 @@
     "SZLHOLDINGS/szl-atelier",
     "SZLHOLDINGS/szl-bench-suite",
     "SZLHOLDINGS/szl-brand-campaign",
+    "SZLHOLDINGS/szl-chief-engineer",
     "SZLHOLDINGS/szl-command-center",
     "SZLHOLDINGS/szl-command-lab",
     "SZLHOLDINGS/szl-constellation",
+    "SZLHOLDINGS/szl-cram-demo",
     "SZLHOLDINGS/szl-dream-architect",
     "SZLHOLDINGS/szl-energy-hologram",
     "SZLHOLDINGS/szl-energy-ledger",
@@ -146,6 +148,7 @@
     "SZLHOLDINGS/szl-muhu-frontier",
     "SZLHOLDINGS/szl-receipt-constellation",
     "SZLHOLDINGS/szl-receipts-chain",
+    "SZLHOLDINGS/szl-research-council",
     "SZLHOLDINGS/szl-router-control",
     "SZLHOLDINGS/szl-second-brain",
     "SZLHOLDINGS/szl-seismic-review",
@@ -163,7 +166,7 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 68,
-    "SLEEPING": 9
+    "RUNNING": 71,
+    "SLEEPING": 6
   }
 }
