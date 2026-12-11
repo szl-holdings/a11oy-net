@@ -1,10 +1,13 @@
 # Gitleaks baseline for szl-holdings/a11oy-net - CTO lap 2026-12-11 (production rail).
 # HONEST SCOPE: ALL default rules are ACTIVE ([extend] useDefault =
 # true; A/B verified on planted secrets). Suppressed matches are
-# adjudicated false positives ONLY, bound to exact paths /
-# hex-bounded regexes, re-verified by full-history scan = 0 findings.
-# Any NEW finding anywhere FAILS CI. Singular [allowlist] only
-# ([[allowlists]] parses to nothing in gitleaks v8.21.2).
+# adjudicated false positives ONLY, bound to exact paths / digest lines,
+# re-verified by full-history scan = 0 findings.
+# Any NEW finding anywhere FAILS CI.
+# LAP151V P1 FIX: condition = "AND" + regexTarget = "line" so a path in
+# `paths` can never suppress a finding on its own: the finding's line must
+# ALSO match one of the digest regexes. A real credential in an
+# allowlisted path still fails the scan.
 
 title = "SZL a11oy-net gitleaks baseline (default rules active; adjudicated false positives only)"
 
@@ -12,13 +15,14 @@ title = "SZL a11oy-net gitleaks baseline (default rules active; adjudicated fals
 useDefault = true
 
 [allowlist]
-description = "estate wire receipt artifacts (signer rollup digests) and brand-kit design-token digest manifests (asset sha256 content hashes, szl-tokens.css digest lines); never credentials"
+description = "estate wire receipt artifacts (signer rollup digests) and brand-kit design-token digest manifests; digest-shaped lines only"
+condition = "AND"
 paths = [
   '''^estate-wire-.*\.json$''',
   '''^assets/szl/SOURCE\.json$''',
   '''^assets/szl/VENDORED\.json$''',
 ]
-regexTarget = "match"
+regexTarget = "line"
 regexes = [
   '''canonical_token_source"\s*:\s*"[0-9a-f]{40}"''',
   '''szl-tokens\.css"\s*:\s*"[0-9a-f]{64}"''',
