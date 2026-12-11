@@ -12,7 +12,14 @@ title = "SZL a11oy-net gitleaks baseline (default rules active; adjudicated fals
 useDefault = true
 
 [allowlist]
-description = "estate wire receipt artifacts: signer rollup digests (hex64 digest fields) in generated audit JSONs; never credentials"
+description = "estate wire receipt artifacts (signer rollup digests) and brand-kit design-token digest manifests (asset sha256 content hashes, szl-tokens.css digest lines); never credentials"
 paths = [
   '''^estate-wire-.*\.json$''',
+  '''^assets/szl/SOURCE\.json$''',
+  '''^assets/szl/VENDORED\.json$''',
+]
+regexTarget = "match"
+regexes = [
+  '''canonical_token_source"\s*:\s*"[0-9a-f]{40}"''',
+  '''szl-tokens\.css"\s*:\s*"[0-9a-f]{64}"''',
 ]
