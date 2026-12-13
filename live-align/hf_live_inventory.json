@@ -1,7 +1,7 @@
 {
   "assets_missing_license": [
-    "dataset:SZLHOLDINGS/salad-lpb117-smoke",
-    "model:SZLHOLDINGS/szl-infra-bins"
+    "space:SZLHOLDINGS/amaru",
+    "space:SZLHOLDINGS/rosie"
   ],
   "claim_boundaries": {
     "estate_json": "HISTORICAL_NOT_MODIFIED",
@@ -10,50 +10,50 @@
     "runtime_stage": "HUB_REPORTED_STAGE_ONLY_NOT_A_HEALTH_PROBE"
   },
   "counts": {
-    "datasets": 171,
+    "datasets": 178,
     "kernels": 14,
-    "models": 91,
-    "spaces": 77
+    "models": 139,
+    "spaces": 86
   },
   "drift_vs_committed_snapshots": [
     {
       "field": "models",
-      "live_public": 91,
+      "live_public": 139,
       "site": 44,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
     },
     {
       "field": "datasets",
-      "live_public": 171,
+      "live_public": 178,
       "site": 38,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
     },
     {
       "field": "spaces_public",
-      "live_public": 77,
+      "live_public": 86,
       "site": 48,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
     },
     {
       "field": "models",
-      "live_public": 91,
+      "live_public": 139,
       "site": 44,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
     },
     {
       "field": "datasets",
-      "live_public": 171,
+      "live_public": 178,
       "site": 30,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
     },
     {
       "field": "spaces",
-      "live_public": 77,
+      "live_public": 86,
       "site": 48,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
@@ -88,7 +88,7 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-06T12:41:41Z",
+  "observed_at": "2026-12-13T05:28:31Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
@@ -96,14 +96,18 @@
     "SZLHOLDINGS/a11oy-factory",
     "SZLHOLDINGS/abstention-receipt-wall",
     "SZLHOLDINGS/agents-studio",
+    "SZLHOLDINGS/amaru",
     "SZLHOLDINGS/anatomy",
     "SZLHOLDINGS/ayllu",
+    "SZLHOLDINGS/commander-bridge",
     "SZLHOLDINGS/counsel",
     "SZLHOLDINGS/counsel-assurance",
     "SZLHOLDINGS/curation-atlas",
     "SZLHOLDINGS/david-leads",
     "SZLHOLDINGS/estate-gardener",
     "SZLHOLDINGS/estate-holo",
+    "SZLHOLDINGS/estate-ops-dashboard",
+    "SZLHOLDINGS/estate-release-heatmap",
     "SZLHOLDINGS/eternal-auditor",
     "SZLHOLDINGS/finance",
     "SZLHOLDINGS/foundation-confirmation-v2",
@@ -118,6 +122,7 @@
     "SZLHOLDINGS/khipu-proof-loom",
     "SZLHOLDINGS/khipu-yachay",
     "SZLHOLDINGS/killinchu",
+    "SZLHOLDINGS/leanproof-heatmap",
     "SZLHOLDINGS/living-anatomy",
     "SZLHOLDINGS/llm-router-live",
     "SZLHOLDINGS/lyte",
@@ -127,6 +132,7 @@
     "SZLHOLDINGS/oac-system-health-lab",
     "SZLHOLDINGS/prove-it",
     "SZLHOLDINGS/puriq-markets",
+    "SZLHOLDINGS/rosie",
     "SZLHOLDINGS/sentra",
     "SZLHOLDINGS/szl-atelier",
     "SZLHOLDINGS/szl-bench-suite",
@@ -135,19 +141,29 @@
     "SZLHOLDINGS/szl-command-center",
     "SZLHOLDINGS/szl-command-lab",
     "SZLHOLDINGS/szl-constellation",
+    "SZLHOLDINGS/szl-cosmos",
+    "SZLHOLDINGS/szl-cosmos-holo",
     "SZLHOLDINGS/szl-cram-demo",
+    "SZLHOLDINGS/szl-cyber-shield",
     "SZLHOLDINGS/szl-dream-architect",
     "SZLHOLDINGS/szl-energy-hologram",
+    "SZLHOLDINGS/szl-energy-ledger",
     "SZLHOLDINGS/szl-forge-lab",
     "SZLHOLDINGS/szl-foundation-confirmation",
     "SZLHOLDINGS/szl-frontier",
+    "SZLHOLDINGS/szl-frontier-deck",
+    "SZLHOLDINGS/szl-infra-warden",
     "SZLHOLDINGS/szl-khipu",
+    "SZLHOLDINGS/szl-marketing",
     "SZLHOLDINGS/szl-marketing-1-1",
     "SZLHOLDINGS/szl-model-inference-lab",
     "SZLHOLDINGS/szl-muhu-frontier",
+    "SZLHOLDINGS/szl-provenance-pitch",
+    "SZLHOLDINGS/szl-receipt-constellation",
     "SZLHOLDINGS/szl-receipts-chain",
     "SZLHOLDINGS/szl-research-council",
     "SZLHOLDINGS/szl-router-control",
+    "SZLHOLDINGS/szl-science-gate-studio",
     "SZLHOLDINGS/szl-second-brain",
     "SZLHOLDINGS/szl-seismic-review",
     "SZLHOLDINGS/szl-typesafe-triage",
@@ -155,6 +171,7 @@
     "SZLHOLDINGS/terra",
     "SZLHOLDINGS/terra-assurance",
     "SZLHOLDINGS/the-grid",
+    "SZLHOLDINGS/trace-receipts",
     "SZLHOLDINGS/training-ledger-explorer",
     "SZLHOLDINGS/truth-router",
     "SZLHOLDINGS/vertical-services",
@@ -164,7 +181,6 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 69,
-    "SLEEPING": 8
+    "RUNNING": 86
   }
 }
