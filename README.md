@@ -43,6 +43,10 @@ schema-valid public Hub runtime stage is only a bounded, point-in-time
 never quality. Neither proves capability, safety, uptime, or deployed
 equivalence.
 
+## Scope and data boundary
+
+`a11oy.net` is the canonical public proof/registry for a11oy, and this origin is the RECORD. The OAC release RECORD at `/oac/` is a dated, synthetic-only source/Hub/CI snapshot; its static page does not probe the current provider or handle patient data.
+
 ## Start here
 
 - **Review evidence:** open [a11oy.net](https://a11oy.net).
@@ -424,3 +428,13 @@ Apache-2.0 licensed. Copyright 2026 SZL Holdings.
 ## Aegis → Killinchu consolidation
 
 `/aegis/` remains a static historical proof route. Aegis is not a separate current product authority: it is an assurance and portfolio capability plane inside [Killinchu](https://huggingface.co/spaces/SZLHOLDINGS/killinchu). Sentra / Defend, IMMUNE, Vessels / Maritime, and Counter-UAS / Airspace are internal capability planes. Runtime readiness is never inferred from this repository or from URL reachability.
+
+
+
+## What this is NOT
+
+- Not the interactive receipt verifier: `/verify` remains at `https://a-11-oy.com/verify` and is not cloned here.
+- Not a receipt database: `/record/` is a canonical index of pointers, this repository has no receipt store, and live receipts stay on the product Space.
+- Not proof of capability, safety, uptime, or deployed equivalence: a product link proves location and remains `NOT PROBED · UNKNOWN`, while URL reachability is `REACHABLE` only and never quality.
+- Not an unbounded runtime claim: a schema-valid public Hub runtime stage is only a bounded, point-in-time `REPORTED` transport observation.
+- Not an `/investor` route: investor review is `/diligence/#investors`.
