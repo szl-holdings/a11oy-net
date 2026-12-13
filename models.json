@@ -8,7 +8,7 @@
     "implementation": "static GitHub Pages JSON on the proof origin"
   },
   "reader_guide": "Every public Hub model card is classified here by scripts/generate_hf_inventory.py from the unauthenticated author listing; counts live in the hub block and in /estate/hf-current.json, never in prose. Private repositories are NOT_OBSERVED. A bench block is carried forward from the prior curated record only while its source file is still listed and the class is unchanged; otherwise it is null and remains REPORTED without the benchmark bytes. The KEEP / fold cut stays /spaces.json policy, not a Hub count. This file does not stamp OPERATIONAL or LIVE. Energy is UNAVAILABLE until RAPL/NVML is MEASURED. GPU train is UNAVAILABLE from this runtime. Evaluate kernels and adapters on a-11-oy.com; this origin only indexes the cards.",
-  "captured_at": "2026-12-06T12:41:41Z",
+  "captured_at": "2026-12-13T05:28:31Z",
   "evidence_class": "SNAPSHOT",
   "method": "Unauthenticated Hugging Face API GET /api/models?author=SZLHOLDINGS with expanded sibling file lists; class rules in scripts/generate_hf_inventory.py classify_model(). File presence only: no weight is downloaded, loaded, or evaluated.",
   "operational": false,
@@ -19,20 +19,20 @@
   "p0_joblib": "open",
   "hub": {
     "org": "SZLHOLDINGS",
-    "models": 91,
-    "datasets": 171,
-    "spaces": 77,
+    "models": 139,
+    "datasets": 178,
+    "spaces": 86,
     "kernels": 14,
     "private": "NOT_OBSERVED",
     "listing": "https://huggingface.co/SZLHOLDINGS",
     "source": "/public-inventory.json"
   },
   "counts": {
-    "TRAINED_WEIGHTS": 63,
-    "ROADMAP_EMPTY": 0,
+    "TRAINED_WEIGHTS": 97,
+    "ROADMAP_EMPTY": 1,
     "NANO_SYNTHETIC": 4,
     "KERNEL_SOFTWARE": 2,
-    "CODE_OR_SCRIPTS": 22
+    "CODE_OR_SCRIPTS": 35
   },
   "classes": {
     "TRAINED_WEIGHTS": "safetensors, GGUF, or PEFT adapter bytes present",
@@ -47,9 +47,46 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 20,
+      "files": 22,
       "weights": [
         "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ChaskaLLM",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": "text-generation",
+      "library": "gguf",
+      "files": 15,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/KHIPU-R2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 16,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/KHIPU-R2-estate-sft-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 8,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -60,7 +97,7 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 12,
+      "files": 14,
       "weights": [
         "mini_embed.npz"
       ],
@@ -73,9 +110,22 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 12,
+      "files": 14,
       "weights": [
         "moons.npz"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/Nemotron-Mini-4B-Instruct-st",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 9,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -86,7 +136,7 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 13,
+      "files": 15,
       "weights": [
         "receipt_agent.npz"
       ],
@@ -150,11 +200,24 @@
     {
       "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
         "SZL-Forge-1.5B-ReceiptAgent-Q4_K_M.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 8,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -203,6 +266,32 @@
       "weights": [
         "khipu-abstain-adapter/adapter_model.safetensors",
         "khipu-f16.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Khipu-1.5B-estate-sft-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 8,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Khipu-1.5B-sft-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 8,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -261,6 +350,45 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 9,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 9,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 10,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
@@ -272,6 +400,17 @@
       "bench": null,
       "operational": false,
       "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v3",
+      "class": "ROADMAP_EMPTY",
+      "pipeline": null,
+      "library": null,
+      "files": 2,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
     },
     {
       "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
@@ -369,9 +508,35 @@
       "class": "NANO_SYNTHETIC",
       "pipeline": null,
       "library": "numpy",
-      "files": 13,
+      "files": 15,
       "weights": [
         "tiny_khipu.npz"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/WILLAY",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 14,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/WILLAY-estate-sft-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 8,
+      "weights": [
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -382,7 +547,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -444,7 +609,7 @@
       "id": "SZLHOLDINGS/anatomy-tutor-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
-      "library": "peft",
+      "library": null,
       "files": 11,
       "weights": [
         "final/adapter_model.safetensors"
@@ -470,7 +635,7 @@
     {
       "id": "SZLHOLDINGS/brain-navigator-r2-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -524,7 +689,7 @@
     {
       "id": "SZLHOLDINGS/chaski-5050-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -537,7 +702,7 @@
     {
       "id": "SZLHOLDINGS/chaski-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -569,7 +734,7 @@
     {
       "id": "SZLHOLDINGS/chaski-r2-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -587,6 +752,23 @@
       "files": 33,
       "weights": [
         "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "image-text-to-text",
+      "library": "transformers",
+      "files": 19,
+      "weights": [
+        "model-00001-of-00005.safetensors",
+        "model-00002-of-00005.safetensors",
+        "model-00003-of-00005.safetensors",
+        "model-00004-of-00005.safetensors",
+        "model-00005-of-00005.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -651,7 +833,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -674,7 +856,7 @@
     {
       "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -704,7 +886,7 @@
     {
       "id": "SZLHOLDINGS/khipu-r3-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -742,6 +924,19 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/kimi-estate-ops",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "gguf",
+      "files": 5,
+      "weights": [
+        "kimi-estate-ops.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/lyte-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
@@ -769,6 +964,19 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/nemotron-evolved-r1-lora",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 7,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/oac-ops-health-v2",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
@@ -782,7 +990,7 @@
     {
       "id": "SZLHOLDINGS/oac-system-health-v1",
       "class": "CODE_OR_SCRIPTS",
-      "pipeline": "tabular-classification",
+      "pipeline": null,
       "library": null,
       "files": 7,
       "weights": [],
@@ -791,10 +999,213 @@
       "trained": false
     },
     {
-      "id": "SZLHOLDINGS/salad-chaski-r4-mix1",
+      "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
+      "files": 67,
+      "weights": [
+        "checkpoint-100/adapter_model.safetensors",
+        "checkpoint-150/adapter_model.safetensors",
+        "checkpoint-200/adapter_model.safetensors",
+        "checkpoint-50/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-best-khipu-r4",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 67,
+      "weights": [
+        "checkpoint-100/adapter_model.safetensors",
+        "checkpoint-25/adapter_model.safetensors",
+        "checkpoint-50/adapter_model.safetensors",
+        "checkpoint-75/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 31,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 42,
+      "weights": [
+        "ckpt/step_175/adapter_model.safetensors",
+        "ckpt/step_262/adapter_model.safetensors",
+        "ckpt/step_87/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 32,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 23,
+      "weights": [
+        "ckpt/step_342/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r34",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35cei",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r36",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r37opc",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r38rs",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39dpo",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r40",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 39,
+      "weights": [
+        "ckpt/step_644/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-chaski-r4-mix1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
       "files": 32,
       "weights": [
         "final/adapter_model.safetensors"
@@ -926,6 +1337,195 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/salad-flagship55-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 21,
+      "weights": [
+        "checkpoint-10000/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-frontier-9b-champion-r20shrink25-lora",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 6,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-frontier-r33-challenger-lora",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 6,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-frontier-r37opc-challenger-lora",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 6,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 30,
+      "weights": [
+        "adapter_model.safetensors",
+        "checkpoint-400/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 18,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-serve-llama1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 118,
+      "weights": [
+        "checkpoint-100/adapter_model.safetensors",
+        "checkpoint-125/adapter_model.safetensors",
+        "checkpoint-150/adapter_model.safetensors",
+        "checkpoint-175/adapter_model.safetensors",
+        "checkpoint-200/adapter_model.safetensors",
+        "checkpoint-25/adapter_model.safetensors",
+        "checkpoint-50/adapter_model.safetensors",
+        "checkpoint-75/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-serve-mistral1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 46,
+      "weights": [
+        "checkpoint-105/adapter_model.safetensors",
+        "checkpoint-200/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 31,
+      "weights": [
+        "checkpoint-200/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-v1b",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 40,
+      "weights": [
+        "checkpoint-200/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 42,
+      "weights": [
+        "checkpoint-200/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-ring-v3",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 41,
+      "weights": [
+        "checkpoint-200/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/salad-x402-frontier-v1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 67,
+      "weights": [
+        "checkpoint-100/adapter_model.safetensors",
+        "checkpoint-150/adapter_model.safetensors",
+        "checkpoint-200/adapter_model.safetensors",
+        "checkpoint-50/adapter_model.safetensors",
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/sentra-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
@@ -953,11 +1553,22 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/storage-probe-public",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
       "id": "SZLHOLDINGS/szl-block-kv",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -968,7 +1579,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -979,7 +1590,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -990,7 +1601,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1001,7 +1612,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1012,7 +1623,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1034,7 +1645,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1045,7 +1656,7 @@
       "class": "KERNEL_SOFTWARE",
       "pipeline": null,
       "library": "kernels",
-      "files": 19,
+      "files": 21,
       "weights": [
         "vectors.npz"
       ],
@@ -1058,7 +1669,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": "numpy",
-      "files": 62,
+      "files": 66,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1069,7 +1680,7 @@
       "class": "KERNEL_SOFTWARE",
       "pipeline": null,
       "library": "kernels",
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1080,7 +1691,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1091,7 +1702,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1102,7 +1713,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 11,
+      "files": 13,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1113,7 +1724,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1124,7 +1735,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1135,7 +1746,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 10,
+      "files": 12,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1187,7 +1798,7 @@
     {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -1217,7 +1828,7 @@
     {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
@@ -1232,13 +1843,10 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 84,
+      "files": 51,
       "weights": [
         "adapter_model.safetensors",
-        "checkpoint-100/adapter_model.safetensors",
-        "checkpoint-150/adapter_model.safetensors",
         "checkpoint-200/adapter_model.safetensors",
-        "checkpoint-50/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1259,11 +1867,22 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/szl-specdecode",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 4,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
       "id": "SZLHOLDINGS/szl-train-puzzles-7b-v1",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": null,
-      "files": 3,
+      "files": 5,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1319,6 +1938,17 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/wave-logs",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 81,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
       "id": "SZLHOLDINGS/willay-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
@@ -1337,7 +1967,7 @@
     {
       "id": "SZLHOLDINGS/willay-r1-GGUF",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": null,
+      "pipeline": "text-generation",
       "library": null,
       "files": 3,
       "weights": [
