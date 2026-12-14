@@ -1,0 +1,14 @@
+{
+  "schema": "szl.x402-pricing-pointer/v1",
+  "protocol": "x402",
+  "statement": "a11oy.net is the proof and verification origin. It publishes no price list and this file is a pointer, never a copy.",
+  "canonical": "https://a-11-oy.com/.well-known/x402-pricing.json",
+  "canonical_schema": "szl.x402-pricing/v2",
+  "alias": {
+    "url": "https://a-11-oy.com/api/x402/pricing",
+    "state": "MERGED_NOT_DEPLOYED",
+    "note": "The product edge serves this alias to the canonical manifest. It is not advertised here until the edge deployment is proved."
+  },
+  "verification": "Fetch the canonical document and read its own source.catalog_sha256, as_of and version fields. This pointer deliberately copies no price, amount or hash, so it cannot drift from the generated manifest.",
+  "maintainer": "szl-holdings/szl-forge"
+}
