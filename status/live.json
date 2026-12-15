@@ -1,0 +1,123 @@
+{
+  "captured_at": "2026-12-15T02:47:53Z",
+  "checks": [
+    {
+      "id": "product-home",
+      "label": "a-11-oy.com /",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://a-11-oy.com/"
+    },
+    {
+      "id": "product-verify",
+      "label": "a-11-oy.com /verify",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://a-11-oy.com/verify"
+    },
+    {
+      "id": "product-liveness",
+      "label": "a-11-oy.com /healthz (process liveness)",
+      "reason": "process liveness status=ok (not a readiness claim)",
+      "state": "REACHABLE_200",
+      "url": "https://a-11-oy.com/healthz"
+    },
+    {
+      "id": "product-readiness",
+      "label": "a-11-oy.com /api/a11oy/healthz (operational readiness)",
+      "reason": "operational_readiness=NOT_READY; blocked: Energy operator, Energy provenance chain, Sovereign compute fabric, Governance / restraint, Composite inference-provenance receipt",
+      "state": "NOT_READY",
+      "url": "https://a-11-oy.com/api/a11oy/healthz"
+    },
+    {
+      "id": "khipu-ledger",
+      "label": "Khipu ledger newest receipt",
+      "reason": "newest receipt 2026-12-14T14:49Z UTC (12.0 h old; threshold 24 h)",
+      "state": "FRESH",
+      "url": "https://a-11-oy.com/api/a11oy/v1/ledger"
+    },
+    {
+      "id": "cosign-pub",
+      "label": "a-11-oy.com /cosign.pub",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://a-11-oy.com/cosign.pub"
+    },
+    {
+      "id": "proof-home",
+      "label": "a11oy.net /",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://a11oy.net/"
+    },
+    {
+      "id": "proof-record",
+      "label": "a11oy.net /record.json",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://a11oy.net/record.json"
+    },
+    {
+      "id": "space-a11oy",
+      "label": "hf.space a11oy /",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-a11oy.hf.space/"
+    },
+    {
+      "id": "space-a11oy-readyz",
+      "label": "hf.space a11oy /api/a11oy/readyz",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-a11oy.hf.space/api/a11oy/readyz"
+    },
+    {
+      "id": "space-a11oy-console",
+      "label": "hf.space a11oy /console",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-a11oy.hf.space/console"
+    },
+    {
+      "id": "space-killinchu",
+      "label": "hf.space killinchu /",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-killinchu.hf.space/"
+    },
+    {
+      "id": "space-killinchu-elite",
+      "label": "hf.space killinchu /elite",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-killinchu.hf.space/elite"
+    },
+    {
+      "id": "space-anatomy",
+      "label": "hf.space anatomy /healthz",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
+      "url": "https://szlholdings-anatomy.hf.space/healthz"
+    },
+    {
+      "id": "space-receipt-verifier",
+      "label": "hf.space governed-receipt-verifier / (linked from this origin)",
+      "reason": "HTTP 404 after 3 attempts",
+      "state": "HTTP_404",
+      "url": "https://szlholdings-governed-receipt-verifier.hf.space/"
+    }
+  ],
+  "evidence_class": "OBSERVED_SNAPSHOT",
+  "meaning": "Point-in-time observation. HTTP 200 is reachability, not a production certificate. BOT_CHALLENGED means the probe could not see the endpoint, which is not an outage verdict. Treat this capture as STALE once it is more than 24 hours old.",
+  "method": "Unauthenticated GET probes from a GitHub Actions runner; no redirects followed; 3 attempts; no credential held.",
+  "production_authorization": false,
+  "schema": "szl.a11oy.live-status/v1",
+  "summary": {
+    "attention": [
+      "product-readiness",
+      "space-receipt-verifier"
+    ],
+    "good": 13,
+    "total": 15
+  }
+}

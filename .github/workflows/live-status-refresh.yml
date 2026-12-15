@@ -1,0 +1,199 @@
+name: live-status-refresh
+
+# Regenerates the endpoint-observation panel of /status/ (status/live.json and the
+# region of status/index.html between the LIVE-STATUS markers) from live,
+# unauthenticated GET probes (scripts/generate_live_status.py). The page had not
+# been recaptured since 2026-10-03.
+#
+# - Holds no credential in the probe or generate steps; it cannot write to
+#   Hugging Face, Cloudflare, or any deploy target.
+# - Every 6 h: probe, validate, and upload the artifact (status/live.json +
+#   status/index.html). Nothing is committed.
+# - Once a day (and on manual dispatch with open_pr=true): propose the refreshed
+#   files the way hf-inventory-refresh does: a GitHub-signed commit on a
+#   bot/live-status-* branch plus a PR when the token is allowed to open one.
+#   A person reviews and squash-merges; the merge is what publishes (the existing
+#   Pages workflow deploys main). This workflow never merges and never deploys.
+# - Skips a new proposal while a previous bot/live-status-* branch or PR is still
+#   pending, so unmerged proposals do not pile up.
+# - Pull requests that touch the generator only run its offline self-test.
+#
+# Pull-request creation follows hf-inventory-refresh: the optional existing secret
+# INVENTORY_PR_TOKEN is used if present, otherwise the branch is pushed and the
+# run summary carries the compare URL.
+#
+# Restore drills are separate: pair with Qullqa (database engineer agent). This
+# workflow does not attempt one.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: "Push a bot/live-status-* branch and open a PR (false = artifact only)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - ".github/workflows/live-status-refresh.yml"
+      - "scripts/generate_live_status.py"
+      - "tests/test_generate_live_status.py"
+      - "status/live.json"
+      - "status/index.html"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-status-refresh-${{ github.event_name == 'pull_request' && github.ref || 'refresh' }}
+  cancel-in-progress: false
+
+jobs:
+  self-test:
+    name: Generator offline self-test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Offline tests and page/JSON consistency
+        run: |
+          set -euo pipefail
+          python3 tests/test_generate_live_status.py
+          python3 scripts/generate_live_status.py --check
+          python3 scripts/check_proof_surface.py
+          python3 scripts/check_links.py
+
+  refresh:
+    name: Regenerate live status
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PROPOSE: ${{ (github.event_name == 'schedule' && github.event.schedule == '47 5 * * *') || (github.event_name == 'workflow_dispatch' && inputs.open_pr) }}
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Probe live endpoints and regenerate (no credential)
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_live_status.py | tee "${RUNNER_TEMP}/generate.log"
+          captured_at="$(python3 -c 'import json;print(json.load(open("status/live.json"))["captured_at"])')"
+          echo "captured_at=${captured_at}" >> "${GITHUB_OUTPUT}"
+          {
+            echo "### live-status-refresh"
+            echo
+            echo "captured_at ${captured_at}"
+            echo
+            echo '~~~'
+            cat "${RUNNER_TEMP}/generate.log"
+            echo '~~~'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Validate the regenerated surface
+        id: validate
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=pass
+          for check in \
+            "python3 scripts/generate_live_status.py --check" \
+            "python3 tests/test_generate_live_status.py" \
+            "python3 scripts/check_proof_surface.py" \
+            "python3 scripts/check_evidence_bindings.py" \
+            "python3 scripts/check_security_headers.py" \
+            "python3 scripts/check_links.py"; do
+            if ! ${check} > "${RUNNER_TEMP}/check.log" 2>&1; then
+              status=fail
+              echo "::warning title=Validator failed on refresh::${check}"
+              tail -n 20 "${RUNNER_TEMP}/check.log"
+            fi
+          done
+          echo "status=${status}" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload the generated artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-status
+          path: |
+            status/live.json
+            status/index.html
+          retention-days: 14
+
+      - name: Propose the refresh (signed branch, PR when permitted)
+        id: propose
+        if: env.PROPOSE == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.INVENTORY_PR_TOKEN || github.token }}
+          TOKEN_KIND: ${{ secrets.INVENTORY_PR_TOKEN != '' && 'automation-token' || 'github-token' }}
+          CAPTURED_AT: ${{ steps.generate.outputs.captured_at }}
+          VALIDATORS: ${{ steps.validate.outputs.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          pending_branches="$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/bot/live-status-" --jq 'length')"
+          pending_prs="$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("bot/live-status-"))] | length')"
+          if [ "${pending_branches}" != "0" ] || [ "${pending_prs}" != "0" ]; then
+            echo "::notice title=Proposal skipped::a previous bot/live-status-* branch or PR is still pending (branches=${pending_branches}, prs=${pending_prs}); the artifact above is current."
+            echo "Proposal skipped: previous bot/live-status-* branch or PR still pending." >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          stamp="$(printf '%s' "${CAPTURED_AT}" | tr -d ':-')"
+          branch="bot/live-status-${stamp}"
+          base="$(git rev-parse HEAD)"
+          # main requires verified signatures: create the branch at main, then commit
+          # through GraphQL createCommitOnBranch, which GitHub signs.
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/heads/${branch}" -f sha="${base}" > /dev/null
+          python3 scripts/verified_commit_payload.py "${GITHUB_REPOSITORY}" "${branch}" "${base}" \
+            "chore(status): regenerate endpoint observations (${CAPTURED_AT})" \
+            "Generated by scripts/generate_live_status.py from unauthenticated GET probes. Run: ${RUN_URL}" \
+            > "${RUNNER_TEMP}/commit-request.json"
+          commit_url="$(gh api graphql --input "${RUNNER_TEMP}/commit-request.json" --jq '.data.createCommitOnBranch.commit.url')"
+          test -n "${commit_url}"
+          echo "::notice title=Signed refresh commit::${commit_url}"
+          body="$(cat <<EOF
+          Regenerated by [live-status-refresh](${RUN_URL}) from live unauthenticated GET probes. No credential is held; nothing outside this repository is written.
+
+          - captured_at: \`${CAPTURED_AT}\`
+          - validators on the runner: **${VALIDATORS}**
+
+          Review the diff, then squash-merge. Merging publishes through the existing Pages workflow; this workflow never merges or deploys.
+          EOF
+          )"
+          if pr_url="$(gh pr create --base main --head "${branch}" \
+              --title "chore(status): regenerate endpoint observations (${CAPTURED_AT})" \
+              --body "${body}" 2> "${RUNNER_TEMP}/pr.err")"; then
+            echo "pr_url=${pr_url}" >> "${GITHUB_OUTPUT}"
+            echo "Refresh PR: ${pr_url}" >> "${GITHUB_STEP_SUMMARY}"
+            if [ "${TOKEN_KIND}" = "github-token" ]; then
+              echo "::warning title=Required checks will not start::${pr_url} was opened with GITHUB_TOKEN; close and reopen it to run the required checks."
+            fi
+          else
+            compare="${{ github.server_url }}/${{ github.repository }}/compare/main...${branch}?expand=1"
+            cat "${RUNNER_TEMP}/pr.err" >&2 || true
+            echo "::warning title=PR creation blocked for ${TOKEN_KIND}::Branch ${branch} holds the signed refresh commit. Open it from ${compare}."
+            echo "Open the PR: ${compare}" >> "${GITHUB_STEP_SUMMARY}"
+          fi
