@@ -57,6 +57,24 @@ class Classify(unittest.TestCase):
         self.assertEqual(g.classify("ledger", resp(200, j({"receipts": []})), NOW)[0], "UNEXPECTED_BODY")
 
 
+class FutureReceipts(unittest.TestCase):
+    def test_future_dated_receipt_is_clock_skew(self):
+        far = {"receipts": [{"ts_utc": (NOW + timedelta(minutes=11)).isoformat()},
+                            {"ts_utc": (NOW - timedelta(hours=1)).isoformat()}]}
+        state, reason = g.classify("ledger", resp(200, j(far)), NOW)
+        self.assertEqual(state, "CLOCK_SKEW")
+        self.assertIn("clock skew or bad timestamp", reason)
+
+    def test_small_future_skew_is_tolerated(self):
+        near = {"receipts": [{"ts_utc": (NOW + timedelta(minutes=9)).isoformat()}]}
+        self.assertEqual(g.classify("ledger", resp(200, j(near)), NOW)[0], "FRESH")
+
+    def test_clock_skew_is_not_good(self):
+        doc = g.probe(NOW, lambda url: resp(200, j({"status": "ok", "operational_readiness": {"ready": True},
+                                                       "receipts": [{"ts_utc": "2027-06-01T00:00:00+00:00"}]})))
+        self.assertIn("khipu-ledger", doc["summary"]["attention"])
+
+
 class Render(unittest.TestCase):
     def doc(self):
         return g.probe(NOW, lambda url: resp(200, j({"status": "ok", "receipts": [{"ts_utc": NOW.isoformat()}],

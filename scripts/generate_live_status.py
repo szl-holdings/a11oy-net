@@ -26,7 +26,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +37,7 @@ END = "<!-- LIVE-STATUS:END -->"
 SCHEMA = "szl.a11oy.live-status/v1"
 UA = "a11oy-net-live-status/1 (+https://github.com/szl-holdings/a11oy-net)"
 LEDGER_MAX_AGE_HOURS = 24.0
+FUTURE_SKEW_TOLERANCE_MINUTES = 10
 ATTEMPTS = 3
 RETRY_DELAY = 5.0
 TIMEOUT = 30.0
@@ -119,7 +120,7 @@ def parse_ts(value):
 
 def classify(kind: str, resp: dict, now: datetime) -> tuple[str, str]:
     """Return (state, reason). States: REACHABLE_200, READY, NOT_READY, FRESH, STALE,
-    BOT_CHALLENGED, UNAVAILABLE, HTTP_<n>, UNEXPECTED_BODY."""
+    BOT_CHALLENGED, UNAVAILABLE, HTTP_<n>, UNEXPECTED_BODY, CLOCK_SKEW."""
     if resp.get("error"):
         return "UNAVAILABLE", "no response after %d attempts (%s)" % (resp.get("attempts", 1), resp["error"])
     status = resp.get("status")
@@ -160,6 +161,9 @@ def classify(kind: str, resp: dict, now: datetime) -> tuple[str, str]:
             return "UNEXPECTED_BODY", "no receipt with a parseable timestamp"
         newest = max(stamps)
         age = (now - newest).total_seconds() / 3600.0
+        if newest - now > timedelta(minutes=FUTURE_SKEW_TOLERANCE_MINUTES):
+            return "CLOCK_SKEW", "newest receipt %s UTC is %.1f min in the future: clock skew or bad timestamp" % (
+                newest.strftime("%Y-%m-%dT%H:%MZ"), (newest - now).total_seconds() / 60.0)
         state = "STALE" if age > LEDGER_MAX_AGE_HOURS else "FRESH"
         return state, "newest receipt %s UTC (%.1f h old; threshold %g h)" % (newest.strftime("%Y-%m-%dT%H:%MZ"), age, LEDGER_MAX_AGE_HOURS)
     return "UNEXPECTED_BODY", "unknown check kind"
