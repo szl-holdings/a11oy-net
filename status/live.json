@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-15T02:47:53Z",
+  "captured_at": "2026-12-15T05:52:58Z",
   "checks": [
     {
       "id": "product-home",
@@ -32,7 +32,7 @@
     {
       "id": "khipu-ledger",
       "label": "Khipu ledger newest receipt",
-      "reason": "newest receipt 2026-12-14T14:49Z UTC (12.0 h old; threshold 24 h)",
+      "reason": "newest receipt 2026-12-14T14:49Z UTC (15.1 h old; threshold 24 h)",
       "state": "FRESH",
       "url": "https://a-11-oy.com/api/a11oy/v1/ledger"
     },
@@ -67,8 +67,8 @@
     {
       "id": "space-a11oy-readyz",
       "label": "hf.space a11oy /api/a11oy/readyz",
-      "reason": "HTTP 200",
-      "state": "REACHABLE_200",
+      "reason": "HTTP 503 after 3 attempts",
+      "state": "HTTP_503",
       "url": "https://szlholdings-a11oy.hf.space/api/a11oy/readyz"
     },
     {
@@ -102,8 +102,8 @@
     {
       "id": "space-receipt-verifier",
       "label": "hf.space governed-receipt-verifier / (linked from this origin)",
-      "reason": "HTTP 404 after 3 attempts",
-      "state": "HTTP_404",
+      "reason": "HTTP 200",
+      "state": "REACHABLE_200",
       "url": "https://szlholdings-governed-receipt-verifier.hf.space/"
     }
   ],
@@ -115,7 +115,7 @@
   "summary": {
     "attention": [
       "product-readiness",
-      "space-receipt-verifier"
+      "space-a11oy-readyz"
     ],
     "good": 13,
     "total": 15
