@@ -2,5 +2,5 @@
 
 Proof page for the organ-bus thread.
 Live after merge: https://a11oy.net/estate/frontier-2026-09-04/
-Source: https://github.com/szl-holdings/szl-hf-frontier
+Source: `szl-holdings/szl-hf-frontier` (private repository; link removed)
 Not product. Not flagship. Winner null.
