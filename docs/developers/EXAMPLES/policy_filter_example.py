@@ -10,7 +10,6 @@ via the live MCP REST surface.
 Doctrine v11 · Apache-2.0 · Signed Yachay <yachay@szlholdings.dev>
 Co-Authored-By: Perplexity Computer Agent
 """
-import json
 import sys
 
 import requests  # pip install requests

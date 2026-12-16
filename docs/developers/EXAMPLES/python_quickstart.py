@@ -6,7 +6,6 @@ Uses the live SZL a11oy endpoints. Pure stdlib + requests.
 Doctrine v11 · Apache-2.0 · Signed Yachay <yachay@szlholdings.dev>
 Co-Authored-By: Perplexity Computer Agent
 """
-import base64
 import hashlib
 import json
 import sys

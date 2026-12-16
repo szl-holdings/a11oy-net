@@ -5,8 +5,12 @@
 > [dde99af0564c](https://github.com/szl-holdings/developers/commit/dde99af0564c965edc6a253d4004734157460810)). The old repository stays
 > available as the historical record; make changes here.
 >
-> Copied: 20 files. Not copied: repository boilerplate (.github, LICENSE, CODEOWNERS and
+> Copied: 13 files. Not copied: repository boilerplate (.github, LICENSE, CODEOWNERS and
 > similar, which a11oy-net already has at its root), and on purpose: DEPRECATED.md, which pointed at docs-site, itself now archived; this directory is the maintained copy.
+> The old static mini-site under site/ (index, reference, changelog and status pages) was not
+> copied: every page a11oy-net publishes must carry its proof shell and pass its CSP, and those
+> pages do not. The Markdown files here are the sources that site rendered; the old pages stay in
+> the developers repository history.
 > Links to the old repository's tree in the Markdown files were rewritten to point here.
 
 ---
