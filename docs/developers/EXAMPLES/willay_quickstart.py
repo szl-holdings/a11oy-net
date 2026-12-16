@@ -43,7 +43,7 @@ def _post(path: str, body: dict) -> dict:
     except urllib.error.URLError as e:
         print(f"  ⚠ Connection error: {e}")
         print("  (a11oy HF Space may be cold-starting — retry in 30s)")
-        sys.exit(1)
+        raise SystemExit(1) from e
 
 
 def _get(path: str) -> dict:
@@ -54,7 +54,7 @@ def _get(path: str) -> dict:
             return json.loads(resp.read())
     except urllib.error.URLError as e:
         print(f"  ⚠ Connection error: {e}")
-        sys.exit(1)
+        raise SystemExit(1) from e
 
 
 def section(title: str) -> None:
