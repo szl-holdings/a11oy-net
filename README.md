@@ -58,6 +58,10 @@ equivalence.
   [https://a-11-oy.com/verify](https://a-11-oy.com/verify). Do not clone that tool here.
 - **Inspect source:** begin with the
   [a11oy repository](https://github.com/szl-holdings/a11oy).
+- **Developer docs:** read [`docs/developers/`](docs/developers/README.md), the
+  maintained home of the developer guides (quickstart, API reference, SDK drop-in,
+  MCP integration, verification), consolidated 2026-12-16 from
+  [szl-holdings/developers](https://github.com/szl-holdings/developers). Edit them here.
 - **Browse public artifacts:** inspect the Hub atlas on this origin, or
   [SZLHOLDINGS on Hugging Face](https://huggingface.co/SZLHOLDINGS).
 
@@ -233,6 +237,7 @@ static-file behavior; they do not establish a deployed revision or runtime readi
 | `diligence/index.html`, `assets/diligence.css` | Investor/developer diligence paths, 90-second table, and print-safe presentation. |
 | `record/index.html`, `record.json` | Canonical RECORD index of pointers; no receipt store; links to `.com /verify`. |
 | `oac/index.html`, `oac/release.json` | Dated OAC synthetic release record; no scoring runtime, live probe, or clinical result path. |
+| `docs/developers/` | Maintained Markdown developer guides consolidated from `szl-holdings/developers`; not published as pages here. |
 | `CNAME` | GitHub Pages host is `a11oy.net`. This origin is not a product host. |
 | `atlas.json` | Fetchable Hub snapshot + GitHub inventory. |
 | `scripts/generate_hf_inventory.py`, `.github/workflows/hf-inventory-refresh.yml` | The only writer of Hub counts here: regenerates current inventory and page fields from the unauthenticated Hub API after matching all model, dataset, and Space IDs to an immutable signed A11oy manifest; the workflow reruns it daily and proposes a reviewed PR whose commit GitHub signs (`scripts/verified_commit_payload.py`). No Hugging Face token. |
