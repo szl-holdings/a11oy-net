@@ -24,7 +24,6 @@
 
 import json
 import urllib.request
-import sys
 
 BASE = "https://szlholdings-a11oy.hf.space/api/a11oy/v1/willay"
 
