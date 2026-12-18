@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-17T05:51:06Z",
+  "captured_at": "2026-12-18T05:50:34Z",
   "checks": [
     {
       "id": "product-home",
@@ -32,7 +32,7 @@
     {
       "id": "khipu-ledger",
       "label": "Khipu ledger newest receipt",
-      "reason": "newest receipt 2026-12-17T05:44Z UTC (0.1 h old; threshold 24 h)",
+      "reason": "newest receipt 2026-12-17T17:40Z UTC (12.2 h old; threshold 24 h)",
       "state": "FRESH",
       "url": "https://a-11-oy.com/api/a11oy/v1/ledger"
     },
