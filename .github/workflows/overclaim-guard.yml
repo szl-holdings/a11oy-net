@@ -21,6 +21,6 @@ permissions:
 
 jobs:
   overclaim:
-    uses: szl-holdings/.github/.github/workflows/reusable-overclaim-guard.yml@464069d945b10e51893fc749f5530b7643f23ad4
+    uses: szl-holdings/.github/.github/workflows/reusable-overclaim-guard.yml@12fd7665c0b925b636efcbecc68c21483d4fa60a
     with:
       files: "README.md index.html diligence/index.html record/index.html notes/index.html decision/index.html terra/index.html aegis/index.html puriq-markets/index.html counsel/index.html vessels/index.html ayllu/index.html ayllu/psyche/index.html khipu/index.html five-space/index.html"
