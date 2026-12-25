@@ -1356,6 +1356,31 @@ def valid_timestamp(value: str) -> bool:
     return True
 
 
+def retire_dataset_links(root: Path, previous: dict[str, Any], inventory: dict[str, Any],
+                         outputs: dict[str, str]) -> None:
+    """Keep the dated catalog intact except for links lost since the prior public listing."""
+    path = "estate/os/data.json"
+    if not (root / path).is_file():
+        return
+    prior = {row["id"] for row in previous["resources"]["datasets"]}
+    current = {row["id"] for row in inventory["resources"]["datasets"]}
+    removed = {f"https://huggingface.co/datasets/{ident}" for ident in prior - current}
+    if not removed:
+        return
+    bake = load_json(root, path)
+    stamp = inventory["observed_at"]
+    retired = []
+    for row in bake["assets"]:
+        if row["urls"].get("huggingface") in removed:
+            row["urls"]["huggingface"] = None
+            retired.append({"asset": row["id"], "field": "urls.huggingface", "retiredAt": stamp})
+    if retired:
+        history = bake["linkRetirements"]
+        history["retiredAt"] = stamp
+        history["retired"].extend(retired)
+        outputs[path] = json.dumps(bake, ensure_ascii=False, separators=(",", ":"))
+
+
 def generate(root: Path, raw: dict[str, Any], observed_at: str) -> dict[str, str]:
     """Return {relative path: new text} for every generated file."""
     if not valid_timestamp(observed_at):
@@ -1384,6 +1409,8 @@ def generate(root: Path, raw: dict[str, Any], observed_at: str) -> dict[str, str
         MODELS_PATH: dump(build_models_contract(models_prior, raw["models"], inventory), sort_keys=False),
         SPACES_PATH: dump(build_spaces_contract(spaces_prior, inventory), sort_keys=False, ensure_ascii=False),
     }
+    if committed_path.is_file():
+        retire_dataset_links(root, committed, inventory, outputs)
     for page in PAGES:
         text = (root / page).read_text(encoding="utf-8")
         outputs[page] = render_page(text, current)
