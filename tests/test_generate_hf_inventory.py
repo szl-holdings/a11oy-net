@@ -94,6 +94,32 @@ class GeneratorTest(TestCase):
     def tearDown(self) -> None:
         self.site.close()
 
+    def test_retire_only_lost_dataset_links_once_and_keep_the_bake(self) -> None:
+        self.site.run(T1)
+        previous = self.site.read(gen.INVENTORY_PATH)
+        listed = previous["resources"]["datasets"][0]["id"]
+        previous["resources"]["datasets"].append({"id": "SZLHOLDINGS/lost"})
+        previous["content_sha256"] = "0" * 64
+        (self.site.root / gen.INVENTORY_PATH).write_text(json.dumps(previous), encoding="utf-8")
+        path = "estate/os/data.json"
+        bake = {
+            "capturedAt": T1, "counts": {"datasets": 3},
+            "assets": [{"id": ident, "urls": {"huggingface": f"https://huggingface.co/datasets/{ident}"}}
+                       for ident in ("SZLHOLDINGS/lost", listed, "SZLHOLDINGS/unknown")],
+            "linkRetirements": {"source": "/estate/hf-current.json", "retiredAt": T1,
+                                "retired": [{"asset": "prior"}]},
+        }
+        (self.site.root / path).write_text(json.dumps(bake), encoding="utf-8")
+        _, changed = self.site.run(T2)
+        self.assertIn(path, changed)
+        bake["assets"][0]["urls"]["huggingface"] = None
+        bake["linkRetirements"]["retiredAt"] = T2
+        bake["linkRetirements"]["retired"].append(
+            {"asset": "SZLHOLDINGS/lost", "field": "urls.huggingface", "retiredAt": T2}
+        )
+        self.assertEqual(self.site.read(path), bake)
+        self.assertEqual(self.site.run(T2)[1], [])
+
     def test_counts_equal_the_fixture_listing(self) -> None:
         self.site.run(T1)
         inventory = self.site.read(gen.INVENTORY_PATH)
