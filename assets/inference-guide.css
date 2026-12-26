@@ -142,7 +142,7 @@ footer span { color: var(--text-sub); margin-right: auto; }
 .probe p { font-size: .94rem; }
 .probe button { padding: .75rem 1rem; border-radius: .5rem; color: var(--bg-deep); background: var(--link); }
 .probe button:hover { background: var(--link-hover); }
-.probe button:disabled { cursor: wait; opacity: .7; }
+.probe button[aria-disabled="true"] { cursor: wait; opacity: .7; }
 #observation { grid-column: 1 / -1; color: var(--link); }
 #observation:empty { display: none; }
 @media (max-width: 40rem) {

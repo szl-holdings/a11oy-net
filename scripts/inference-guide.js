@@ -26,12 +26,17 @@ function buildCheck(route, method) {
   };
 }
 
-function describeStatus({ status, allow, challenge }) {
+function describeStatus({ status, allow, challenge, cached }) {
   if (status === 402) return "Unexpected challenge status. An upstream gateway may have answered first. Stop without paying.";
   if (challenge) return "Unexpected PAYMENT-REQUIRED header on HEAD. Stop without paying.";
+  if (status === 401 || status === 403) return "Access was denied. This check cannot establish account access or entitlement.";
+  if (status === 429) return "Rate limited. Check Retry-After in the response before trying again.";
+  if (status === 503) return "Service unavailable. This does not establish why the gateway declined the check.";
+  if (status === 504) return "The gateway timed out. The route policy is unknown.";
   if (status !== 405) return "Unexpected HEAD status. Inspect the headers with curl.";
+  if (cached) return "The reply may be cached. It cannot confirm the current route policy.";
   if (allow === null) return "Allow is missing or hidden by CORS. Inspect the headers with curl.";
-  if (!allow) return "Allow differs from the proposed POST, OPTIONS policy. Inspect the headers with curl.";
+  if (!allow) return "Allow differs from the POST, OPTIONS policy. Inspect the headers with curl.";
   return "Allow: POST, OPTIONS. No challenge is visible. CORS can hide headers, so confirm with curl.";
 }
 
@@ -44,11 +49,41 @@ async function observeHead(route, signal) {
   });
   if (response.status < 100 || response.status > 599) throw new Error("No readable HTTP status");
   const allow = response.headers.get("Allow");
+  const age = response.headers.get("Age");
+  const policy = response.headers.get("Cache-Control") || "";
+  // Cache-Control is CORS-safelisted. Age can be hidden, so require the
+  // guard's explicit no-store directive even when Age is unavailable.
+  const cached = (age !== null && age.trim() !== "0") ||
+    !policy.split(",").some(token => token.trim().toLowerCase() === "no-store");
   return {
-    status: response.status,
+    status: response.status, cached,
     allow: allow === null ? null : allow.split(",").map(method => method.trim()).sort().join(",") === "OPTIONS,POST",
     challenge: response.headers.has("PAYMENT-REQUIRED")
   };
+}
+
+const LIMIT_MS = 8000;
+
+// The browser can resume a pending fetch before an overdue timer. In both
+// orders discard late observations, even if the transport ignores abort().
+async function boundedHead(route, controller, now = () => performance.now()) {
+  const started = now();
+  let timer;
+  try {
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(new Error("HEAD deadline exceeded"));
+      }, LIMIT_MS);
+    });
+    const result = await Promise.race([observeHead(route, controller.signal), deadline]);
+    const elapsed = now() - started;
+    if (elapsed >= LIMIT_MS) controller.abort();
+    if (controller.signal.aborted) throw new DOMException("HEAD cancelled", "AbortError");
+    return { ...result, elapsedMs: Math.floor(elapsed) };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function setupGuide() {
@@ -65,7 +100,7 @@ function setupGuide() {
   function clearProbe() {
     active?.abort();
     active = null;
-    probe.disabled = false;
+    probe.removeAttribute("aria-disabled");
     observation.textContent = "";
   }
 
@@ -85,24 +120,23 @@ function setupGuide() {
     const route = byId("route").value;
     const request = new AbortController();
     active = request;
-    probe.disabled = true;
+    probe.setAttribute("aria-disabled", "true");
     observation.textContent = "Checking HEAD " + route + "…";
-    const timeout = setTimeout(() => request.abort(), 8000);
     try {
-      const result = await observeHead(route, request.signal);
+      const result = await boundedHead(route, request);
       if (active !== request || request.signal.aborted) return;
       const time = new Date().toISOString().slice(0, 19).replace("T", " ");
-      observation.textContent = time + " UTC · HEAD " + route + " · HTTP " + result.status + ". " + describeStatus(result);
+      observation.textContent = time + " UTC · HEAD " + route + " · HTTP " + result.status + " · " +
+        result.elapsedMs + " ms. " + describeStatus(result);
     } catch {
       if (active !== request) return;
       observation.textContent = request.signal.aborted
         ? "No status after eight seconds. Run the curl command for a separate check."
         : "Status unavailable. Browser policy, CORS, a redirect or the network may have blocked this check. Try the curl command.";
     } finally {
-      clearTimeout(timeout);
       if (active === request) {
         active = null;
-        probe.disabled = false;
+        probe.removeAttribute("aria-disabled");
       }
     }
   });
@@ -124,4 +158,4 @@ function setupGuide() {
 }
 
 if (typeof document === "object") setupGuide();
-if (typeof module === "object") module.exports = { buildCheck, describeStatus, observeHead };
+if (typeof module === "object") module.exports = { buildCheck, describeStatus, observeHead, boundedHead };
