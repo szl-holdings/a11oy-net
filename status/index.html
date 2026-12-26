@@ -135,7 +135,7 @@
   <p class="foot-canon">
     <b>Canon.</b> Public name: <b>a11oy</b>. Former subtitle “Alloy by SZL Holdings” retired 2026-08-30 under the locked lexicon (lexicon_gate).
     Labels honest by default: SNAPSHOT / MEASURED / REPORTED / MODELED / HEURISTIC / UNKNOWN / UNAVAILABLE.
-    <span class="kernel-chip" data-kernel-chip="locked-proven" data-state="unavailable">locked-proven = <b id="pt-locked" data-kernel-count>N/A</b> formulas<span data-kernel-ids></span>.</span>
+    <span class="kernel-chip" data-kernel-chip="locked-proven" data-honest-url="https://a-11-oy.com/api/a11oy/v1/honest" data-honest-field="locked_formula_count" data-state="unavailable">locked-proven = <b id="pt-locked" data-kernel-count>N/A</b> formulas<span data-kernel-ids></span>.</span>
     <span class="catalog-chip">catalog LOCKED-PROVEN = <b>25</b> (genome catalog, not the kernel; Lean-8 ≠ genome-144).</span>
     <span class="conjecture">Λ = Conjecture 1 — advisory, never a theorem.</span>
     Trust ceiling 0.97 — never 100%. SLSA: L1 source-declared · L2/L3 not established.
@@ -163,24 +163,6 @@
   <script src="/scripts/szl-flow-proof.js" defer data-szl-proof-flow-asset="script"></script>
   <script src="/scripts/szl-holo-proof-v2.js" defer data-szl-proof-holo-asset="script-v2"></script>
 
-  <script>
-  (function(){
-    var menuToggle=document.getElementById("menuToggle");
-    var primaryLinks=document.getElementById("primaryLinks");
-    function setMenu(open){
-      if(!menuToggle||!primaryLinks)return;
-      menuToggle.setAttribute("aria-expanded",String(open));
-      menuToggle.textContent=open ? "Close" : "Explore";
-      menuToggle.setAttribute("aria-label",open ? "Close evidence navigation" : "Explore evidence navigation");
-      primaryLinks.dataset.open=String(open);
-    }
-    if(menuToggle&&primaryLinks){
-      menuToggle.addEventListener("click",function(){setMenu(menuToggle.getAttribute("aria-expanded")!=="true");});
-      primaryLinks.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){setMenu(false);});});
-      document.addEventListener("keydown",function(event){if(event.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setMenu(false);menuToggle.focus();}});
-      window.addEventListener("resize",function(){if(window.innerWidth>720)setMenu(false);});
-    }
-  })();
-  </script>
+  <script src="/scripts/status-menu.js" defer></script>
 </body>
 </html>
