@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { buildCheck, observeHead, describeStatus } = require("../inference/guide.js");
+const { buildCheck, observeHead, describeStatus } = require("../scripts/inference-guide.js");
 
 const routes = ["/v1/chat/completions", "/v1/completions", "/v1/responses"];
 const methods = { HEAD: "--head", GET: "--include", OPTIONS: "--include --request OPTIONS" };
@@ -98,4 +98,9 @@ test("an aborted request cannot produce an observation", async t => {
   t.mock.method(globalThis, "fetch", async (_, options) => options.signal.throwIfAborted());
   request.abort();
   await assert.rejects(observeHead(routes[0], request.signal), { name: "AbortError" });
+});
+
+test("Pages can fingerprint the guide's staged assets", () => {
+  assert.ok(html.includes('href="/assets/inference-guide.css"'));
+  assert.ok(html.includes('src="/scripts/inference-guide.js"'));
 });
