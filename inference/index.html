@@ -1,67 +1,160 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080c14">
-<meta name="description" content="Measured public inference gateway for SZL Holdings: Ternary-Bonsai-2-27B-PQ2_0 served through SaladCloud with an x402 payment gate.">
-<title>SZL Inference | Measured Gateway</title>
-<style>
-:root{color-scheme:dark;--bg:#080c14;--panel:#101722;--line:#263142;--ink:#f5f7fa;--muted:#a8b2c2;--quiet:#738096;--ok:#e7edf6;--accent:#c8d6e8;--max:1120px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(80% 60% at 50% -10%,#1a2637 0%,var(--bg) 65%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-a{color:inherit}.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}.top{border-bottom:1px solid var(--line);background:#080c14dd;backdrop-filter:blur(12px)}.topin{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:750;letter-spacing:.08em;text-decoration:none}.brand span{color:var(--muted);font-weight:500}.nav{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}.nav a:hover{color:var(--ink)}
-main{padding:76px 0 100px}.eyebrow{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(38px,6vw,70px);line-height:1.02;letter-spacing:-.04em;max-width:820px;margin:18px 0 22px}h1 em{font-style:normal;color:var(--accent)}.lede{max-width:760px;color:var(--muted);font-size:19px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 18px}.btn{display:inline-flex;padding:12px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:650}.btn.primary{background:var(--ink);color:#080c14;border-color:var(--ink)}.btn:hover{border-color:var(--accent)}
-.observed{color:var(--quiet);font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:54px}.card{border:1px solid var(--line);border-radius:14px;background:#101722cc;padding:22px}.label{color:var(--quiet);font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}.value{font-size:25px;font-weight:750;margin:9px 0 5px}.detail{color:var(--muted);font-size:14px}.ok{color:var(--ink)}.section{margin-top:72px}.section h2{font-size:28px;letter-spacing:-.02em;margin:0 0 12px}.section p{color:var(--muted);max-width:780px}.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.list{margin:0;padding-left:20px;color:var(--muted)}.list li{margin:7px 0}.code{border:1px solid var(--line);background:#070a10;border-radius:12px;padding:18px;overflow:auto;color:#dbe5f2;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}.note{border-left:3px solid var(--accent);padding:14px 18px;background:#101722;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--quiet);font-size:13px}
-@media(max-width:680px){.topin{align-items:flex-start;flex-direction:column;padding:16px 0}.nav{gap:12px}main{padding-top:52px}.lede{font-size:17px}}
-</style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src https://inference.a-11-oy.com/v1/chat/completions https://inference.a-11-oy.com/v1/completions https://inference.a-11-oy.com/v1/responses; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Build a read-only check for the A11oy inference gateway and interpret x402 challenges, HTTP errors and payment evidence.">
+  <title>Inference gateway | A11oy</title>
+  <link rel="canonical" href="https://a11oy.net/inference/">
   <link rel="stylesheet" href="/assets/szl-flow-proof.css" data-szl-proof-flow-asset="style" />
   <link rel="stylesheet" href="/assets/szl-holo-proof-v2.css" data-szl-proof-holo-asset="style-v2" />
+  <link rel="stylesheet" href="/assets/inference-guide.css">
 </head>
 <body>
-<header class="top"><div class="wrap topin">
-<a class="brand" href="https://a11oy.net/">A11OY <span>/ MEASURED INFERENCE</span></a>
-<nav class="nav" aria-label="Primary"><a href="https://inference.a-11-oy.com/">Gateway</a><a href="https://a-11-oy.com/">Product</a><a href="https://huggingface.co/SZLHOLDINGS">Hub</a><a href="https://github.com/szl-holdings">Source</a><a href="https://a11oy.net/">Proof</a></nav>
-</div></header>
-<main><div class="wrap">
-<div class="eyebrow">MEASURED · PUBLIC GATEWAY · SALADCLOUD</div>
-<h1>Ternary-Bonsai inference, <em>checkable at the edge.</em></h1>
-<p class="lede">SZL Holdings exposes an OpenAI-compatible inference surface for the Ternary-Bonsai-2-27B-PQ2_0 model. The gateway is reachable through SaladCloud, and the completion route is protected by an x402 payment requirement.</p>
-<div class="actions"><a class="btn primary" href="https://inference.a-11-oy.com/" target="_blank" rel="noopener">Open the live UI ↗</a><a class="btn" href="https://inference.a-11-oy.com/v1/models" target="_blank" rel="noopener">Inspect /v1/models ↗</a><a class="btn" href="https://inference.a-11-oy.com/health" target="_blank" rel="noopener">Read /health ↗</a></div>
-<p class="observed">Observation: 2026-11-15T15:02Z · public probes from the authorized SZL operations path · this page records reachability and gateway posture, not model quality.</p>
+  <a class="skip" href="#guide">Skip to request builder</a>
+  <header class="mast">
+    <div class="bound">
+      <a class="identity" href="/">A11OY <span>/ Inference</span></a>
+      <nav aria-label="Gateway resources">
+        <a href="https://inference.a-11-oy.com/v1/models">Model list ↗</a>
+        <a href="https://inference.a-11-oy.com/health">Health ↗</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="grid" aria-label="Measured checks">
-<article class="card"><div class="label">Health</div><div class="value ok">HTTP 200</div><div class="detail">The public health endpoint returned <code>{"status":"ok"}</code>.</div></article>
-<article class="card"><div class="label">Model registry</div><div class="value ok">HTTP 200</div><div class="detail"><code>ternary-bonsai-2-27b-pq2_0</code> is exposed by the gateway.</div></article>
-<article class="card"><div class="label">Web UI</div><div class="value ok">HTTP 200</div><div class="detail">The llama.cpp web interface is reachable at the gateway root.</div></article>
-<article class="card"><div class="label">Unpaid completion</div><div class="value ok">HTTP 402</div><div class="detail">The x402 v2 wall rejects unsigned requests before generation.</div></article>
-</section>
+  <main class="bound" id="guide">
+    <div class="intro">
+      <p class="kicker">x402 &nbsp; / &nbsp; Developer guide</p>
+      <h1>Inference gateway</h1>
+      <p>Check which methods a paid route accepts without sending a prompt or connecting a wallet.
+        Run the command in your terminal or choose HEAD to check the gateway from this page.</p>
+    </div>
 
-<section class="section"><h2>Model and serving contract</h2><div class="twocol">
-<article class="card"><div class="label">Served artifact</div><ul class="list"><li>26.9B parameter GGUF</li><li>PQ2_0 · approximately 2.13 bpw</li><li>Approximately 7.2 GB model file</li><li>Context window reported as 8,192</li></ul></article>
-<article class="card"><div class="label">Gateway</div><ul class="list"><li>OpenAI-compatible <code>/v1</code> surface</li><li>SaladCloud primary origin</li><li>Cloudflare edge payment enforcement</li><li>Base network USDC requirement: $0.02 per completion request</li></ul></article>
-</div></section>
+    <section class="console" aria-labelledby="builder">
+      <div class="request">
+        <h2 id="builder">Build a request</h2>
+        <div id="controls" hidden>
+          <label for="route">Endpoint</label>
+          <select id="route">
+            <option>/v1/chat/completions</option>
+            <option>/v1/completions</option>
+            <option>/v1/responses</option>
+          </select>
+          <fieldset>
+            <legend>Method</legend>
+            <div class="methods">
+              <label><input type="radio" name="method" value="HEAD" checked><span>HEAD</span></label>
+              <label><input type="radio" name="method" value="GET"><span>GET</span></label>
+              <label><input type="radio" name="method" value="OPTIONS"><span>OPTIONS</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="terminal">
+          <div class="command-title">
+            <span>curl</span>
+            <button id="copy" type="button" hidden>Copy command</button>
+          </div>
+          <pre><code id="command">curl --disable -sS --max-time 15 --head https://inference.a-11-oy.com/v1/chat/completions</code></pre>
+        </div>
+        <div class="copy-state" id="copied" role="status"></div>
+      </div>
 
-<section class="section"><h2>Reproduce the public checks</h2><p>These commands inspect the public contract without sending a payment or claiming a completion.</p>
-<pre class="code"><code>curl -fsS https://inference.a-11-oy.com/health
-curl -fsS https://inference.a-11-oy.com/v1/models
-curl -sS -o /dev/null -w "%{http_code}
-" \
-  -X POST https://inference.a-11-oy.com/v1/chat/completions \
-  -H "content-type: application/json" \
-  -d '{"model":"ternary-bonsai-2-27b-pq2_0","messages":[{"role":"user","content":"healthcheck"}],"max_tokens":1}'
-# Expected unpaid completion status: 402</code></pre>
-</section>
+      <div class="expected">
+        <h2 class="kicker">Expected response</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="status-code" id="code">405</p>
+          <h3 id="reason">Method Not Allowed</h3>
+          <p id="meaning">Look for Allow: POST, OPTIONS. HEAD should return neither a response body nor a payment challenge.</p>
+        </div>
+        <p class="fine">These examples describe a proposed policy. Availability and pricing depend on the deployed service.</p>
+      </div>
+    </section>
 
-<section class="section"><h2>What the observation establishes</h2><div class="note">The observation establishes public reachability, the model identifier exposed by the running gateway, and an active payment gate. It does not establish benchmark quality, safety, uptime SLA, paid-response latency, or a publicly inspectable receipt for a paid completion.</div></section>
+    <section class="probe" aria-labelledby="live" id="probe-panel" hidden>
+      <div>
+        <h2 id="live">Browser check</h2>
+        <p>Sends one HEAD request to the selected endpoint without credentials. No payment or model input.</p>
+      </div>
+      <button id="probe" type="button">Check live HEAD</button>
+      <p id="observation" role="status" aria-atomic="true"></p>
+    </section>
 
-<section class="section"><h2>Follow the evidence</h2><div class="twocol">
-<article class="card"><div class="label">Product</div><div class="detail"><a href="https://a-11-oy.com/" target="_blank" rel="noopener">a-11-oy.com</a><br>Governed command surface and product runtime.</div></article>
-<article class="card"><div class="label">Hub</div><div class="detail"><a href="https://huggingface.co/SZLHOLDINGS" target="_blank" rel="noopener">huggingface.co/SZLHOLDINGS</a><br>Models, datasets, kernels, and Spaces.</div></article>
-<article class="card"><div class="label">Source</div><div class="detail"><a href="https://github.com/szl-holdings" target="_blank" rel="noopener">github.com/szl-holdings</a><br>Implementation and review history.</div></article>
-<article class="card"><div class="label">Proof</div><div class="detail"><a href="https://a11oy.net/" target="_blank" rel="noopener">a11oy.net</a><br>Evidence registry and declared limits.</div></article>
-</div></section>
-</div></main>
-<footer><div class="wrap">SZL Holdings · Measured public inference surface · Reachability is evidence of transport, not a quality or production-readiness certificate.</div></footer>
+    <section class="reader" aria-labelledby="readback">
+      <div>
+        <h2 id="readback">What came back?</h2>
+        <p>Use the HTTP status and headers from your terminal. Keep any payment data private.</p>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>405 &nbsp; Method rejected</summary>
+          <p>Under the proposed contract, <code>GET</code>, <code>HEAD</code>, <code>PUT</code>, <code>PATCH</code>
+            and <code>DELETE</code> return <code>405</code> with <code>Allow: POST, OPTIONS</code>.
+            No payment challenge is due. Avoid retrying as POST.</p>
+        </details>
+        <details>
+          <summary>204 &nbsp; Preflight response</summary>
+          <p>The guard answers <code>OPTIONS</code> locally. A preflight response tells you nothing about model availability.
+            A browser can still block access under its own policy.</p>
+        </details>
+        <details>
+          <summary>402 &nbsp; Payment challenge</summary>
+          <p>In enforcement mode, <code>POST</code> with missing or invalid <code>PAYMENT-CONTEXT</code> should trigger a challenge.
+            A gateway in front of the guard may intercept GET first. If one of these read-only commands returns 402,
+            record the difference and stop. A status alone cannot confirm the price or identify which layer answered.</p>
+        </details>
+        <details>
+          <summary>404 &nbsp; Route rejected</summary>
+          <p>Use the exact path in the builder. A trailing slash, extra path segment, alias or query string can cause
+            the request to be denied.</p>
+        </details>
+        <details>
+          <summary>Other 2xx &nbsp; Unexpected success</summary>
+          <p>Check the URL and content type. A gateway can serve HTML or metadata without generating a completion.
+            None of these commands sends model input.</p>
+        </details>
+        <details>
+          <summary>403, 429, 5xx or timeout</summary>
+          <p>A 403 can indicate an access policy. For 429, respect <code>Retry-After</code> if present.
+            For paid POST requests, the guard returns 503 when enforcement is off. A server error or timeout leaves delivery unknown. Save the timestamp and request ID for support
+            and check <a href="https://inference.a-11-oy.com/health">gateway health</a> before trying again.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="reader" aria-labelledby="evidence">
+      <div>
+        <h2 id="evidence">Payment and delivery</h2>
+        <p>A real inference request uses <code>POST</code>. Only try it when you intend to use a paid service.
+          This guide only builds read-only checks.</p>
+      </div>
+      <dl>
+        <dt>Challenge</dt>
+        <dd>The <code>PAYMENT-REQUIRED</code> header carries a quote. Receiving it moves no funds.</dd>
+        <dt>Authorization</dt>
+        <dd>The verifier accepts a payment context for a request. Settlement still needs separate evidence.</dd>
+        <dt>Candidate match</dt>
+        <dd>A transfer fits the amount and time window. Even a single match can be coincidental.
+          The proposed reconciler reports <code>CANDIDATE_UNVERIFIED</code> and leaves receipts unchanged.</dd>
+        <dt>Settlement</dt>
+        <dd>Confirm a final transaction linked to the receipt through a trusted payment record.
+          With amount and time alone, <code>verifiedSettlementCount</code> and <code>verifiedRevenueMicros</code> stay unknown (<code>null</code>).</dd>
+        <dt>Service result</dt>
+        <dd>Check the actual response for the requested model output and any errors. Payment evidence alone cannot confirm delivery.</dd>
+      </dl>
+    </section>
+
+    <footer>
+      <span>SZL Holdings</span>
+      <a href="/record/">Proof registry</a>
+      <a href="https://a-11-oy.com/">Product ↗</a>
+      <a href="https://github.com/szl-holdings">Source ↗</a>
+    </footer>
+  </main>
+  <script src="/scripts/inference-guide.js" defer></script>
   <script src="/scripts/szl-flow-proof.js" defer data-szl-proof-flow-asset="script"></script>
   <script src="/scripts/szl-holo-proof-v2.js" defer data-szl-proof-holo-asset="script-v2"></script>
-</body></html>
+</body>
+</html>
