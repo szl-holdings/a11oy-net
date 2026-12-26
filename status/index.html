@@ -17,12 +17,49 @@
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1c2024; vertical-align: top; }
     code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+
+    .wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+    nav{position:sticky;top:0;z-index:10;background:rgba(8,12,20,.9);border-bottom:1px solid #2a2e2b}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+    .wordmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;color:#e8e6e1;text-decoration:none}
+    .wordmark .glyph img{display:block;width:26px;height:26px}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:13.5px}
+    .menu-toggle{display:none;min-width:44px;min-height:44px;border:1px solid #2a2e2b;border-radius:10px;background:#0d0f12;color:#e8e6e1;font:600 13px ui-monospace, monospace;cursor:pointer}
+    @media(max-width:720px){
+      .menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+      .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 0 14px;background:rgba(8,12,20,.98);border-bottom:1px solid #2a2e2b}
+      .nav-links[data-open="true"]{display:flex}
+      .nav-links a{min-height:48px;display:flex;align-items:center;padding:0 14px}
+    }
+    footer{border-top:1px solid #2a2e2b;padding:52px 0 64px;background:#0a0a0b}
+    .foot-canon{font-family:ui-monospace, monospace;font-size:11.5px;color:#8b9088;line-height:1.9;max-width:900px}
+    .foot-links{display:flex;gap:20px;margin:26px 0 18px;font-size:13px;flex-wrap:wrap}
+    .copyright{font-size:12px;color:#8b9088}
   </style>
   <link rel="stylesheet" href="/assets/szl/szl-tokens.css" data-szl-kanchay="tokens-1.3.0" />
   <link rel="stylesheet" href="/assets/szl-flow-proof.css" data-szl-proof-flow-asset="style" />
   <link rel="stylesheet" href="/assets/szl-holo-proof-v2.css" data-szl-proof-holo-asset="style-v2" />
 </head>
 <body>
+<nav class="topbar" aria-label="Primary"><div class="wrap nav-in">
+  <a class="wordmark" href="/" aria-label="A11OY / Proof Registry home"><span class="glyph" aria-hidden="true"><img src="/assets/szl/logos/szl-icon-32.svg" alt="" width="26" height="26" decoding="async"></span><span class="scope"><span class="scope-name">A11OY</span><span class="scope-sep">/</span><span class="scope-role">PROOF REGISTRY</span></span></a>
+  <div class="nav-chips" aria-label="Surface posture">
+    <span class="chip glass record"><span class="dot"></span>RECORD</span>
+    <span class="chip gray honesty"><span class="dot"></span>HONEST</span>
+  </div>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primaryLinks" aria-expanded="false">Explore</button>
+  <div class="nav-links" id="primaryLinks" data-open="false">
+    <span class="origin-switch" aria-label="Origins"><a class="origin-product" href="https://a-11-oy.com" target="_blank" rel="noopener">Product ↗</a><span class="origin-sep" aria-hidden="true">|</span><a class="origin-proof" href="/">Proof</a></span>
+    <!-- audit 2026-08-30: primary nav trimmed to exactly 6 items. Removed #atlas / #index links pointed at on-page sections that remain below; every prior page stays reachable by URL and via the footer. -->
+    <a href="/record/">Record</a>
+    <a href="https://github.com/szl-holdings/governed-receipt-spec" target="_blank" rel="noopener">Spec ↗</a>
+    <a href="https://huggingface.co/datasets/SZLHOLDINGS/governed-receipts-bench" target="_blank" rel="noopener">Conformance ↗</a>
+    <a href="/.well-known/security.txt">Security</a>
+    <a href="/diligence/">Diligence</a>
+    <a href="/estate/">Estate</a>
+    <a href="/inference/">Inference</a>
+  </div>
+</div></nav>
 <main>
   <p class="kicker">Proof origin · a11oy.net · not the product runtime</p>
   <h1>Estate observations, with their dates and limits.</h1>
@@ -93,8 +130,57 @@
   </div>
   <p>This page is a static RECORD. It does not mint receipts and does not host a signer.</p>
 </main>
+<footer><div class="wrap">
+  <div class="wordmark" style="margin-bottom:22px"><span class="glyph" aria-hidden="true"><img src="/assets/szl/logos/szl-icon-32.svg" alt="" width="26" height="26" decoding="async"></span><span class="scope"><span class="scope-name">A11OY</span><span class="scope-sep">/</span><span class="scope-role">PROOF REGISTRY</span></span></div>
+  <p class="foot-canon">
+    <b>Canon.</b> Public name: <b>a11oy</b>. Former subtitle “Alloy by SZL Holdings” retired 2026-08-30 under the locked lexicon (lexicon_gate).
+    Labels honest by default: SNAPSHOT / MEASURED / REPORTED / MODELED / HEURISTIC / UNKNOWN / UNAVAILABLE.
+    <span class="kernel-chip" data-kernel-chip="locked-proven" data-state="unavailable">locked-proven = <b id="pt-locked" data-kernel-count>N/A</b> formulas<span data-kernel-ids></span>.</span>
+    <span class="catalog-chip">catalog LOCKED-PROVEN = <b>25</b> (genome catalog, not the kernel; Lean-8 ≠ genome-144).</span>
+    <span class="conjecture">Λ = Conjecture 1 — advisory, never a theorem.</span>
+    Trust ceiling 0.97 — never 100%. SLSA: L1 source-declared · L2/L3 not established.
+    Product: <a href="https://a-11-oy.com" style="color:var(--t1)">a-11-oy.com</a>. Proof: <b>a11oy.net</b>. Never a11oy.com.
+  </p>
+  <div class="foot-links">
+    <a href="/diligence/">Diligence</a>
+    <a href="/record/">RECORD</a>
+    <a href="/chat/">Chat gateway</a>
+    <a href="/code/">Code gateway</a>
+    <a href="/notes/">Notes</a>
+    <a href="/evidence.json">Machine contract</a>
+    <a href="/record.json">RECORD contract</a>
+    <a href="/atlas.json">Atlas contract</a>
+    <a href="/.well-known/security.txt">Security</a>
+    <a href="https://a-11-oy.com" target="_blank" rel="noopener">Product</a>
+    <a href="https://huggingface.co/SZLHOLDINGS" target="_blank" rel="noopener">Hugging Face</a>
+    <a href="https://github.com/szl-holdings" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://holdings.a-11-oy.com/frontier/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://doi.org/10.5281/zenodo.19944926" target="_blank" rel="noopener">DOI</a>
+  </div>
+  <p class="copyright">© 2026 SZL Holdings. Governed AI you can prove.</p>
+</div></footer>
   <script src="/scripts/estate_snapshot.js" defer></script>
   <script src="/scripts/szl-flow-proof.js" defer data-szl-proof-flow-asset="script"></script>
   <script src="/scripts/szl-holo-proof-v2.js" defer data-szl-proof-holo-asset="script-v2"></script>
+
+  <script>
+  (function(){
+    var menuToggle=document.getElementById("menuToggle");
+    var primaryLinks=document.getElementById("primaryLinks");
+    function setMenu(open){
+      if(!menuToggle||!primaryLinks)return;
+      menuToggle.setAttribute("aria-expanded",String(open));
+      menuToggle.textContent=open ? "Close" : "Explore";
+      menuToggle.setAttribute("aria-label",open ? "Close evidence navigation" : "Explore evidence navigation");
+      primaryLinks.dataset.open=String(open);
+    }
+    if(menuToggle&&primaryLinks){
+      menuToggle.addEventListener("click",function(){setMenu(menuToggle.getAttribute("aria-expanded")!=="true");});
+      primaryLinks.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){setMenu(false);});});
+      document.addEventListener("keydown",function(event){if(event.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setMenu(false);menuToggle.focus();}});
+      window.addEventListener("resize",function(){if(window.innerWidth>720)setMenu(false);});
+    }
+  })();
+  </script>
 </body>
 </html>
