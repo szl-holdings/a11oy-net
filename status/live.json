@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-19T05:50:40Z",
+  "captured_at": "2026-12-26T05:50:41Z",
   "checks": [
     {
       "id": "product-home",
@@ -25,14 +25,14 @@
     {
       "id": "product-readiness",
       "label": "a-11-oy.com /api/a11oy/healthz (operational readiness)",
-      "reason": "operational_readiness=NOT_READY; blocked: Energy operator, Energy provenance chain, Sovereign compute fabric, Governance / restraint, Composite inference-provenance receipt",
+      "reason": "operational_readiness=NOT_READY; blocked: Energy operator, Energy provenance chain, Sovereign compute fabric, Composite inference-provenance receipt",
       "state": "NOT_READY",
       "url": "https://a-11-oy.com/api/a11oy/healthz"
     },
     {
       "id": "khipu-ledger",
       "label": "Khipu ledger newest receipt",
-      "reason": "newest receipt 2026-12-19T05:30Z UTC (0.3 h old; threshold 24 h)",
+      "reason": "newest receipt 2026-12-25T17:49Z UTC (12.0 h old; threshold 24 h)",
       "state": "FRESH",
       "url": "https://a-11-oy.com/api/a11oy/v1/ledger"
     },
