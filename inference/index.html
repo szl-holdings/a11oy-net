@@ -69,14 +69,14 @@
           <h3 id="reason">Method Not Allowed</h3>
           <p id="meaning">Look for Allow: POST, OPTIONS. HEAD should return neither a response body nor a payment challenge.</p>
         </div>
-        <p class="fine">These examples describe a proposed policy. Availability and pricing depend on the deployed service.</p>
+        <p class="fine">These examples show the guard’s source policy. Availability and pricing depend on the deployed service.</p>
       </div>
     </section>
 
     <section class="probe" aria-labelledby="live" id="probe-panel" hidden>
       <div>
         <h2 id="live">Browser check</h2>
-        <p>Sends one HEAD request to the selected endpoint without credentials. No payment or model input.</p>
+        <p>Send one anonymous HEAD request. The result shows response time from this browser. It cannot confirm a model run or payment.</p>
       </div>
       <button id="probe" type="button">Check live HEAD</button>
       <p id="observation" role="status" aria-atomic="true"></p>
@@ -90,7 +90,7 @@
       <div class="answers">
         <details>
           <summary>405 &nbsp; Method rejected</summary>
-          <p>Under the proposed contract, <code>GET</code>, <code>HEAD</code>, <code>PUT</code>, <code>PATCH</code>
+          <p>Under the guard’s source policy, <code>GET</code>, <code>HEAD</code>, <code>PUT</code>, <code>PATCH</code>
             and <code>DELETE</code> return <code>405</code> with <code>Allow: POST, OPTIONS</code>.
             No payment challenge is due. Avoid retrying as POST.</p>
         </details>
@@ -102,7 +102,7 @@
         <details>
           <summary>402 &nbsp; Payment challenge</summary>
           <p>In enforcement mode, <code>POST</code> with missing or invalid <code>PAYMENT-CONTEXT</code> should trigger a challenge.
-            A gateway in front of the guard may intercept GET first. If one of these read-only commands returns 402,
+            A gateway in front of the guard may intercept GET or HEAD first. If one of these read-only commands returns 402,
             record the difference and stop. A status alone cannot confirm the price or identify which layer answered.</p>
         </details>
         <details>

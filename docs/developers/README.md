@@ -65,9 +65,9 @@ honesty label. Mobile-friendly.
 | [QUICKSTART.md](./QUICKSTART.md) | 5-min end-to-end: list MCP tools, sign a payload, verify |
 | [API_REFERENCE.md](./API_REFERENCE.md) | Every public endpoint across both products |
 | [MCP_INTEGRATION.md](./MCP_INTEGRATION.md) | Wire Hatun-MCP into Claude Desktop / Cursor |
-| [GRAPHQL.md](./GRAPHQL.md) | Unified GraphQL surface |
+| [GRAPHQL.md](./GRAPHQL.md) | GraphQL roadmap and proposed read schema |
 | [SUBSTRATE_PACKAGES.md](./SUBSTRATE_PACKAGES.md) | Build your own organ on the substrate |
-| [SDK_DROP_IN.md](./SDK_DROP_IN.md) | 3-line SDK wrap for any existing app |
+| [SDK_DROP_IN.md](./SDK_DROP_IN.md) | Agentic Mesh SDK roadmap and release requirements |
 | [EXAMPLES/](./EXAMPLES/) | Runnable Python + config examples |
 
 ## Honesty boundary
