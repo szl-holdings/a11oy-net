@@ -405,7 +405,7 @@ def check() -> None:
     assert "python3 scripts/build_pages_artifact.py" in workflow
     assert "--source-revision \"${SOURCE_REVISION}\"" in workflow
     assert "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d" in workflow
-    assert "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9" in workflow
+    assert "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf" in workflow
     assert "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346" in workflow
     assert "include-hidden-files: true" in workflow
     assert "enablement: false" in workflow
