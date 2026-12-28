@@ -1186,8 +1186,19 @@ def check() -> None:
     assert "counts.kernels || 0" not in inventory_cards
     assert "item.private !== true" in inventory_cards
     assert 'id="invKernels"' in source
-    assert "committed SNAPSHOT classification" in inventory_cards
-    assert "committed MEASURED classification" not in inventory_cards
+    # Model classifications remain historical filename observations, not training evidence.
+    # The frontend contract tests exercise these states through its actual rendering path.
+    for evidence_copy in (
+        'label: "EVIDENCE UNAVAILABLE"',
+        'label: "LEGACY CLASS ONLY"',
+        '"ARTIFACT CANDIDATES" : "NO CANDIDATE LISTED"',
+        "Historical filename classification only. It is not verified training, evaluation or runtime evidence.",
+        "Snapshot filename observations only. Training, evaluation and runtime are unverified.",
+    ):
+        if evidence_copy not in inventory_cards:
+            raise AssertionError(f"model evidence copy missing: {evidence_copy}")
+    if "committed MEASURED classification" in inventory_cards:
+        raise AssertionError("filename classifications must not be presented as measured evidence")
     assert 'label: typeof item.observed_object_count === "number" ? "SNAPSHOT" : "UNAVAILABLE"' in inventory_cards, (
         "unwitnessed bucket-tree counts must render as SNAPSHOT, not MEASURED"
     )
