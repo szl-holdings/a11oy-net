@@ -8,7 +8,7 @@
     "implementation": "static GitHub Pages JSON on the proof origin"
   },
   "reader_guide": "Every public Hub model card is classified here by scripts/generate_hf_inventory.py from the unauthenticated author listing; counts live in the hub block and in /estate/hf-current.json, never in prose. Private repositories are NOT_OBSERVED. A bench block is carried forward from the prior curated record only while its source file is still listed and the class is unchanged; otherwise it is null and remains REPORTED without the benchmark bytes. The KEEP / fold cut stays /spaces.json policy, not a Hub count. This file does not stamp OPERATIONAL or LIVE. Energy is UNAVAILABLE until RAPL/NVML is MEASURED. GPU train is UNAVAILABLE from this runtime. Evaluate kernels and adapters on a-11-oy.com; this origin only indexes the cards.",
-  "captured_at": "2026-12-13T05:28:31Z",
+  "captured_at": "2026-12-27T05:24:44Z",
   "evidence_class": "SNAPSHOT",
   "method": "Unauthenticated Hugging Face API GET /api/models?author=SZLHOLDINGS with expanded sibling file lists; class rules in scripts/generate_hf_inventory.py classify_model(). File presence only: no weight is downloaded, loaded, or evaluated.",
   "operational": false,
@@ -19,20 +19,20 @@
   "p0_joblib": "open",
   "hub": {
     "org": "SZLHOLDINGS",
-    "models": 139,
-    "datasets": 178,
-    "spaces": 86,
+    "models": 123,
+    "datasets": 160,
+    "spaces": 92,
     "kernels": 14,
     "private": "NOT_OBSERVED",
     "listing": "https://huggingface.co/SZLHOLDINGS",
     "source": "/public-inventory.json"
   },
   "counts": {
-    "TRAINED_WEIGHTS": 97,
+    "TRAINED_WEIGHTS": 95,
     "ROADMAP_EMPTY": 1,
     "NANO_SYNTHETIC": 4,
-    "KERNEL_SOFTWARE": 2,
-    "CODE_OR_SCRIPTS": 35
+    "KERNEL_SOFTWARE": 1,
+    "CODE_OR_SCRIPTS": 22
   },
   "classes": {
     "TRAINED_WEIGHTS": "safetensors, GGUF, or PEFT adapter bytes present",
@@ -47,7 +47,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 22,
+      "files": 23,
       "weights": [
         "final/adapter_model.safetensors"
       ],
@@ -65,6 +65,58 @@
       "bench": null,
       "operational": false,
       "trained": false
+    },
+    {
+      "id": "SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
     },
     {
       "id": "SZLHOLDINGS/KHIPU-R2",
@@ -87,6 +139,19 @@
       "files": 8,
       "weights": [
         "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/Khipu-Nano-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": null,
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -145,11 +210,88 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/ReceiptAgent-Nano-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": null,
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": null,
+      "library": null,
+      "files": 5,
+      "weights": [
+        "ReceiptAgent-Qwen35-0.8B-v3-Q4_K_M.gguf",
+        "ReceiptAgent-Qwen35-0.8B-v3-f16.gguf"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3c",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/START-HERE",
+      "class": "ROADMAP_EMPTY",
+      "pipeline": null,
+      "library": null,
+      "files": 2,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
+    },
+    {
       "id": "SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 21,
+      "files": 22,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -162,7 +304,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 15,
+      "files": 16,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -175,7 +317,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 15,
+      "files": 16,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -202,7 +344,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "SZL-Forge-1.5B-ReceiptAgent-Q4_K_M.gguf"
       ],
@@ -243,7 +385,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "llama.cpp",
-      "files": 42,
+      "files": 43,
       "weights": [
         "SZL-Khipu-1.5B-F16.gguf",
         "SZL-Khipu-1.5B-Q4_K_M.gguf",
@@ -302,7 +444,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 21,
+      "files": 22,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -315,7 +457,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 16,
+      "files": 17,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -328,7 +470,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 15,
+      "files": 16,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -341,7 +483,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 16,
+      "files": 17,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -351,19 +493,6 @@
     },
     {
       "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 9,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
@@ -389,57 +518,7 @@
       "trained": true
     },
     {
-      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 9,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v3",
-      "class": "ROADMAP_EMPTY",
-      "pipeline": null,
-      "library": null,
-      "files": 2,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
       "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 15,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/SZL-Paper-Reader-1.7B",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 15,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/SZL-Puzzle-Reasoner-1.7B",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
@@ -452,11 +531,37 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/SZL-Paper-Reader-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 16,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZL-Puzzle-Reasoner-1.7B",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": "peft",
+      "files": 17,
+      "weights": [
+        "adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/SZL-Quant-Research-1.7B",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 15,
+      "files": 16,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -469,7 +574,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "llama.cpp",
-      "files": 3,
+      "files": 4,
       "weights": [
         "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
       ],
@@ -480,9 +585,9 @@
     {
       "id": "SZLHOLDINGS/SZL-ScienceQA-1.7B",
       "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
+      "pipeline": null,
       "library": "peft",
-      "files": 15,
+      "files": 16,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -495,13 +600,24 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 17,
+      "files": 18,
       "weights": [
         "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
       "trained": true
+    },
+    {
+      "id": "SZLHOLDINGS/SZLHOLDINGS",
+      "class": "CODE_OR_SCRIPTS",
+      "pipeline": null,
+      "library": null,
+      "files": 11,
+      "weights": [],
+      "bench": null,
+      "operational": false,
+      "trained": false
     },
     {
       "id": "SZLHOLDINGS/TinyKhipu-Nano",
@@ -543,6 +659,19 @@
       "trained": true
     },
     {
+      "id": "SZLHOLDINGS/Willay-Qwen25-0.5B-ou30",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": "text-generation",
+      "library": null,
+      "files": 12,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/YARQA-ATTN",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
@@ -571,7 +700,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 23,
+      "files": 24,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -584,7 +713,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 14,
+      "files": 15,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -597,7 +726,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": null,
       "library": null,
-      "files": 19,
+      "files": 20,
       "weights": [
         "final/adapter_model.safetensors"
       ],
@@ -610,7 +739,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 11,
+      "files": 12,
       "weights": [
         "final/adapter_model.safetensors"
       ],
@@ -637,7 +766,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "brain-navigator-r2-Q4_K_M.gguf"
       ],
@@ -650,7 +779,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "transformers",
-      "files": 52,
+      "files": 53,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
@@ -672,7 +801,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 47,
+      "files": 48,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors",
@@ -691,7 +820,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "chaski-5050-Q4_K_M.gguf"
       ],
@@ -704,7 +833,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "chaski-Q4_K_M.gguf"
       ],
@@ -736,7 +865,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "chaski-r2-Q4_K_M.gguf"
       ],
@@ -758,28 +887,11 @@
       "trained": true
     },
     {
-      "id": "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "image-text-to-text",
-      "library": "transformers",
-      "files": 19,
-      "weights": [
-        "model-00001-of-00005.safetensors",
-        "model-00002-of-00005.safetensors",
-        "model-00003-of-00005.safetensors",
-        "model-00004-of-00005.safetensors",
-        "model-00005-of-00005.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
       "id": "SZLHOLDINGS/counsel-r1",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -793,7 +905,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -806,7 +918,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -820,7 +932,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -844,7 +956,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 38,
+      "files": 39,
       "weights": [
         "adapter_model.safetensors",
         "model.safetensors"
@@ -858,7 +970,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "khipu-abstain-retrain-1.5b-r2-Q4_K_M.gguf"
       ],
@@ -888,7 +1000,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "khipu-r3-Q4_K_M.gguf"
       ],
@@ -901,7 +1013,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -915,22 +1027,9 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/kimi-estate-ops",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "gguf",
-      "files": 5,
-      "weights": [
-        "kimi-estate-ops.gguf"
       ],
       "bench": null,
       "operational": false,
@@ -941,7 +1040,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -955,20 +1054,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/nemotron-evolved-r1-lora",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 7,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -988,27 +1074,12 @@
       "trained": false
     },
     {
-      "id": "SZLHOLDINGS/oac-system-health-v1",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 7,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
       "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 67,
+      "files": 24,
       "weights": [
-        "checkpoint-100/adapter_model.safetensors",
-        "checkpoint-150/adapter_model.safetensors",
-        "checkpoint-200/adapter_model.safetensors",
-        "checkpoint-50/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1020,12 +1091,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 67,
+      "files": 20,
       "weights": [
-        "checkpoint-100/adapter_model.safetensors",
-        "checkpoint-25/adapter_model.safetensors",
-        "checkpoint-50/adapter_model.safetensors",
-        "checkpoint-75/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1037,7 +1104,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 31,
+      "files": 32,
       "weights": [
         "final/adapter_model.safetensors"
       ],
@@ -1050,11 +1117,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 42,
+      "files": 34,
       "weights": [
-        "ckpt/step_175/adapter_model.safetensors",
-        "ckpt/step_262/adapter_model.safetensors",
-        "ckpt/step_87/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1066,135 +1130,21 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 32,
+      "files": 33,
       "weights": [
         "final/adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
       "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 23,
-      "weights": [
-        "ckpt/step_342/adapter_model.safetensors",
-        "final/adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r34",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35cei",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r36",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r37opc",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r38rs",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39dpo",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r40",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
     },
     {
       "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 39,
+      "files": 37,
       "weights": [
-        "ckpt/step_644/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1206,7 +1156,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 32,
+      "files": 33,
       "weights": [
         "final/adapter_model.safetensors"
       ],
@@ -1219,117 +1169,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 1334,
+      "files": 26,
       "weights": [
-        "checkpoint-1000/adapter_model.safetensors",
-        "checkpoint-10000/adapter_model.safetensors",
-        "checkpoint-10250/adapter_model.safetensors",
-        "checkpoint-10500/adapter_model.safetensors",
-        "checkpoint-10750/adapter_model.safetensors",
-        "checkpoint-11000/adapter_model.safetensors",
-        "checkpoint-11250/adapter_model.safetensors",
-        "checkpoint-11500/adapter_model.safetensors",
-        "checkpoint-11750/adapter_model.safetensors",
-        "checkpoint-12000/adapter_model.safetensors",
-        "checkpoint-12250/adapter_model.safetensors",
-        "checkpoint-1250/adapter_model.safetensors",
-        "checkpoint-12500/adapter_model.safetensors",
-        "checkpoint-12750/adapter_model.safetensors",
-        "checkpoint-13000/adapter_model.safetensors",
-        "checkpoint-13250/adapter_model.safetensors",
-        "checkpoint-13500/adapter_model.safetensors",
-        "checkpoint-13750/adapter_model.safetensors",
-        "checkpoint-14000/adapter_model.safetensors",
-        "checkpoint-14250/adapter_model.safetensors",
-        "checkpoint-14500/adapter_model.safetensors",
-        "checkpoint-14750/adapter_model.safetensors",
-        "checkpoint-1500/adapter_model.safetensors",
-        "checkpoint-15000/adapter_model.safetensors",
-        "checkpoint-15250/adapter_model.safetensors",
-        "checkpoint-15500/adapter_model.safetensors",
-        "checkpoint-15750/adapter_model.safetensors",
-        "checkpoint-16000/adapter_model.safetensors",
-        "checkpoint-16250/adapter_model.safetensors",
-        "checkpoint-16500/adapter_model.safetensors",
-        "checkpoint-16750/adapter_model.safetensors",
-        "checkpoint-17000/adapter_model.safetensors",
-        "checkpoint-17250/adapter_model.safetensors",
-        "checkpoint-1750/adapter_model.safetensors",
-        "checkpoint-17500/adapter_model.safetensors",
-        "checkpoint-17750/adapter_model.safetensors",
-        "checkpoint-18000/adapter_model.safetensors",
-        "checkpoint-18250/adapter_model.safetensors",
-        "checkpoint-18500/adapter_model.safetensors",
-        "checkpoint-18750/adapter_model.safetensors",
-        "checkpoint-19000/adapter_model.safetensors",
-        "checkpoint-19250/adapter_model.safetensors",
-        "checkpoint-19500/adapter_model.safetensors",
-        "checkpoint-19750/adapter_model.safetensors",
-        "checkpoint-2000/adapter_model.safetensors",
-        "checkpoint-20000/adapter_model.safetensors",
-        "checkpoint-20250/adapter_model.safetensors",
-        "checkpoint-20500/adapter_model.safetensors",
-        "checkpoint-20750/adapter_model.safetensors",
-        "checkpoint-21000/adapter_model.safetensors",
-        "checkpoint-21250/adapter_model.safetensors",
-        "checkpoint-21500/adapter_model.safetensors",
-        "checkpoint-21750/adapter_model.safetensors",
-        "checkpoint-22000/adapter_model.safetensors",
-        "checkpoint-22250/adapter_model.safetensors",
-        "checkpoint-2250/adapter_model.safetensors",
-        "checkpoint-22500/adapter_model.safetensors",
-        "checkpoint-22750/adapter_model.safetensors",
-        "checkpoint-23000/adapter_model.safetensors",
-        "checkpoint-23250/adapter_model.safetensors",
-        "checkpoint-23500/adapter_model.safetensors",
-        "checkpoint-23750/adapter_model.safetensors",
-        "checkpoint-24000/adapter_model.safetensors",
-        "checkpoint-2414/adapter_model.safetensors",
-        "checkpoint-24250/adapter_model.safetensors",
-        "checkpoint-24500/adapter_model.safetensors",
-        "checkpoint-24750/adapter_model.safetensors",
-        "checkpoint-250/adapter_model.safetensors",
-        "checkpoint-2500/adapter_model.safetensors",
-        "checkpoint-25000/adapter_model.safetensors",
-        "checkpoint-2750/adapter_model.safetensors",
-        "checkpoint-3000/adapter_model.safetensors",
-        "checkpoint-3001/adapter_model.safetensors",
-        "checkpoint-3123/adapter_model.safetensors",
-        "checkpoint-3250/adapter_model.safetensors",
-        "checkpoint-3415/adapter_model.safetensors",
-        "checkpoint-3500/adapter_model.safetensors",
-        "checkpoint-3625/adapter_model.safetensors",
-        "checkpoint-3720/adapter_model.safetensors",
-        "checkpoint-3750/adapter_model.safetensors",
-        "checkpoint-3763/adapter_model.safetensors",
-        "checkpoint-4000/adapter_model.safetensors",
-        "checkpoint-4100/adapter_model.safetensors",
-        "checkpoint-4250/adapter_model.safetensors",
-        "checkpoint-4500/adapter_model.safetensors",
-        "checkpoint-4577/adapter_model.safetensors",
-        "checkpoint-4750/adapter_model.safetensors",
-        "checkpoint-500/adapter_model.safetensors",
-        "checkpoint-5000/adapter_model.safetensors",
-        "checkpoint-5250/adapter_model.safetensors",
-        "checkpoint-5500/adapter_model.safetensors",
-        "checkpoint-5750/adapter_model.safetensors",
-        "checkpoint-6000/adapter_model.safetensors",
-        "checkpoint-6250/adapter_model.safetensors",
-        "checkpoint-6500/adapter_model.safetensors",
-        "checkpoint-6750/adapter_model.safetensors",
-        "checkpoint-7000/adapter_model.safetensors",
-        "checkpoint-7250/adapter_model.safetensors",
-        "checkpoint-750/adapter_model.safetensors",
-        "checkpoint-7500/adapter_model.safetensors",
-        "checkpoint-7750/adapter_model.safetensors",
-        "checkpoint-8000/adapter_model.safetensors",
-        "checkpoint-8250/adapter_model.safetensors",
-        "checkpoint-8500/adapter_model.safetensors",
-        "checkpoint-8750/adapter_model.safetensors",
-        "checkpoint-9000/adapter_model.safetensors",
-        "checkpoint-9250/adapter_model.safetensors",
-        "checkpoint-9500/adapter_model.safetensors",
-        "checkpoint-9750/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1341,49 +1182,9 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 21,
+      "files": 10,
       "weights": [
-        "checkpoint-10000/adapter_model.safetensors",
         "final/adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-frontier-9b-champion-r20shrink25-lora",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 6,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-frontier-r33-challenger-lora",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 6,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-frontier-r37opc-challenger-lora",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 6,
-      "weights": [
-        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -1394,10 +1195,9 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 30,
+      "files": 20,
       "weights": [
-        "adapter_model.safetensors",
-        "checkpoint-400/adapter_model.safetensors"
+        "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
@@ -1408,7 +1208,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 18,
+      "files": 19,
       "weights": [
         "adapter_model.safetensors"
       ],
@@ -1421,16 +1221,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 118,
+      "files": 23,
       "weights": [
-        "checkpoint-100/adapter_model.safetensors",
-        "checkpoint-125/adapter_model.safetensors",
-        "checkpoint-150/adapter_model.safetensors",
-        "checkpoint-175/adapter_model.safetensors",
-        "checkpoint-200/adapter_model.safetensors",
-        "checkpoint-25/adapter_model.safetensors",
-        "checkpoint-50/adapter_model.safetensors",
-        "checkpoint-75/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1442,38 +1234,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 46,
+      "files": 23,
       "weights": [
-        "checkpoint-105/adapter_model.safetensors",
-        "checkpoint-200/adapter_model.safetensors",
-        "final/adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-ring-v1",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 31,
-      "weights": [
-        "checkpoint-200/adapter_model.safetensors",
-        "final/adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/salad-ring-v1b",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 40,
-      "weights": [
-        "checkpoint-200/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1485,9 +1247,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 42,
+      "files": 28,
       "weights": [
-        "checkpoint-200/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1499,9 +1260,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 41,
+      "files": 26,
       "weights": [
-        "checkpoint-200/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1513,12 +1273,8 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 67,
+      "files": 24,
       "weights": [
-        "checkpoint-100/adapter_model.safetensors",
-        "checkpoint-150/adapter_model.safetensors",
-        "checkpoint-200/adapter_model.safetensors",
-        "checkpoint-50/adapter_model.safetensors",
         "final/adapter_model.safetensors"
       ],
       "bench": null,
@@ -1530,7 +1286,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -1544,24 +1300,13 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
       "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/storage-probe-public",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
     },
     {
       "id": "SZLHOLDINGS/szl-block-kv",
@@ -1608,6 +1353,19 @@
       "trained": false
     },
     {
+      "id": "SZLHOLDINGS/szl-governed-grounded-0p8b-p1",
+      "class": "TRAINED_WEIGHTS",
+      "pipeline": null,
+      "library": null,
+      "files": 22,
+      "weights": [
+        "final/adapter_model.safetensors"
+      ],
+      "bench": null,
+      "operational": false,
+      "trained": true
+    },
+    {
       "id": "SZLHOLDINGS/szl-governed-norm",
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
@@ -1624,17 +1382,6 @@
       "pipeline": null,
       "library": null,
       "files": 12,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/szl-infra-bins",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1669,7 +1416,7 @@
       "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
       "library": "numpy",
-      "files": 66,
+      "files": 67,
       "weights": [],
       "bench": null,
       "operational": false,
@@ -1677,9 +1424,9 @@
     },
     {
       "id": "SZLHOLDINGS/szl-khipu-kernels",
-      "class": "KERNEL_SOFTWARE",
+      "class": "CODE_OR_SCRIPTS",
       "pipeline": null,
-      "library": "kernels",
+      "library": null,
       "files": 12,
       "weights": [],
       "bench": null,
@@ -1753,19 +1500,6 @@
       "trained": false
     },
     {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 23,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
       "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
@@ -1787,7 +1521,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "transformers",
-      "files": 16,
+      "files": 17,
       "weights": [
         "model.safetensors"
       ],
@@ -1800,7 +1534,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "szl-receiptagent-qwen35-0.8b-v2-merged-Q4_K_M.gguf"
       ],
@@ -1830,63 +1564,13 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "szl-receiptagent-qwen35-0.8b-v3-Q4_K_M.gguf"
       ],
       "bench": null,
       "operational": false,
       "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 51,
-      "weights": [
-        "adapter_model.safetensors",
-        "checkpoint-200/adapter_model.safetensors",
-        "final/adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
-      "class": "TRAINED_WEIGHTS",
-      "pipeline": "text-generation",
-      "library": "peft",
-      "files": 22,
-      "weights": [
-        "adapter_model.safetensors"
-      ],
-      "bench": null,
-      "operational": false,
-      "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/szl-specdecode",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 4,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
-    },
-    {
-      "id": "SZLHOLDINGS/szl-train-puzzles-7b-v1",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 5,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
     },
     {
       "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
@@ -1915,7 +1599,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 37,
+      "files": 35,
       "weights": [
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
@@ -1929,24 +1613,13 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": "peft",
-      "files": 13,
+      "files": 14,
       "weights": [
         "adapter_model.safetensors"
       ],
       "bench": null,
       "operational": false,
       "trained": true
-    },
-    {
-      "id": "SZLHOLDINGS/wave-logs",
-      "class": "CODE_OR_SCRIPTS",
-      "pipeline": null,
-      "library": null,
-      "files": 81,
-      "weights": [],
-      "bench": null,
-      "operational": false,
-      "trained": false
     },
     {
       "id": "SZLHOLDINGS/willay-r1",
@@ -1969,7 +1642,7 @@
       "class": "TRAINED_WEIGHTS",
       "pipeline": "text-generation",
       "library": null,
-      "files": 3,
+      "files": 4,
       "weights": [
         "willay-r1-Q4_K_M.gguf"
       ],
