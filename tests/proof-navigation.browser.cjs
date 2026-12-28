@@ -45,7 +45,7 @@ async function run() {
     try { await callback(); checks += 1; console.log(`PASS ${name}`); }
     catch (error) { failures.push(`${name}: ${error.message}`); console.error(`FAIL ${name}: ${error.message}`); }
   };
-  async function pageAt(width, height, pathname = '/', options = {}) {
+  async function pageAt(width, height, pathname = '/', options = {}, listingFixtures = {}) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', ...options });
     const errors = [];
     const staleAssetRequests = [];
@@ -59,7 +59,14 @@ async function run() {
     page.on('requestfailed', request => {
       if (new URL(request.url()).origin === origin) errors.push(`${request.url()}: ${request.failure()?.errorText}`);
     });
-    await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin) return route.continue();
+      if (url.origin === 'https://huggingface.co' && Object.hasOwn(listingFixtures, url.pathname)) {
+        return route.fulfill({ json: listingFixtures[url.pathname], headers: { 'access-control-allow-origin': '*' } });
+      }
+      return route.abort();
+    });
     await page.goto(origin + pathname, { waitUntil: 'networkidle' });
     page.proofErrors = errors;
     page.staleAssetRequests = staleAssetRequests;
@@ -119,8 +126,39 @@ async function run() {
           .map(node => node.textContent));
         assert.deepEqual(clipped, []);
       });
+      if (width === 1440) await inspect('catalog search and filters preserve an unavailable read', async () => {
+        const panel = page.locator('#atlasResources [data-kind="unavailable"]');
+        await panel.waitFor();
+        await page.locator('#atlasSearch').fill('WINK');
+        await page.locator('.filter-btn[data-filter="MODEL"]').click();
+        assert.equal(await panel.count(), 1);
+        assert.equal(await page.locator('#atlasModels').textContent(), '—');
+        assert.match(await page.locator('#atlasResultCount').textContent(), /unavailable/i);
+      });
       await page.close();
     }
+    const partial = await pageAt(1440, 1000, '/', {}, {
+      '/api/models': [{ id: 'SZLHOLDINGS/fixture-model' }],
+      '/api/collections': [],
+      '/api/buckets/SZLHOLDINGS': [],
+    });
+    await inspect('partial catalog distinguishes failed sources from observed empty results', async () => {
+      assert.equal(await partial.locator('#atlasState').getAttribute('data-state'), 'partial');
+      assert.equal(await partial.locator('#atlasTotal').textContent(), '—');
+      assert.equal(await partial.locator('#atlasModels').textContent(), '1');
+      assert.equal(await partial.locator('#atlasDatasets').textContent(), '—');
+      assert.equal(await partial.locator('#atlasCollections').textContent(), '0');
+      await partial.locator('.filter-btn[data-filter="DATASET"]').click();
+      assert.equal(await partial.locator('#atlasResources [data-kind="unavailable"]').count(), 1);
+      await partial.locator('.filter-btn[data-filter="COLLECTION"]').click();
+      assert.match(await partial.locator('#atlasResultCount').textContent(), /^0 public artifacts/);
+      await partial.locator('.filter-btn[data-filter="MODEL"]').click();
+      assert.equal(await partial.locator('#atlasResources a.resource').count(), 1);
+      await partial.locator('#atlasSearch').fill('unlisted');
+      await partial.locator('.filter-btn[data-filter="ALL"]').click();
+      assert.match(await partial.locator('#atlasResultCount').textContent(), /available sources/i);
+    });
+    await partial.close();
     const motion = await pageAt(1440, 1000, '/', { reducedMotion: 'no-preference' });
     await inspect('decorative entry effects never hide evidence sections', async () => {
       const hidden = await motion.locator('main > section').evaluateAll(nodes => nodes
