@@ -162,6 +162,23 @@ HUB_SPACE_API = re.compile(r"https://huggingface\.co/api/spaces/(SZLHOLDINGS/[A-
 SPACE_HOST = re.compile(r"https://([a-z0-9-]+\.(?:static\.)?hf\.space)\b")
 
 
+def check_artifact_projection(models, inventory_models, gen):
+    """Allow intact historical snapshots, reject partial or inconsistent new ones."""
+    schema = models.get("artifact_evidence_schema")
+    rows = models["models"]
+    present = any("artifact_observation" in row for row in rows)
+    if schema is None and not present and "legacy_trained_semantics" not in models:
+        return  # legacy snapshot, not an assertion of training
+    if (schema != gen.ARTIFACT_EVIDENCE_SCHEMA
+            or models.get("legacy_trained_semantics") != gen.LEGACY_TRAINED_SEMANTICS):
+        raise ValueError("artifact observation schema or legacy semantics mismatch")
+    revisions = {row["id"]: row.get("repository_sha") for row in inventory_models}
+    for row in rows:
+        expected = gen.artifact_observation(row["weights"], revisions[row["id"]])
+        if row.get("artifact_observation") != expected:
+            raise ValueError("artifact observation is missing or inconsistent")
+
+
 def check_generated_hf_inventory() -> None:
     """Generated Hub inventory: schema, self-consistency, links, freshness.
 
@@ -279,6 +296,7 @@ def check_generated_hf_inventory() -> None:
     assert sum(models["counts"].values()) == len(models["models"])
     for row in models["models"]:
         assert row["trained"] is (row["class"] in ("TRAINED_WEIGHTS", "NANO_SYNTHETIC")), row["id"]
+    check_artifact_projection(models, resources["models"], gen)
     assert not re.search(r"\b\d+ (public )?(Hub )?(models|datasets|Spaces)\b", models["reader_guide"]), (
         "models.json prose must not type Hub counts"
     )

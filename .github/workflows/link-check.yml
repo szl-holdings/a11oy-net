@@ -57,6 +57,12 @@ jobs:
       - name: Validate proof registry surface
         run: python3 scripts/check_proof_surface.py
 
+      - name: Validate model artifact evidence and frontend contract
+        run: |
+          python3 -m unittest discover -s tests -p test_generate_hf_inventory.py
+          python3 -O -m unittest discover -s tests -p test_artifact_observation.py
+          node --test tests/test_inventory_artifact_evidence.cjs
+
       - name: Validate historical evidence bindings and tamper regressions
         run: |
           python3 scripts/check_evidence_bindings.py

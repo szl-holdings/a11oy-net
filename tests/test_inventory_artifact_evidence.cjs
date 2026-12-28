@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: Apache-2.0
+// Offline DOM contract tests for the actual inventory frontend script.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const {test} = require('node:test');
+const code = fs.readFileSync(path.join(__dirname,'../scripts/inventory_cards.js'),'utf8');
+const REV='a'.repeat(40);
+const ID='SZLHOLDINGS/fixture';
+class Element {
+  constructor(tag) { this.tag=tag; this.children=[]; this.attrs={}; this._text=''; }
+  appendChild(child) { this.children.push(child); return child; }
+  setAttribute(key,value) { this.attrs[key]=value; }
+  get textContent() { return this._text + this.children.map(c=>c.textContent).join(' '); }
+  set textContent(value) { this._text=String(value); this.children=[]; }
+  addEventListener(){}
+}
+function fixtures() {
+  const inventory={observed_at:'2026-12-27T00:00:00Z',schema:'szl.public-hf-inventory/v5',counts:{models:1},
+    resources:{models:[{id:ID,repository_sha:REV}],datasets:[],spaces:[],buckets:[]}};
+  const row={id:ID,class:'TRAINED_WEIGHTS',files:1,trained:true,weights:['model.gguf'],
+    artifact_observation:{repository_revision:REV,candidate_presence:'CANDIDATE_LISTED',
+      candidates:[{path:'model.gguf',kind:'GGUF_FILENAME'}],training_evidence:'UNKNOWN',
+      evaluation_verified:false,runtime_verified:false,production_authorized:false}};
+  const contract={captured_at:inventory.observed_at,artifact_evidence_schema:'szl.public-artifact-observation/v1',
+    legacy_trained_semantics:'DEPRECATED_FILENAME_CLASS_ONLY_NOT_TRAINING_EVIDENCE',models:[row],
+    classes:{TRAINED_WEIGHTS:'Fully trained production model'}};
+  return {inventory,contract,row};
+}
+async function render({inventory,contract}) {
+  const root=new Element('main');
+  const document={getElementById:id=>id==='inventory-cards'?root:null,createElement:tag=>new Element(tag)};
+  const fetch=async url=>({ok:true,json:async()=>url==='/public-inventory.json'?inventory:contract});
+  vm.runInNewContext(code,{document,fetch,Date,Promise,Set,Number,Object,Array,isFinite});
+  await new Promise(resolve=>setImmediate(resolve));
+  return root.textContent;
+}
+test('valid exact observation is descriptive, not training',async()=>{
+  const out=await render(fixtures());
+  assert.match(out,/ARTIFACT CANDIDATES/);
+  assert.match(out,/1 candidate filenames/);
+  assert.match(out,/Training, evaluation and runtime are unverified/);
+  assert.doesNotMatch(out,/Fully trained|TRAINED_WEIGHTS/);
+});
+test('legacy neutral label',async()=>{
+  const f=fixtures();delete f.contract.artifact_evidence_schema;delete f.contract.legacy_trained_semantics;delete f.row.artifact_observation;
+  const out=await render(f);assert.match(out,/LEGACY CLASS ONLY/);assert.doesNotMatch(out,/TRAINED_WEIGHTS|Fully trained/);
+});
+test('mismatched revision held',async()=>{
+  const f=fixtures();f.row.artifact_observation.repository_revision='b'.repeat(40);
+  const out=await render(f);assert.match(out,/EVIDENCE UNAVAILABLE/);assert.doesNotMatch(out,/1 candidate filenames/);
+});
+test('mismatched capture held',async()=>{
+  const f=fixtures();f.contract.captured_at='2026-12-26T00:00:00Z';
+  assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('positive authority claims rejected',async()=>{
+  const f=fixtures();f.row.artifact_observation.production_authorized=true;
+  assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('partial marker rejected',async()=>{
+  const f=fixtures();delete f.contract.artifact_evidence_schema;
+  assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('duplicate row rejected',async()=>{
+  const f=fixtures();f.contract.models.push(f.row);
+  assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('mismatched filenames rejected',async()=>{
+  const f=fixtures();f.row.weights=['other.gguf'];
+  assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('no candidate preserves known lack of listed filenames',async()=>{
+  const f=fixtures();f.row.weights=[];f.row.artifact_observation.candidates=[];f.row.artifact_observation.candidate_presence='NO_CANDIDATE_LISTED';
+  const out=await render(f);assert.match(out,/NO CANDIDATE LISTED/);assert.match(out,/0 candidate filenames/);
+});
+test('unknown contract held',async()=>{
+  const f=fixtures();f.contract=null;assert.match(await render(f),/EVIDENCE UNAVAILABLE/);
+});
+test('backend-generated observation renders end-to-end',async()=>{
+  const {execFileSync}=require('node:child_process');
+  const generator=path.join(__dirname,'../scripts/generate_hf_inventory.py');
+  const py=`
+import importlib.util,json,sys
+spec=importlib.util.spec_from_file_location("gen",sys.argv[1])
+g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+item={"id":"SZLHOLDINGS/fixture","sha":"a"*40,"private":False,"siblings":[{"rfilename":"adapter_model.safetensors"}]}
+counts={"models":1,"datasets":0,"spaces":0,"kernels":0}
+inventory={"observed_at":"2026-12-27T00:00:00Z","counts":counts,"resources":{"models":[g.model_row(item)],"datasets":[],"spaces":[],"buckets":[]}}
+contract=g.build_models_contract({"models":[],"classes":dict.fromkeys(g.CLASS_ORDER,"fixture")},[item],inventory)
+print(json.dumps({"inventory":inventory,"contract":contract}))
+`;
+  const actual=JSON.parse(execFileSync('python3',['-c',py,generator],{encoding:'utf8'}));
+  const out=await render(actual);
+  assert.match(out,/ARTIFACT CANDIDATES/);assert.match(out,/1 candidate filenames/);
+  assert.doesNotMatch(out,/TRAINED_WEIGHTS|Fully trained/);
+});
