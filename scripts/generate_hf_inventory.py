@@ -1015,6 +1015,40 @@ def bench_still_bound(bench: Any, files: list[str]) -> bool:
     return any(fnmatch.fnmatchcase(name, source) for name in files)
 
 
+ARTIFACT_EVIDENCE_SCHEMA = "szl.public-artifact-observation/v1"
+LEGACY_TRAINED_SEMANTICS = "DEPRECATED_FILENAME_CLASS_ONLY_NOT_TRAINING_EVIDENCE"
+
+
+def artifact_observation(weights: list[str], revision: Any) -> dict[str, Any]:
+    """Descriptive file candidates only; no downloaded bytes or receipts."""
+    revision = (
+        revision if isinstance(revision, str)
+        and re.fullmatch(r"[0-9a-f]{40}", revision)
+        and revision != "0" * 40 else None
+    )
+    candidates = []
+    for path in sorted(set(weights)):
+        name = path.rsplit("/", 1)[-1]
+        if name in ("adapter_model.safetensors", "adapter_model.bin"):
+            kind = "ADAPTER_FILENAME"
+        elif name.endswith(".npz"):
+            kind = "NPZ_ARRAY_FILENAME"
+        elif name.endswith(".gguf"):
+            kind = "GGUF_FILENAME"
+        else:
+            kind = "WEIGHT_FILENAME_UNQUALIFIED"
+        candidates.append({"path": path, "kind": kind})
+    return {
+        "repository_revision": revision,
+        "candidate_presence": "CANDIDATE_LISTED" if candidates else "NO_CANDIDATE_LISTED",
+        "candidates": candidates,
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": False,
+        "runtime_verified": False,
+        "production_authorized": False,
+    }
+
+
 def build_models_contract(prior: dict[str, Any], raw_models: list[dict[str, Any]], inventory: dict[str, Any]) -> dict[str, Any]:
     contract = copy.deepcopy(prior)
     prior_rows = {str(row.get("id")): row for row in prior.get("models", []) if isinstance(row, dict)}
@@ -1039,6 +1073,7 @@ def build_models_contract(prior: dict[str, Any], raw_models: list[dict[str, Any]
                 "library": item.get("library_name"),
                 "files": len(files),
                 "weights": weight_files(files),
+                "artifact_observation": artifact_observation(weight_files(files), item.get("sha")),
                 "bench": carried_bench,
                 "operational": False,
                 "trained": klass in ("TRAINED_WEIGHTS", "NANO_SYNTHETIC"),
@@ -1051,8 +1086,8 @@ def build_models_contract(prior: dict[str, Any], raw_models: list[dict[str, Any]
         raise GenerationError(f"classifier produced undefined classes: {sorted(unknown)}")
     surface = contract.setdefault("surface", {})
     surface["meaning"] = (
-        "Generated file-presence classification of every public Hub model card. TRAINED means weight "
-        "files exist. KERNEL-SOFTWARE means source/tests, not a LoRA. ROADMAP means an empty or "
+        "Generated file-presence classification of every public Hub model card. The deprecated TRAINED class means candidate weight "
+        "filenames are listed, not that training occurred. KERNEL-SOFTWARE means source/tests, not a LoRA. ROADMAP means an empty or "
         "roadmap-tagged card. NANO means synthetic npz. A listed URL is location only. Reachability is "
         "never quality. This origin does not train, bench, or serve weights."
     )
@@ -1074,6 +1109,8 @@ def build_models_contract(prior: dict[str, Any], raw_models: list[dict[str, Any]
         "lists; class rules in " + GENERATOR + " classify_model(). File presence only: no weight is "
         "downloaded, loaded, or evaluated."
     )
+    contract["artifact_evidence_schema"] = ARTIFACT_EVIDENCE_SCHEMA
+    contract["legacy_trained_semantics"] = LEGACY_TRAINED_SEMANTICS
     contract["trained_all"] = all(row["trained"] for row in rows)
     contract["hub"] = {
         "org": ORG,

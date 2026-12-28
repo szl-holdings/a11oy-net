@@ -258,6 +258,27 @@ class GeneratorTest(TestCase):
         self.assertIs(contract["trained_all"], False)
         self.assertFalse(any(row["operational"] for row in rows.values()))
 
+    def test_artifact_observation_is_not_training_or_full_checkpoint_evidence(self) -> None:
+        self.site.run(T1)
+        models = self.site.read(gen.MODELS_PATH)
+        inventory = self.site.read(gen.INVENTORY_PATH)
+        revisions = {row["id"]: row["repository_sha"] for row in inventory["resources"]["models"]}
+        self.assertEqual(models["artifact_evidence_schema"], gen.ARTIFACT_EVIDENCE_SCHEMA)
+        self.assertEqual(models["legacy_trained_semantics"], gen.LEGACY_TRAINED_SEMANTICS)
+        for row in models["models"]:
+            evidence = row["artifact_observation"]
+            self.assertEqual(evidence, gen.artifact_observation(row["weights"], revisions[row["id"]]))
+            self.assertEqual(evidence["training_evidence"], "UNKNOWN")
+            self.assertIs(evidence["evaluation_verified"], False)
+            self.assertIs(evidence["runtime_verified"], False)
+            self.assertIs(evidence["production_authorized"], False)
+        a = gen.artifact_observation(["adapter_model.safetensors", "q.gguf", "table.npz"], "a" * 40)
+        self.assertEqual([c["kind"] for c in a["candidates"]],
+                         ["ADAPTER_FILENAME", "GGUF_FILENAME", "NPZ_ARRAY_FILENAME"])
+        self.assertEqual(a["training_evidence"], "UNKNOWN")
+        self.assertIsNone(gen.artifact_observation([], "0" * 40)["repository_revision"])
+        self.assertEqual(gen.artifact_observation([], None)["candidate_presence"], "NO_CANDIDATE_LISTED")
+
     def test_unwitnessed_generated_contracts_remain_snapshots(self) -> None:
         self.site.run(T1)
         self.assertEqual(self.site.read(gen.CURRENT_PATH)["evidence_class"], "SNAPSHOT")
