@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#080c14" />
 <meta name="color-scheme" content="dark" />
 <meta name="referrer" content="no-referrer" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+iQGpHyQDYdPUtStKUJn+V08k/nIMBjPtmX5670FaHw=' 'sha256-N0YAsWSKHr+cRinGeza2dSlvp+unKvILVN/6jQ4CB+4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://huggingface.co https://a-11-oy.com; font-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+iQGpHyQDYdPUtStKUJn+V08k/nIMBjPtmX5670FaHw=' 'sha256-1N/mRunXlVQoqh0y9s1pfJ/cVpWViqzVfiRHu9Rvzvo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://huggingface.co https://a-11-oy.com; font-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; upgrade-insecure-requests" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <title>a11oy Proof Registry | SZL Holdings</title>
 <meta name="description" content="RECORD on a11oy.net: Hub atlas and ROADMAP live here. Inspect receipts, diligence, and public-estate metadata without cloning the product verifier." />
@@ -1239,6 +1239,7 @@ footer{padding-top:var(--break)}
   }
 
   var resources=[], activeFilter="ALL";
+  var observedTypes=new Set();
   var atlasPolicy=window.A11oyAtlasPolicy;
   var grid=document.getElementById("atlasResources"), search=document.getElementById("atlasSearch"), note=document.getElementById("atlasNote");
   var atlasState=document.getElementById("atlasState");
@@ -1291,10 +1292,22 @@ footer{padding-top:var(--break)}
   }
 
   function render(){
+    // Preserve the pending snapshot or unavailable panel until a source has returned.
+    if(!observedTypes.size)return;
+    if(activeFilter!=="ALL"&&!observedTypes.has(activeFilter)){
+      grid.replaceChildren(emptyPanel("unavailable","UNAVAILABLE","This listing source is unavailable.","Select another category to see the listings that returned."));
+      resultCount.textContent="The selected category is unavailable.";
+      return;
+    }
     var query=search.value.trim().toLowerCase();
     var shown=resources.filter(function(item){return (activeFilter==="ALL"||item.type===activeFilter)&&(!query||item.name.toLowerCase().indexOf(query)!==-1);});
     grid.replaceChildren();
     if(!shown.length){
+      if(activeFilter==="ALL"&&observedTypes.size<specs.length){
+        grid.append(emptyPanel("partial","PARTIAL","No matching listings from the available sources.","Other listing sources are unavailable."));
+        resultCount.textContent="0 matching public artifacts from the available sources.";
+        return;
+      }
       var kind=query ? "no-results" : "cleared";
       var kicker=query ? "NO RESULTS" : "CLEARED";
       grid.append(emptyPanel(kind,kicker,"No public resource matches this view.","This is an empty filter result, not an inventory count."));
@@ -1336,6 +1349,7 @@ footer{padding-top:var(--break)}
     results.forEach(function(result){
       if(result.status!=="fulfilled"){failures.push(String(result.reason));return;}
       var spec=result.value.spec;
+      observedTypes.add(spec.type);
       result.value.items.forEach(function(item){
         var id=String(item.id||item.slug||"");
         var admission=atlasPolicy.classify(spec.type,id,item.title);
@@ -1350,11 +1364,7 @@ footer{padding-top:var(--break)}
     var datasets=resources.filter(function(x){return x.type==="DATASET";}).length;
     var collections=resources.filter(function(x){return x.type==="COLLECTION";}).length;
     var buckets=resources.filter(function(x){return x.type==="BUCKET";}).length;
-    document.getElementById("atlasTotal").textContent=resources.length;
-    document.getElementById("atlasModels").textContent=models;
-    document.getElementById("atlasDatasets").textContent=datasets;
-    document.getElementById("atlasCollections").textContent=collections;
-    document.getElementById("atlasBuckets").textContent=buckets;
+
     grid.setAttribute("aria-busy","false");
     observedAt.textContent="Browser read at "+new Date().toISOString()+" · "+returned+"/"+specs.length+" public sources returned.";
     if(returned===0){
@@ -1366,6 +1376,11 @@ footer{padding-top:var(--break)}
       resultCount.textContent="Inventory unavailable; this is not an observed-empty result.";
       return;
     }
+    document.getElementById("atlasTotal").textContent=returned===specs.length ? resources.length : "—";
+    document.getElementById("atlasModels").textContent=observedTypes.has("MODEL") ? models : "—";
+    document.getElementById("atlasDatasets").textContent=observedTypes.has("DATASET") ? datasets : "—";
+    document.getElementById("atlasCollections").textContent=observedTypes.has("COLLECTION") ? collections : "—";
+    document.getElementById("atlasBuckets").textContent=observedTypes.has("BUCKET") ? buckets : "—";
     setAtlasState(failures.length ? "partial" : "observed",failures.length ? "PARTIAL" : "OBSERVED");
     note.textContent=failures.length
       ? "PARTIAL: "+failures.join(" · ")+". "+evidenceBoundary
