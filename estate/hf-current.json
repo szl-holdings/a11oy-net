@@ -41,7 +41,7 @@
     "source_git_blob": "bf8b2a1d8612bf61bf9bf1c0710b3a4eea329a22",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "8e3ecb0054bc6bb344af6e91785c11e44f42fefb",
+    "source_revision": "a8a0e15fea8b5a86cbff0659060d75d3cc6bdd25",
     "source_sha256": "76ed1875b7171bb1f7ad659368b020e826eeb12a3424a5c824a255c31aeac270"
   },
   "claim_boundaries": {
@@ -125,13 +125,13 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-27T05:24:44Z",
-  "observed_date": "2026-12-27",
+  "observed_at": "2026-12-28T05:27:25Z",
+  "observed_date": "2026-12-28",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "schema": "szl.hf-current/v2",
   "source": "/public-inventory.json",
-  "source_content_sha256": "bbf34ad6b62763f89cdaae79e9ec621797f5585f0d7c7688dda551d7c75fb27e",
+  "source_content_sha256": "0b83691bc6f92b655de8c67c52442fe288a62735290444d4b9b170a52e4e70a5",
   "spaces_by_runtime_stage": {
     "RUNNING": 92
   }
