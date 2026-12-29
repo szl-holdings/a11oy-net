@@ -1,9 +1,9 @@
 {
   "counts": {
-    "datasets": 156,
+    "datasets": 155,
     "kernels": 14,
     "models": 123,
-    "spaces": 92
+    "spaces": 91
   },
   "historical_portfolio_contract_replaced": false,
   "historical_snapshots": [
@@ -13,7 +13,7 @@
     }
   ],
   "model_quality_inferred": false,
-  "observed_at": "2026-12-29T01:56:30Z",
+  "observed_at": "2026-12-29T03:49:20Z",
   "production_authorization": false,
   "retained_source_path": "/estate/canonical-hf-manifest.json",
   "runtime_readiness_inferred": false,
@@ -37,9 +37,9 @@
     "visibility": "public-only"
   },
   "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-  "source_git_blob": "af713a343e4eb758700ffb2c4e668a67c9817f43",
+  "source_git_blob": "a23c26809bb59e80fbac721462f143676102dfd7",
   "source_path": "docs/huggingface-ecosystem-manifest.json",
   "source_repository": "szl-holdings/a11oy",
-  "source_revision": "3d83151e262dd044a92b1630b22079cb172256b7",
-  "source_sha256": "ae9ae6ad35ad2ad605e6fe5f9fce28ebfbfe6febfee12b9406faba4c88088771"
+  "source_revision": "ad4d43ef8657ba1a5f1d8d4944afa13fe5634e57",
+  "source_sha256": "636d2f606612966f9d012420e055c344490dd63b4399f1c6ec06b484300bbbf2"
 }

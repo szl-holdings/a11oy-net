@@ -1,10 +1,10 @@
 {
   "canonical_membership_source": {
     "counts": {
-      "datasets": 156,
+      "datasets": 155,
       "kernels": 14,
       "models": 123,
-      "spaces": 92
+      "spaces": 91
     },
     "historical_portfolio_contract_replaced": false,
     "historical_snapshots": [
@@ -14,7 +14,7 @@
       }
     ],
     "model_quality_inferred": false,
-    "observed_at": "2026-12-29T01:56:30Z",
+    "observed_at": "2026-12-29T03:49:20Z",
     "production_authorization": false,
     "retained_source_path": "/estate/canonical-hf-manifest.json",
     "runtime_readiness_inferred": false,
@@ -38,11 +38,11 @@
       "visibility": "public-only"
     },
     "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-    "source_git_blob": "af713a343e4eb758700ffb2c4e668a67c9817f43",
+    "source_git_blob": "a23c26809bb59e80fbac721462f143676102dfd7",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "3d83151e262dd044a92b1630b22079cb172256b7",
-    "source_sha256": "ae9ae6ad35ad2ad605e6fe5f9fce28ebfbfe6febfee12b9406faba4c88088771"
+    "source_revision": "ad4d43ef8657ba1a5f1d8d4944afa13fe5634e57",
+    "source_sha256": "636d2f606612966f9d012420e055c344490dd63b4399f1c6ec06b484300bbbf2"
   },
   "claim_boundaries": {
     "collections_and_buckets": "OUTSIDE_REPOSITORY_MEMBERSHIP_SCOPE",
@@ -62,7 +62,7 @@
       "total": 1
     },
     "datasets": {
-      "covered": 34,
+      "covered": 33,
       "interpretation": "MEMBERSHIP_IN_AT_LEAST_ONE_PUBLIC_COLLECTION",
       "missing_ids": [
         "SZLHOLDINGS/SZLHOLDINGS",
@@ -189,7 +189,7 @@
         "SZLHOLDINGS/x402-protocol-sft-v1"
       ],
       "state": "PARTIAL",
-      "total": 156
+      "total": 155
     },
     "kernels": {
       "covered": 0,
@@ -338,7 +338,7 @@
       "total": 123
     },
     "spaces": {
-      "covered": 37,
+      "covered": 36,
       "interpretation": "MEMBERSHIP_IN_AT_LEAST_ONE_PUBLIC_COLLECTION",
       "missing_ids": [
         "SZLHOLDINGS/README",
@@ -398,21 +398,21 @@
         "SZLHOLDINGS/yarqa-argo-receipts"
       ],
       "state": "PARTIAL",
-      "total": 92
+      "total": 91
     }
   },
-  "content_sha256": "c72fadbd9dad52434b9159bd52feb84e93deb4812506356892be55687c570390",
+  "content_sha256": "22e87943b667686cf9f688a17bae874572789d1f3a50e4bf4ba774100360e987",
   "counts": {
     "buckets": 1,
     "collections": 22,
-    "datasets": 156,
-    "hub_artifacts_total": 407,
+    "datasets": 155,
+    "hub_artifacts_total": 405,
     "kernels": 14,
     "models": 123,
-    "public_resources_total": 408,
-    "repository_membership_total": 385,
-    "spaces": 92,
-    "spaces_list_api_rows": 91,
+    "public_resources_total": 406,
+    "repository_membership_total": 383,
+    "spaces": 91,
+    "spaces_list_api_rows": 90,
     "special_spaces_added": 1
   },
   "endpoints": {
@@ -435,7 +435,7 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T02:32:44Z",
+  "observed_at": "2026-12-29T05:32:56Z",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "resources": {
@@ -593,7 +593,7 @@
         "title": "Corpora & Benchmarks"
       },
       {
-        "item_count": 10,
+        "item_count": 9,
         "items": [
           {
             "id": "SZLHOLDINGS/uds-spans-receipts",
@@ -628,11 +628,6 @@
           {
             "id": "SZLHOLDINGS/receipted-unsloth",
             "position": 9,
-            "type": "dataset"
-          },
-          {
-            "id": "SZLHOLDINGS/szl-evidence",
-            "position": 10,
             "type": "dataset"
           },
           {
@@ -894,7 +889,7 @@
         "title": "SZL Flagship Models"
       },
       {
-        "item_count": 33,
+        "item_count": 32,
         "items": [
           {
             "id": "SZLHOLDINGS/a11oy",
@@ -969,11 +964,6 @@
           {
             "id": "SZLHOLDINGS/lyte",
             "position": 17,
-            "type": "space"
-          },
-          {
-            "id": "SZLHOLDINGS/oac-system-health-lab",
-            "position": 18,
             "type": "space"
           },
           {
@@ -1752,9 +1742,9 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/killinchu-osint-corpus",
-        "last_modified": "2026-12-29T02:28:54.000Z",
+        "last_modified": "2026-12-29T05:27:57.000Z",
         "license": "other",
-        "repository_sha": "77a6a4cf2f2b78684673efafeccea1e1278cd4db",
+        "repository_sha": "4cd6c4f097ca6ae6555454e3b4c664c39126de93",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -1968,9 +1958,9 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/readiness-runs",
-        "last_modified": "2026-12-29T02:23:34.000Z",
+        "last_modified": "2026-12-29T05:26:41.000Z",
         "license": "apache-2.0",
-        "repository_sha": "aadf139fcdd2b0edbeecee2569f69505ce27e197",
+        "repository_sha": "1f1a61fe4c92e3ee3daef0beee96e8533ac16d93",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2083,14 +2073,6 @@
         "last_modified": "2026-12-28T15:13:29.000Z",
         "license": "apache-2.0",
         "repository_sha": "02e35e9b1e76a6c8facb8e711cb597e423b3513c",
-        "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
-      },
-      {
-        "gated": false,
-        "id": "SZLHOLDINGS/szl-evidence",
-        "last_modified": "2026-12-28T15:13:36.000Z",
-        "license": "apache-2.0",
-        "repository_sha": "435815c86d931ae66408c0005b9350f57be90f66",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2392,9 +2374,9 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/wink-observatory-data",
-        "last_modified": "2026-12-29T02:29:25.000Z",
+        "last_modified": "2026-12-29T05:30:10.000Z",
         "license": "cc-by-4.0",
-        "repository_sha": "84e4db89a883d4d418efb3490d02a4386e9678ad",
+        "repository_sha": "0d174e05b41a0634514459d70ef752e72707c3c9",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3837,10 +3819,10 @@
         "canonical_live_url": "https://szlholdings-readme.static.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/README",
         "id": "SZLHOLDINGS/README",
-        "last_modified": "2026-12-17T02:13:37.000Z",
+        "last_modified": "2026-12-29T05:24:12.000Z",
         "license": "apache-2.0",
         "listing": "SPECIAL_SPACE_OUTSIDE_LIST_API",
-        "repository_sha": "194101f5836169d94faf2306732309e464657b45",
+        "repository_sha": "909388352d1e3a032a1341eccf49927dfe1f2e4f",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/README",
           "hardware": null,
@@ -3857,18 +3839,18 @@
         "canonical_live_url": "https://szlholdings-a11oy.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/a11oy",
         "id": "SZLHOLDINGS/a11oy",
-        "last_modified": "2026-12-29T02:31:02.000Z",
+        "last_modified": "2026-12-29T03:55:34.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "7d46b4ff27a76f4f11619c3273a8c559f5ecc5fd",
+        "repository_sha": "34d64417df5c2c5d51f9b5f1de6a977cd4ea3ed6",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/a11oy",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "DIFFERS_FROM_REPOSITORY_HEAD",
-          "runtime_sha": "fe9fbceb828c36b7eb2c9876a979d7a6d76dd6e4",
-          "stage": "RUNNING_APP_STARTING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "34d64417df5c2c5d51f9b5f1de6a977cd4ea3ed6",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "a11oy \u2014 Command Center"
@@ -4477,17 +4459,17 @@
         "canonical_live_url": "https://szlholdings-killinchu.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/killinchu",
         "id": "SZLHOLDINGS/killinchu",
-        "last_modified": "2026-12-28T23:04:36.000Z",
+        "last_modified": "2026-12-29T03:43:29.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "fd947ebc3b43ddae81c275132e1bab020015a484",
+        "repository_sha": "eb50fe3b02cfffa13babc2dbc184e061a5743418",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/killinchu",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "fd947ebc3b43ddae81c275132e1bab020015a484",
+          "runtime_sha": "eb50fe3b02cfffa13babc2dbc184e061a5743418",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4557,17 +4539,17 @@
         "canonical_live_url": "https://szlholdings-lyte.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/lyte",
         "id": "SZLHOLDINGS/lyte",
-        "last_modified": "2026-12-28T19:43:34.000Z",
+        "last_modified": "2026-12-29T03:55:15.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "d7444551cf3988af8238e95028d8b867a317ceb3",
+        "repository_sha": "bb087320ac53b16812a0d49fb0f305704c775392",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/lyte",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "d7444551cf3988af8238e95028d8b867a317ceb3",
+          "runtime_sha": "bb087320ac53b16812a0d49fb0f305704c775392",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4632,26 +4614,6 @@
         },
         "sdk": "docker",
         "title": "NEXUS"
-      },
-      {
-        "canonical_live_url": "https://szlholdings-oac-system-health-lab.hf.space/",
-        "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/oac-system-health-lab",
-        "id": "SZLHOLDINGS/oac-system-health-lab",
-        "last_modified": "2026-12-12T16:19:59.000Z",
-        "license": "apache-2.0",
-        "listing": "AUTHOR_LIST_API",
-        "repository_sha": "bcd464e8d7d9bf5dcd1125c954771f53a4038c67",
-        "runtime": {
-          "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/oac-system-health-lab",
-          "hardware": "cpu-basic",
-          "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
-          "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "bcd464e8d7d9bf5dcd1125c954771f53a4038c67",
-          "stage": "RUNNING"
-        },
-        "sdk": "docker",
-        "title": "OAC System Health Lab"
       },
       {
         "canonical_live_url": "https://szlholdings-prove-it.hf.space/",
@@ -4837,17 +4799,17 @@
         "canonical_live_url": "https://szlholdings-szl-command-center.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-command-center",
         "id": "SZLHOLDINGS/szl-command-center",
-        "last_modified": "2026-12-29T02:12:57.000Z",
+        "last_modified": "2026-12-29T02:52:31.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "a2b7945f5316dcd6a7cc449e8dca412526179aaa",
+        "repository_sha": "156b2448599190dd968729e7ee4c876efd9bbe62",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-command-center",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "a2b7945f5316dcd6a7cc449e8dca412526179aaa",
+          "runtime_sha": "156b2448599190dd968729e7ee4c876efd9bbe62",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5023,12 +4985,12 @@
         "repository_sha": "d7ceb37eafaf2d3f906036e807d88056570562fe",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-energy-ledger",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
-          "runtime_sha": null,
-          "stage": "SLEEPING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "d7ceb37eafaf2d3f906036e807d88056570562fe",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL Estate Energy Ledger"
@@ -5077,17 +5039,17 @@
         "canonical_live_url": "https://szlholdings-szl-frontier.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-frontier",
         "id": "SZLHOLDINGS/szl-frontier",
-        "last_modified": "2026-12-29T01:54:16.000Z",
+        "last_modified": "2026-12-29T03:48:05.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "bea66385f155ba82b1f0ba3e8351252839d9d9bb",
+        "repository_sha": "2e168f616c8762da69f5f20e540d740ae72ee3a3",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-frontier",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "bea66385f155ba82b1f0ba3e8351252839d9d9bb",
+          "runtime_sha": "2e168f616c8762da69f5f20e540d740ae72ee3a3",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5103,12 +5065,12 @@
         "repository_sha": "d83560c538b353872d059d8c25cfb343e00799b9",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-frontier-deck",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
           "runtime_sha": "d83560c538b353872d059d8c25cfb343e00799b9",
-          "stage": "SLEEPING"
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL Frontier Deck"
@@ -5163,12 +5125,12 @@
         "repository_sha": "17bf7fb6300959dd59fbed63d85ae97dc1117cb5",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-marketing",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
           "runtime_sha": "17bf7fb6300959dd59fbed63d85ae97dc1117cb5",
-          "stage": "SLEEPING"
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL-MARKETING-1.1 Governed Fact Factory"
@@ -5197,17 +5159,17 @@
         "canonical_live_url": "https://szlholdings-szl-model-inference-lab.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-model-inference-lab",
         "id": "SZLHOLDINGS/szl-model-inference-lab",
-        "last_modified": "2026-12-25T23:29:50.000Z",
+        "last_modified": "2026-12-29T03:44:43.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "78ba38a6700a4bcf028eff26aad4face48fef37c",
+        "repository_sha": "7a30eb1d90816412e5f7be153a7c324c987f8af7",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-model-inference-lab",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "78ba38a6700a4bcf028eff26aad4face48fef37c",
+          "runtime_sha": "7a30eb1d90816412e5f7be153a7c324c987f8af7",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5223,12 +5185,12 @@
         "repository_sha": "36fb7189005f15c3d787a775ed2d01b2e85582d8",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-muhu-frontier",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
-          "runtime_sha": null,
-          "stage": "SLEEPING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "36fb7189005f15c3d787a775ed2d01b2e85582d8",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "MUHU | Research Methodology Frontier"
@@ -5243,12 +5205,12 @@
         "repository_sha": "a6a86ac89991aa2afc129a599523fcf9f7fe0829",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-provenance-pitch",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
-          "runtime_sha": null,
-          "stage": "SLEEPING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "a6a86ac89991aa2afc129a599523fcf9f7fe0829",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL Provenance Pitch"
@@ -5283,12 +5245,12 @@
         "repository_sha": "917ffe20f5820384163e6d1ffab7bbd571c806d9",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-receipt-constellation",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
-          "runtime_sha": null,
-          "stage": "SLEEPING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "917ffe20f5820384163e6d1ffab7bbd571c806d9",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL Receipt Constellation (3D)"
@@ -5563,12 +5525,12 @@
         "repository_sha": "b0f7f56e887c07cbdeb5f0dce5b27abe00fb5d7f",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/training-ledger-explorer",
-          "hardware": null,
+          "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
-          "runtime_sha": null,
-          "stage": "SLEEPING"
+          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
+          "runtime_sha": "b0f7f56e887c07cbdeb5f0dce5b27abe00fb5d7f",
+          "stage": "RUNNING"
         },
         "sdk": "docker",
         "title": "SZL Training Ledger Explorer"
@@ -5597,17 +5559,17 @@
         "canonical_live_url": "https://szlholdings-vertical-services.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/vertical-services",
         "id": "SZLHOLDINGS/vertical-services",
-        "last_modified": "2026-12-28T23:24:26.000Z",
+        "last_modified": "2026-12-29T03:08:42.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "aafa799e6b89dd88d293f597d3c10b02572c97a6",
+        "repository_sha": "5db2b7a90d4aa1278836a81e25f3ae8063afaeb7",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/vertical-services",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "aafa799e6b89dd88d293f597d3c10b02572c97a6",
+          "runtime_sha": "5db2b7a90d4aa1278836a81e25f3ae8063afaeb7",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5677,9 +5639,7 @@
   },
   "schema": "szl.public-hf-inventory/v5",
   "spaces_by_runtime_stage": {
-    "RUNNING": 84,
-    "RUNNING_APP_STARTING": 1,
-    "SLEEPING": 7
+    "RUNNING": 91
   },
   "special_spaces": [
     "SZLHOLDINGS/README"

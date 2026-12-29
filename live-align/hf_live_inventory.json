@@ -13,10 +13,10 @@
     "runtime_stage": "HUB_REPORTED_STAGE_ONLY_NOT_A_HEALTH_PROBE"
   },
   "counts": {
-    "datasets": 156,
+    "datasets": 155,
     "kernels": 14,
     "models": 123,
-    "spaces": 92
+    "spaces": 91
   },
   "drift_vs_committed_snapshots": [
     {
@@ -28,14 +28,14 @@
     },
     {
       "field": "datasets",
-      "live_public": 156,
+      "live_public": 155,
       "site": 38,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
     },
     {
       "field": "spaces_public",
-      "live_public": 92,
+      "live_public": 91,
       "site": 48,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
@@ -49,14 +49,14 @@
     },
     {
       "field": "datasets",
-      "live_public": 156,
+      "live_public": 155,
       "site": 30,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
     },
     {
       "field": "spaces",
-      "live_public": 92,
+      "live_public": 91,
       "site": 48,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
@@ -91,10 +91,11 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T02:32:44Z",
+  "observed_at": "2026-12-29T05:32:56Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
+    "SZLHOLDINGS/a11oy",
     "SZLHOLDINGS/a11oy-factory",
     "SZLHOLDINGS/abstention-receipt-wall",
     "SZLHOLDINGS/agents-studio",
@@ -133,7 +134,6 @@
     "SZLHOLDINGS/measured-honesty-census",
     "SZLHOLDINGS/newton-trust-upgrade",
     "SZLHOLDINGS/nexus",
-    "SZLHOLDINGS/oac-system-health-lab",
     "SZLHOLDINGS/prove-it",
     "SZLHOLDINGS/puriq-markets",
     "SZLHOLDINGS/receiptagent-v3-gguf-demo",
@@ -152,14 +152,20 @@
     "SZLHOLDINGS/szl-cyber-shield",
     "SZLHOLDINGS/szl-dream-architect",
     "SZLHOLDINGS/szl-energy-hologram",
+    "SZLHOLDINGS/szl-energy-ledger",
     "SZLHOLDINGS/szl-forge-lab",
     "SZLHOLDINGS/szl-foundation-confirmation",
     "SZLHOLDINGS/szl-frontier",
+    "SZLHOLDINGS/szl-frontier-deck",
     "SZLHOLDINGS/szl-infra-warden",
     "SZLHOLDINGS/szl-khipu",
+    "SZLHOLDINGS/szl-marketing",
     "SZLHOLDINGS/szl-marketing-1-1",
     "SZLHOLDINGS/szl-model-inference-lab",
+    "SZLHOLDINGS/szl-muhu-frontier",
+    "SZLHOLDINGS/szl-provenance-pitch",
     "SZLHOLDINGS/szl-quartet-product-plane",
+    "SZLHOLDINGS/szl-receipt-constellation",
     "SZLHOLDINGS/szl-receipts-chain",
     "SZLHOLDINGS/szl-research-council",
     "SZLHOLDINGS/szl-router-control",
@@ -173,6 +179,7 @@
     "SZLHOLDINGS/terra-assurance",
     "SZLHOLDINGS/the-grid",
     "SZLHOLDINGS/trace-receipts",
+    "SZLHOLDINGS/training-ledger-explorer",
     "SZLHOLDINGS/truth-router",
     "SZLHOLDINGS/vertical-services",
     "SZLHOLDINGS/wink-observatory",
@@ -182,8 +189,6 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 84,
-    "RUNNING_APP_STARTING": 1,
-    "SLEEPING": 7
+    "RUNNING": 91
   }
 }
