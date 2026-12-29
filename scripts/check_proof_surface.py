@@ -162,6 +162,23 @@ HUB_SPACE_API = re.compile(r"https://huggingface\.co/api/spaces/(SZLHOLDINGS/[A-
 SPACE_HOST = re.compile(r"https://([a-z0-9-]+\.(?:static\.)?hf\.space)\b")
 
 
+def check_artifact_projection(models, inventory_models, gen):
+    """Allow intact historical snapshots, reject partial or inconsistent new ones."""
+    schema = models.get("artifact_evidence_schema")
+    rows = models["models"]
+    present = any("artifact_observation" in row for row in rows)
+    if schema is None and not present and "legacy_trained_semantics" not in models:
+        return  # legacy snapshot, not an assertion of training
+    if (schema != gen.ARTIFACT_EVIDENCE_SCHEMA
+            or models.get("legacy_trained_semantics") != gen.LEGACY_TRAINED_SEMANTICS):
+        raise ValueError("artifact observation schema or legacy semantics mismatch")
+    revisions = {row["id"]: row.get("repository_sha") for row in inventory_models}
+    for row in rows:
+        expected = gen.artifact_observation(row["weights"], revisions[row["id"]])
+        if row.get("artifact_observation") != expected:
+            raise ValueError("artifact observation is missing or inconsistent")
+
+
 def check_generated_hf_inventory() -> None:
     """Generated Hub inventory: schema, self-consistency, links, freshness.
 
@@ -279,6 +296,7 @@ def check_generated_hf_inventory() -> None:
     assert sum(models["counts"].values()) == len(models["models"])
     for row in models["models"]:
         assert row["trained"] is (row["class"] in ("TRAINED_WEIGHTS", "NANO_SYNTHETIC")), row["id"]
+    check_artifact_projection(models, resources["models"], gen)
     assert not re.search(r"\b\d+ (public )?(Hub )?(models|datasets|Spaces)\b", models["reader_guide"]), (
         "models.json prose must not type Hub counts"
     )
@@ -1168,8 +1186,19 @@ def check() -> None:
     assert "counts.kernels || 0" not in inventory_cards
     assert "item.private !== true" in inventory_cards
     assert 'id="invKernels"' in source
-    assert "committed SNAPSHOT classification" in inventory_cards
-    assert "committed MEASURED classification" not in inventory_cards
+    # Model classifications remain historical filename observations, not training evidence.
+    # The frontend contract tests exercise these states through its actual rendering path.
+    for evidence_copy in (
+        'label: "EVIDENCE UNAVAILABLE"',
+        'label: "LEGACY CLASS ONLY"',
+        '"ARTIFACT CANDIDATES" : "NO CANDIDATE LISTED"',
+        "Historical filename classification only. It is not verified training, evaluation or runtime evidence.",
+        "Snapshot filename observations only. Training, evaluation and runtime are unverified.",
+    ):
+        if evidence_copy not in inventory_cards:
+            raise AssertionError(f"model evidence copy missing: {evidence_copy}")
+    if "committed MEASURED classification" in inventory_cards:
+        raise AssertionError("filename classifications must not be presented as measured evidence")
     assert 'label: typeof item.observed_object_count === "number" ? "SNAPSHOT" : "UNAVAILABLE"' in inventory_cards, (
         "unwitnessed bucket-tree counts must render as SNAPSHOT, not MEASURED"
     )

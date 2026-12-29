@@ -169,32 +169,81 @@
     return section;
   }
 
+  function modelEvidence(inventory, contract, item, classified) {
+    var unknown = {
+      label: "EVIDENCE UNAVAILABLE",
+      description: "No consistent model artifact observation; training, evaluation and runtime are unverified.",
+      candidateCount: null,
+      fileCount: null
+    };
+    if (!contract || !classified || !inventory.observed_at ||
+        contract.captured_at !== inventory.observed_at) return unknown;
+    var schema = contract.artifact_evidence_schema;
+    var observation = classified.artifact_observation;
+    if (schema === undefined && observation === undefined &&
+        contract.legacy_trained_semantics === undefined) {
+      return {
+        label: "LEGACY CLASS ONLY",
+        description: "Historical filename classification only. It is not verified training, evaluation or runtime evidence.",
+        candidateCount: null,
+        fileCount: null
+      };
+    }
+    if (schema !== "szl.public-artifact-observation/v1" ||
+        contract.legacy_trained_semantics !== "DEPRECATED_FILENAME_CLASS_ONLY_NOT_TRAINING_EVIDENCE" ||
+        !observation || typeof item.repository_sha !== "string" ||
+        !/^[0-9a-f]{40}$/.test(item.repository_sha) ||
+        /^0{40}$/.test(item.repository_sha) ||
+        observation.repository_revision !== item.repository_sha ||
+        observation.training_evidence !== "UNKNOWN" ||
+        observation.evaluation_verified !== false ||
+        observation.runtime_verified !== false ||
+        observation.production_authorized !== false ||
+        !Array.isArray(observation.candidates) ||
+        !Array.isArray(classified.weights)) return unknown;
+    var paths = observation.candidates.map(function (candidate) {
+      return candidate && typeof candidate.path === "string" ? candidate.path : null;
+    });
+    var listed = classified.weights.slice().sort();
+    var valid = paths.every(function (path) { return path !== null; }) &&
+      paths.length === new Set(paths).size &&
+      paths.slice().sort().length === listed.length &&
+      paths.slice().sort().every(function (path, index) { return path === listed[index]; });
+    if (!valid ||
+        observation.candidate_presence !== (paths.length ? "CANDIDATE_LISTED" : "NO_CANDIDATE_LISTED")) {
+      return unknown;
+    }
+    return {
+      label: paths.length ? "ARTIFACT CANDIDATES" : "NO CANDIDATE LISTED",
+      description: "Snapshot filename observations only. Training, evaluation and runtime are unverified.",
+      candidateCount: paths.length,
+      fileCount: Number.isSafeInteger(classified.files) && classified.files >= 0 ? classified.files : null
+    };
+  }
+
   function modelCards(inventory, contract) {
-    var classes = (contract && contract.classes) || {};
-    var byId = {};
-    var listed = (contract && contract.models) || [];
-    listed.forEach(function (item) { byId[item.id] = item; });
+    var byId = Object.create(null);
+    var listed = contract && Array.isArray(contract.models) ? contract.models : [];
+    listed.forEach(function (item) {
+      if (!item || typeof item.id !== "string") return;
+      byId[item.id] = Object.prototype.hasOwnProperty.call(byId, item.id) ? null : item;
+    });
     return (inventory.resources.models || [])
       .filter(function (item) { return isPublicRow(item) && !isWithheld(item.id); })
       .map(function (item) {
-        var classified = byId[item.id];
-        var klass = classified && classified.class ? classified.class : null;
+        var evidence = modelEvidence(inventory, contract, item, byId[item.id]);
         var metrics = [];
         if (item.license) metrics.push("license " + item.license);
-        if (classified && typeof classified.files === "number") {
-          metrics.push(classified.files + " files");
-        }
+        if (evidence.fileCount !== null) metrics.push(evidence.fileCount + " files");
+        if (evidence.candidateCount !== null) metrics.push(evidence.candidateCount + " candidate filenames");
         if (shortSha(item.repository_sha)) metrics.push("sha " + shortSha(item.repository_sha));
         if (isoDay(item.last_modified)) metrics.push("updated " + isoDay(item.last_modified));
         return card({
-          eyebrow: ["MODEL", item.pipeline_tag || null, klass]
-            .filter(Boolean).join(" · "),
+          eyebrow: ["MODEL", item.pipeline_tag || null, evidence.label].filter(Boolean).join(" · "),
           title: shortName(item.id),
-          description: klass && classes[klass]
-            ? classes[klass]
-            : "Public Hub model card; class not stated in the committed classification.",
+          description: evidence.description,
           metrics: metrics,
-          label: klass || "UNAVAILABLE",
+          label: evidence.label,
           href: hubUrl("MODEL", item.id)
         });
       });
@@ -344,7 +393,7 @@
     root.textContent = "";
     root.appendChild(group(
       "Models",
-      "Class and file counts come from the committed SNAPSHOT classification; a card with no stated class renders UNAVAILABLE.",
+      "Artifact candidates are dated filename observations; training, evaluation and runtime require separate evidence.",
       modelCards(inventory, contract)
     ));
     root.appendChild(group(
