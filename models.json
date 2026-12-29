@@ -4,11 +4,11 @@
     "name": "Models and kernels honesty RECORD",
     "url": "https://a11oy.net/models.json",
     "publisher": "SZL Holdings",
-    "meaning": "Generated file-presence classification of every public Hub model card. TRAINED means weight files exist. KERNEL-SOFTWARE means source/tests, not a LoRA. ROADMAP means an empty or roadmap-tagged card. NANO means synthetic npz. A listed URL is location only. Reachability is never quality. This origin does not train, bench, or serve weights.",
+    "meaning": "Generated file-presence classification of every public Hub model card. The deprecated TRAINED class means candidate weight filenames are listed, not that training occurred. KERNEL-SOFTWARE means source/tests, not a LoRA. ROADMAP means an empty or roadmap-tagged card. NANO means synthetic npz. A listed URL is location only. Reachability is never quality. This origin does not train, bench, or serve weights.",
     "implementation": "static GitHub Pages JSON on the proof origin"
   },
   "reader_guide": "Every public Hub model card is classified here by scripts/generate_hf_inventory.py from the unauthenticated author listing; counts live in the hub block and in /estate/hf-current.json, never in prose. Private repositories are NOT_OBSERVED. A bench block is carried forward from the prior curated record only while its source file is still listed and the class is unchanged; otherwise it is null and remains REPORTED without the benchmark bytes. The KEEP / fold cut stays /spaces.json policy, not a Hub count. This file does not stamp OPERATIONAL or LIVE. Energy is UNAVAILABLE until RAPL/NVML is MEASURED. GPU train is UNAVAILABLE from this runtime. Evaluate kernels and adapters on a-11-oy.com; this origin only indexes the cards.",
-  "captured_at": "2026-12-27T05:24:44Z",
+  "captured_at": "2026-12-29T02:32:44Z",
   "evidence_class": "SNAPSHOT",
   "method": "Unauthenticated Hugging Face API GET /api/models?author=SZLHOLDINGS with expanded sibling file lists; class rules in scripts/generate_hf_inventory.py classify_model(). File presence only: no weight is downloaded, loaded, or evaluated.",
   "operational": false,
@@ -20,7 +20,7 @@
   "hub": {
     "org": "SZLHOLDINGS",
     "models": 123,
-    "datasets": 160,
+    "datasets": 156,
     "spaces": 92,
     "kernels": 14,
     "private": "NOT_OBSERVED",
@@ -51,6 +51,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "c6b4911b6e4b4c922ced458bb7edee99ebdea92d",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -62,6 +76,15 @@
       "library": "gguf",
       "files": 15,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "2971fa6ab166304f79e6f5611701a03924dcae62",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -75,6 +98,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a67e24acb0ec2a7e418b6a62134705f98cde783b",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -88,6 +125,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "968a559e97b43020ed0ba70b3b0462fab565d5db",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -101,6 +152,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "46c10cb507f203cb0f70feda623552a8ddc29e84",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -114,6 +179,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "3fe35372a5ccd44891b66be16e6008ad5c7768af",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -127,6 +206,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "9c6cca6417ce1bf0fe5b2a791d1ef0f77845dc90",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -140,6 +233,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "f443e127e52473ce21618e127e266dfc5f18ee91",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -153,6 +260,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "bef851d1d3df44ebdbba93d744ab9354fb248876",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -166,6 +287,20 @@
       "weights": [
         "mini_embed.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "31139ec0b93570d72a4bd06e7e53f23f0ecbd3ff",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "mini_embed.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -179,6 +314,20 @@
       "weights": [
         "moons.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "e836ee0b2b9c8dc71dbca8b5e2586f01257c363a",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "moons.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -192,6 +341,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "7c802c8b8b9a8600be81c6a941bd279395d43efa",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -205,6 +368,20 @@
       "weights": [
         "receipt_agent.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "4a2ab5fda66f53955eb15487e45ae1f3f9fab563",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "receipt_agent.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -218,6 +395,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "783b2dbc5df2322620b67aea9f2d21f0dba43c5e",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -231,6 +422,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a3ea05fb9a597e49d521388409c754db7aa26b72",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -244,6 +449,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "d7941d65a704778187b871c1f40188e77af0546c",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -258,6 +477,24 @@
         "ReceiptAgent-Qwen35-0.8B-v3-Q4_K_M.gguf",
         "ReceiptAgent-Qwen35-0.8B-v3-f16.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "9d94558edd9befd4895a50425caa94150374aee9",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "ReceiptAgent-Qwen35-0.8B-v3-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          },
+          {
+            "path": "ReceiptAgent-Qwen35-0.8B-v3-f16.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -271,6 +508,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "0f9aa676a9f615cd6b4d6955f51fbe1e51c61252",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -282,6 +533,15 @@
       "library": null,
       "files": 2,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "07687421c054952d8ac3773ae5c87abbdaf95bc2",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -295,6 +555,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "570caed4151831993f08b2f1cc8693ced867a47a",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -308,6 +582,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "b39a1a71299fd8970d9696fd4d86d4c532b76027",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -321,6 +609,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "27b57006b3be69c4b5990dcc76e4a1efd167fc57",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -335,6 +637,24 @@
         "adapter/adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "271875c2751425ed91a1169cf92dadcd079ef9c1",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -348,6 +668,20 @@
       "weights": [
         "SZL-Forge-1.5B-ReceiptAgent-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "5f6a439a67c3eac250b90a21238892405f47c94c",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "SZL-Forge-1.5B-ReceiptAgent-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -361,6 +695,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "4931641e56cf1a82ad76bf7266b5f31228e89e0e",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -376,6 +724,28 @@
         "adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a279ef9bd18ae37420849d68e58f717dc26a5a89",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -392,6 +762,32 @@
         "SZL-Khipu-1.5B-Q5_K_M.gguf",
         "SZL-Khipu-1.5B-Q8_0.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "553cb1ac09d9294d2cea0cf63a19bdae33529552",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "SZL-Khipu-1.5B-F16.gguf",
+            "kind": "GGUF_FILENAME"
+          },
+          {
+            "path": "SZL-Khipu-1.5B-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          },
+          {
+            "path": "SZL-Khipu-1.5B-Q5_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          },
+          {
+            "path": "SZL-Khipu-1.5B-Q8_0.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "eval_receipt.signed.json",
         "evidence_class": "REPORTED"
@@ -409,6 +805,24 @@
         "khipu-abstain-adapter/adapter_model.safetensors",
         "khipu-f16.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "9a33939dd7cce13a8093e0e55667d19f9b3af001",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "khipu-abstain-adapter/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "khipu-f16.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -422,6 +836,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "8a3a4cee8fab0e610f3c740076ad8d608631e4c1",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -435,6 +863,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a6e7da750fb0fc20bda12a23e49150fca901355c",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -448,6 +890,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "f74d4d886be8a2056c8b147cfd5ca11736024233",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -461,6 +917,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "acfd28701da5744aa8a1c71b6b93aefaf2a241f8",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -474,6 +944,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "3d000882894dad82bfae37608c72da72b263fb65",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -487,6 +971,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "38902dcd743c3487b7202e1d86504154f92e9521",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -500,6 +998,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "bcee4f30028fb0ace9f9929f0b20540624926898",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -513,6 +1025,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "152d4a0d34ece7c10d2a44c2e80f6ab4b42ba05f",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -526,6 +1052,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "c40959ed2386ee71cf04182c8bb39b472d4ab007",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -539,6 +1079,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "e59d20adbeb29873384957b566a2ba49e2ee1cef",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -552,6 +1106,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "0f2b6992ced5439b83e4cd81cc79ceaa232146a5",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -565,6 +1133,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "5263ca581a7fb8920fefc357237be7aee249f8a7",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -578,6 +1160,20 @@
       "weights": [
         "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "5bc73335e7058e49ea356a8846bfeee26bf3c1ed",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -591,6 +1187,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "31d4151e954f9f99178651cd8e7ca713e8d51fcf",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -604,6 +1214,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "22c37594f8702890c13c29dbb8b7be217ba2c7ab",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -615,6 +1239,15 @@
       "library": null,
       "files": 11,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "fcae68958f11b3f95b3f18ed136c2bc9c80ad0e3",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -628,6 +1261,20 @@
       "weights": [
         "tiny_khipu.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "675fb9b38d4679a308e6e942cd37da9026986847",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "tiny_khipu.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -641,6 +1288,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "be368cd72c7e7ce93a574a21ac880f13f2f91321",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -654,6 +1315,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "1950c8d90df92c933266c362d14a05641941f8c5",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -667,6 +1342,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "61bb6cc02e6172d5a352788c84389a509a6691b9",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -678,6 +1367,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "ee4e9dca8fc910cb2808dca2827db33b7d2a8e68",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -691,6 +1389,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "8c5aa5fcb801af96f33b887139a0cf263e1d699b",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -704,6 +1416,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a5f049fa1f3da41c5edc3810d502ac3320fe2eee",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -717,6 +1443,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "833f96fc1f3a0b5c1083b9701062261bf2cf9bdc",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -730,6 +1470,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "1060f302202cd786e8965f182abce0f5d6567fb4",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -743,6 +1497,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "96742dc5700d22f5f520a84775a2237f5ce49252",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -757,6 +1525,24 @@
         "adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "0fb404c91dfdf859358c2463876c3910a93a3081",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -770,6 +1556,20 @@
       "weights": [
         "brain-navigator-r2-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "bee46bb3befc32872faa58119a5bc91151d40c35",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "brain-navigator-r2-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -786,6 +1586,32 @@
         "chaski.npz",
         "model.safetensors-00001-of-00001.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "532e2dff0e37946bc6ef9bc8f326fcde3cefbdb2",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "chaski.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          },
+          {
+            "path": "model.safetensors-00001-of-00001.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "eval_measured.json",
         "json_draft": "0/5",
@@ -808,6 +1634,32 @@
         "chaski_5050.npz",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "845e5e8d7813ba2f3da842e076e4128bf211c551",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "chaski_5050.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "training_receipt.json",
         "evidence_class": "REPORTED"
@@ -824,6 +1676,20 @@
       "weights": [
         "chaski-5050-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "56b8266ef8123ca94f2ca7f16f75b092b273c422",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "chaski-5050-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -837,6 +1703,20 @@
       "weights": [
         "chaski-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "9e2bafc8e4fff2afc01a8f9836fa2976ebe854f3",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "chaski-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -853,6 +1733,32 @@
         "chaski_r2.npz",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "225dd89f0ed2d26fae48933178766d020e840b2f",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "chaski_r2.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "eval_named_n_generate.json",
         "evidence_class": "REPORTED"
@@ -869,6 +1775,20 @@
       "weights": [
         "chaski-r2-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "c9ebcf844b0cfcefce224da111fd361ec030be0c",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "chaski-r2-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -882,6 +1802,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "09001ba1e5ac1cf24d5e0351c15844c8565586b6",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -896,6 +1830,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "1f1d65dc035cbe6ec70a2c198d1f250d1e55dbbe",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -909,6 +1861,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "95f17b3a949281e0307fd6c1084d64c62117614b",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -923,6 +1889,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "ca76322773bb6bfcbb098faa47b4b35c0400b713",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -936,6 +1920,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "2fca9859de66e173848c677e6e48c83173eb3edb",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -947,6 +1945,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "cd2f8d4f33c01bc99030bc3af49f3d8b92ccb53a",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -961,6 +1968,24 @@
         "adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "d3557a0b62602fe5577f90d6f08a503e92e9eab7",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -974,6 +1999,20 @@
       "weights": [
         "khipu-abstain-retrain-1.5b-r2-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "2eac6cf4e2b16818945ccc55856ef0bf9b284bc7",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "khipu-abstain-retrain-1.5b-r2-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -988,6 +2027,24 @@
         "adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "a2e5f8f6be89d59e99ca8c102c1c541653f78177",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "training_receipt.laptop-blackwell.json",
         "evidence_class": "REPORTED"
@@ -1004,6 +2061,20 @@
       "weights": [
         "khipu-r3-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "691bf09a695c7a18c70df0f6477c30dae657bf79",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "khipu-r3-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1018,6 +2089,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "b9e9d07b3aca83f5979a85204f43ed6e9e2dc800",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1031,6 +2120,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "f5e757b92a27624516248d578f85f365b150e032",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1045,6 +2148,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "5b4c8cff88e79d90918203585d0a3dcc4f5d7b15",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1058,6 +2179,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "e12dcb6f82688d99aff3bb7465216f59ca15de8e",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1069,6 +2204,15 @@
       "library": null,
       "files": 7,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "bfd93a124bf0772d51a2dd39c217fc05fba0dda9",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1082,6 +2226,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "772e7370dc5851bfa078b670cb30d4c8c8acb48b",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1095,6 +2253,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "82c2483abe9c80de359b312a45e81645f038bb61",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1108,6 +2280,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "44a878204d3370a26021c86456f8fc41f44b5716",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1121,6 +2307,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "fd67b7a4d839f48b3f3e92d5f64d8b954dc85530",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1134,6 +2334,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "f3363cdfdff46e7d52618e6452dece5edd534b66",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1147,6 +2361,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "660661d19aca828a1de90144f5205134cd8c8221",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1160,6 +2388,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "74283444a7f0c373a516beac218dc457559f6eb5",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1173,6 +2415,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "80683e164be442d1bc709bc5b9484e8baf7ecd38",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1186,6 +2442,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "594c390bb04e9b771dfcd66f8071b63c0fa8aca0",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1199,6 +2469,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "2826af3ef54003da37b94e8c8f6db1f0ced54880",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1212,6 +2496,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "7b74c39aab65204d808a882ffd97d54bacf88172",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1225,6 +2523,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "562466790853c6acb2a7d866e97175e3c3f92ea9",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1238,6 +2550,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "9b92e09b255e3235d903febd2e85823fc8506fc6",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1251,6 +2577,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "43d3104d9f6002f76d10a377028f21632f33a201",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1264,6 +2604,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "1e813c91bb6ec0bf95a6a8fdd5a8264ee6669273",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1277,6 +2631,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "ab6b2f68ea48fb51ab6cc432c5c6ff131037129f",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1291,6 +2659,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "3ce9a2a7683ba437623cabe64f6cdc4e3ffe10be",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1304,6 +2690,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "c9ce56c5317dd899cd4ca543832549f5eda87536",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1315,6 +2715,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "b26f6754c949ca15aff2c6bcdfa7519648b6c860",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1326,6 +2735,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "62940509ad9c0d49e2861a795720e8f55651a643",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1337,6 +2755,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "8f4c0aa718cff64953cfdb61a95d96b58377b441",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1348,6 +2775,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "f7f3a0c892dfe8e02f9fe36d2dc27024685423f1",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1361,6 +2797,20 @@
       "weights": [
         "final/adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "4c1d524e70b4bf887dbe2f9a998f9fc0e1fe9839",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "final/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1372,6 +2822,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "53236403651415fb4843a41b3f70b2c49c9e12b4",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1383,6 +2842,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "da1f266b11fa26ed21bd6c79ca3744f1eff778a1",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1394,6 +2862,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "3f0d583c2350e2e8fead3677969fa4e928b97bbe",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1407,6 +2884,20 @@
       "weights": [
         "vectors.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "4f93a3f5b5d37a65b127baf51794fed66be1274b",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "vectors.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1418,6 +2909,15 @@
       "library": "numpy",
       "files": 67,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "58e5ef8e5058364ced75260e52860333746a3115",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1429,6 +2929,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "95b17cc024131900269ff87b68dac0dcf16b4165",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1440,6 +2949,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "7a85816d900b8e3043986a2cad9ea51521552486",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1451,6 +2969,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "c7336aa5e8fcb49c62d6715d5e77ab3f2ecfb505",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1462,6 +2989,15 @@
       "library": null,
       "files": 13,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "8ece0393073cf3ffc0892ad7c8f4959f4ad1eb6b",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1473,6 +3009,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "8c2f6dc6dee18373e9a36b620fcef0e2e78889cc",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1484,6 +3029,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "cc79717c000c7db97da4078982605ad45e0bfed5",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1495,6 +3049,15 @@
       "library": null,
       "files": 12,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "c7604a9246ac3981653c8fa76daba36459235e59",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1509,6 +3072,24 @@
         "adapter_model.safetensors",
         "salvaged-merge/model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "d0b3fd6788f1004e4a5be639048d20b593d17575",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "salvaged-merge/model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "reports/eval-report.json",
         "evidence_class": "REPORTED"
@@ -1525,6 +3106,20 @@
       "weights": [
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "2511a9e2673202c8db284bde040048bbb455531a",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1538,6 +3133,20 @@
       "weights": [
         "szl-receiptagent-qwen35-0.8b-v2-merged-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "39ddb9218db9c627db769098373ab9292b033876",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "szl-receiptagent-qwen35-0.8b-v2-merged-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1552,6 +3161,24 @@
         "adapter_model.safetensors",
         "model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "0d47210d5cf261ee55a038a1fb5e36a2b9525a72",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": {
         "source": "eval_dev_named_n.json",
         "evidence_class": "REPORTED"
@@ -1568,6 +3195,20 @@
       "weights": [
         "szl-receiptagent-qwen35-0.8b-v3-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "0daa850469aa2e3fe48ec5c58348a582ff451bfb",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "szl-receiptagent-qwen35-0.8b-v3-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1579,6 +3220,15 @@
       "library": null,
       "files": 10,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "c4afb23088a19a046501e847a51f899b799fe9be",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1590,6 +3240,15 @@
       "library": null,
       "files": 10,
       "weights": [],
+      "artifact_observation": {
+        "repository_revision": "0dc9c57a581080adbf42b3230e5e29d13c96a386",
+        "candidate_presence": "NO_CANDIDATE_LISTED",
+        "candidates": [],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": false
@@ -1604,6 +3263,24 @@
         "adapter-unsloth/adapter_model.safetensors",
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "27417c89853fb69ca1b78d4f3c164e9174b739fc",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1617,6 +3294,20 @@
       "weights": [
         "adapter_model.safetensors"
       ],
+      "artifact_observation": {
+        "repository_revision": "62fba9436bc2c64906afe8bb1f773df9929222f0",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1633,6 +3324,32 @@
         "model.safetensors",
         "willay.npz"
       ],
+      "artifact_observation": {
+        "repository_revision": "8cd4a9f0b995d916caff8fcd9f989f29003d5c80",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "adapter-unsloth/adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "adapter_model.safetensors",
+            "kind": "ADAPTER_FILENAME"
+          },
+          {
+            "path": "model.safetensors",
+            "kind": "WEIGHT_FILENAME_UNQUALIFIED"
+          },
+          {
+            "path": "willay.npz",
+            "kind": "NPZ_ARRAY_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1646,6 +3363,20 @@
       "weights": [
         "willay-r1-Q4_K_M.gguf"
       ],
+      "artifact_observation": {
+        "repository_revision": "a65ec733808f1bb45b8b853bb0aad772008c2f31",
+        "candidate_presence": "CANDIDATE_LISTED",
+        "candidates": [
+          {
+            "path": "willay-r1-Q4_K_M.gguf",
+            "kind": "GGUF_FILENAME"
+          }
+        ],
+        "training_evidence": "UNKNOWN",
+        "evaluation_verified": false,
+        "runtime_verified": false,
+        "production_authorized": false
+      },
       "bench": null,
       "operational": false,
       "trained": true
@@ -1698,5 +3429,7 @@
     "unprivate_38_from_this_runtime": false,
     "p0_joblib_open": true
   },
-  "generated_by": "scripts/generate_hf_inventory.py"
+  "generated_by": "scripts/generate_hf_inventory.py",
+  "artifact_evidence_schema": "szl.public-artifact-observation/v1",
+  "legacy_trained_semantics": "DEPRECATED_FILENAME_CLASS_ONLY_NOT_TRAINING_EVIDENCE"
 }

@@ -1,7 +1,7 @@
 {
   "canonical_membership_source": {
     "counts": {
-      "datasets": 160,
+      "datasets": 156,
       "kernels": 14,
       "models": 123,
       "spaces": 92
@@ -14,7 +14,7 @@
       }
     ],
     "model_quality_inferred": false,
-    "observed_at": "2026-12-27T00:19:27Z",
+    "observed_at": "2026-12-29T01:56:30Z",
     "production_authorization": false,
     "retained_source_path": "/estate/canonical-hf-manifest.json",
     "runtime_readiness_inferred": false,
@@ -38,11 +38,11 @@
       "visibility": "public-only"
     },
     "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-    "source_git_blob": "bf8b2a1d8612bf61bf9bf1c0710b3a4eea329a22",
+    "source_git_blob": "af713a343e4eb758700ffb2c4e668a67c9817f43",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "8e3ecb0054bc6bb344af6e91785c11e44f42fefb",
-    "source_sha256": "76ed1875b7171bb1f7ad659368b020e826eeb12a3424a5c824a255c31aeac270"
+    "source_revision": "3d83151e262dd044a92b1630b22079cb172256b7",
+    "source_sha256": "ae9ae6ad35ad2ad605e6fe5f9fce28ebfbfe6febfee12b9406faba4c88088771"
   },
   "claim_boundaries": {
     "collections_and_buckets": "OUTSIDE_REPOSITORY_MEMBERSHIP_SCOPE",
@@ -62,7 +62,7 @@
       "total": 1
     },
     "datasets": {
-      "covered": 33,
+      "covered": 34,
       "interpretation": "MEMBERSHIP_IN_AT_LEAST_ONE_PUBLIC_COLLECTION",
       "missing_ids": [
         "SZLHOLDINGS/SZLHOLDINGS",
@@ -102,7 +102,6 @@
         "SZLHOLDINGS/flagship55-sft-v1",
         "SZLHOLDINGS/formula-proving-ground",
         "SZLHOLDINGS/free-energy-reasoning-sft-v1",
-        "SZLHOLDINGS/frontier-54-runs",
         "SZLHOLDINGS/frontier-54-v2-receipts",
         "SZLHOLDINGS/frontier-55-runs",
         "SZLHOLDINGS/frontier-mix-v5-all-estates",
@@ -112,7 +111,6 @@
         "SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
         "SZLHOLDINGS/governed-distill-sft-v1",
         "SZLHOLDINGS/governed-grounded-sft-v1",
-        "SZLHOLDINGS/governed-sft-mix-v2",
         "SZLHOLDINGS/high-value-systems-corpus-v1",
         "SZLHOLDINGS/kamachikuna",
         "SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
@@ -151,7 +149,6 @@
         "SZLHOLDINGS/proving-ground-54h-mesh",
         "SZLHOLDINGS/puriq-market-data",
         "SZLHOLDINGS/quant-curriculum-v1",
-        "SZLHOLDINGS/rag-corpus-v2",
         "SZLHOLDINGS/receipt-of-doubt-math-unanswerables-v1",
         "SZLHOLDINGS/release-assets",
         "SZLHOLDINGS/ring-curriculum-v1",
@@ -161,8 +158,6 @@
         "SZLHOLDINGS/specialized-domains-corpus-v1",
         "SZLHOLDINGS/stack400-runs",
         "SZLHOLDINGS/szl-agentic-reflex-v1",
-        "SZLHOLDINGS/szl-distill-abstention-v3-calib",
-        "SZLHOLDINGS/szl-distill-v4-calib",
         "SZLHOLDINGS/szl-energy-mcp",
         "SZLHOLDINGS/szl-estate-graph",
         "SZLHOLDINGS/szl-formulas",
@@ -194,7 +189,7 @@
         "SZLHOLDINGS/x402-protocol-sft-v1"
       ],
       "state": "PARTIAL",
-      "total": 160
+      "total": 156
     },
     "kernels": {
       "covered": 0,
@@ -406,16 +401,16 @@
       "total": 92
     }
   },
-  "content_sha256": "bbf34ad6b62763f89cdaae79e9ec621797f5585f0d7c7688dda551d7c75fb27e",
+  "content_sha256": "c72fadbd9dad52434b9159bd52feb84e93deb4812506356892be55687c570390",
   "counts": {
     "buckets": 1,
     "collections": 22,
-    "datasets": 160,
-    "hub_artifacts_total": 411,
+    "datasets": 156,
+    "hub_artifacts_total": 407,
     "kernels": 14,
     "models": 123,
-    "public_resources_total": 412,
-    "repository_membership_total": 389,
+    "public_resources_total": 408,
+    "repository_membership_total": 385,
     "spaces": 92,
     "spaces_list_api_rows": 91,
     "special_spaces_added": 1
@@ -440,7 +435,7 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-27T05:24:44Z",
+  "observed_at": "2026-12-29T02:32:44Z",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "resources": {
@@ -869,9 +864,25 @@
         "title": "Proofs, Formulas & Doctrine"
       },
       {
-        "item_count": 0,
-        "items": [],
-        "last_updated": "2026-11-17T15:59:28.264Z",
+        "item_count": 3,
+        "items": [
+          {
+            "id": "SZLHOLDINGS/a11oy",
+            "position": 0,
+            "type": "space"
+          },
+          {
+            "id": "SZLHOLDINGS/frontier-54-runs",
+            "position": 1,
+            "type": "dataset"
+          },
+          {
+            "id": "SZLHOLDINGS/SZL-Khipu-1.5B-GGUF",
+            "position": 2,
+            "type": "model"
+          }
+        ],
+        "last_updated": "2026-12-28T03:32:12.613Z",
         "slug": "SZLHOLDINGS/start-here-6afc79e0839b8ee5c6951aeb",
         "title": "Start Here"
       },
@@ -1181,73 +1192,73 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/a11oy-code-sft-v1",
-        "last_modified": "2026-12-24T13:19:18.000Z",
-        "license": null,
-        "repository_sha": "d39bc4f5ac54ba088fbb0e1bd8982c1a1be9b53b",
+        "last_modified": "2026-12-28T14:58:33.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3397c66fc3d8bfe82333bc0be0f4331a6a44ee39",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/a11oy-verifiable-corpus",
-        "last_modified": "2026-12-24T13:19:33.000Z",
-        "license": null,
-        "repository_sha": "e54b0fd1014d5a7104aa92221fa7b179c84f26bb",
+        "last_modified": "2026-12-28T14:59:03.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9263f33c0651ffb1864d4e77fb5aaa28f71ba9dc",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/absrl-doubt-claude-v1",
-        "last_modified": "2026-12-24T13:19:48.000Z",
-        "license": null,
-        "repository_sha": "1bffa4a2e2c76d60110d746c7106734bb967e351",
+        "last_modified": "2026-12-28T14:59:04.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "58f5805def56646c200f2bb0b0386c1e8295ce31",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/absrl-reward-pool-v2",
-        "last_modified": "2026-12-24T13:20:03.000Z",
-        "license": null,
-        "repository_sha": "e1d9461c7ddd2e16e052dbf26a4fe947bd3c68e9",
+        "last_modified": "2026-12-28T14:59:05.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "0fe23d218052a1e67616fbb7cba47eb12843e19b",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/absrl-reward-pool-v2-1",
-        "last_modified": "2026-12-24T13:20:18.000Z",
-        "license": null,
-        "repository_sha": "07e7d9770fe3bcb24d1c3167088f30747ac97f6e",
+        "last_modified": "2026-12-28T14:59:36.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9a7f5ee8b6d339afebe307003e14e22cd0fc1230",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/absrl-reward-squad2-v1",
-        "last_modified": "2026-12-24T13:20:33.000Z",
-        "license": null,
-        "repository_sha": "e809bd9c45c2abbb1f5ec733a574d16c4f4ce37a",
+        "last_modified": "2026-12-28T15:00:44.000Z",
+        "license": "cc-by-sa-4.0",
+        "repository_sha": "bf9a2fb0f99adb1d345c506c16a8709d0e898096",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/abstention-curriculum-v2",
-        "last_modified": "2026-12-24T13:20:48.000Z",
-        "license": null,
-        "repository_sha": "7ae13816a6309e9b9e92057683a501d572487e0f",
+        "last_modified": "2026-12-28T14:59:36.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3d4b6df4d5490b9537e69ec1a1b99155aa5a3df2",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/abstention-doctrine-sft-v1",
-        "last_modified": "2026-12-24T13:21:03.000Z",
-        "license": null,
-        "repository_sha": "e1bb6dae282a7601200a2a89669c73f9b85be77c",
+        "last_modified": "2026-12-28T14:59:37.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f7830fec427da6b9168445a83e310b9205b027bc",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/acoustic-governance-sft-api-v1",
-        "last_modified": "2026-12-24T13:21:18.000Z",
-        "license": null,
-        "repository_sha": "9bff90bd48c002ba4ae853eabb8fa12e3b61c290",
+        "last_modified": "2026-12-28T14:59:38.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ba9f0f166071922167c4feeecb288997d92f61ad",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -1261,697 +1272,689 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/alloy-sovereign-eval-runs",
-        "last_modified": "2026-12-24T13:21:49.000Z",
-        "license": null,
-        "repository_sha": "45df76d8c8f58cc715cf0fe79f6f74b85c2773ca",
+        "last_modified": "2026-12-28T14:59:42.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "850f1a45d5d89e675a40eec112010393fe46563c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/anatomy-alive-harness",
-        "last_modified": "2026-12-24T13:22:05.000Z",
-        "license": null,
-        "repository_sha": "b5642a4eaf28b06cd193e5d548eb4138892c0656",
+        "last_modified": "2026-12-28T14:59:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "043300d5479f940464654413027e391f85278f40",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/anatomy-brain-datasets-corpus-v1",
-        "last_modified": "2026-12-24T13:22:20.000Z",
-        "license": null,
-        "repository_sha": "847a23106bc62e2b6dd5e9d9f092961d662b56c8",
+        "last_modified": "2026-12-28T15:09:16.000Z",
+        "license": "other",
+        "repository_sha": "b0558d3075927ee4574498b747d8f019a9eaef74",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/ancient-math-reasoning-sft-v1",
-        "last_modified": "2026-12-24T13:22:37.000Z",
-        "license": null,
-        "repository_sha": "a29bec92144309b4d035f1cb684ca99921713476",
+        "last_modified": "2026-12-28T15:00:28.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ed7dd6884956d6b1c464a3437b205d20adbaa435",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/axiom-invariant-corpus-v1",
-        "last_modified": "2026-12-24T13:22:54.000Z",
-        "license": null,
-        "repository_sha": "af084f07e8c35bc77197201affb2187bf84fa3d8",
+        "last_modified": "2026-12-28T15:00:59.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9814829cd41cda50012f07c04356001819c4ba33",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/axiom-invariant-corpus-v2",
-        "last_modified": "2026-12-24T13:23:09.000Z",
-        "license": null,
-        "repository_sha": "65d74008a96c4532a02718f0d9f86cf677aa43aa",
+        "last_modified": "2026-12-28T15:09:36.000Z",
+        "license": "other",
+        "repository_sha": "104e57531505820f85e082c8069249f0618e7604",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/axiom-invariants-sft-v1",
-        "last_modified": "2026-12-24T13:23:24.000Z",
-        "license": null,
-        "repository_sha": "6db08c2caffab076a8e0837fde5acf5dab7fc98a",
+        "last_modified": "2026-12-28T15:09:37.000Z",
+        "license": "other",
+        "repository_sha": "624df8704024b69f943477fe259ecb54b497e87c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/axiom-invariants-sft-v2",
-        "last_modified": "2026-12-24T13:23:39.000Z",
-        "license": null,
-        "repository_sha": "055a44f75ee7fafc5a46fb4b0fcffdc86f856d1b",
+        "last_modified": "2026-12-28T15:09:54.000Z",
+        "license": "other",
+        "repository_sha": "13af70fed360861f9307ef0ce82474b6f3c42021",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/brain-synthesized-corpus",
-        "last_modified": "2026-12-24T13:23:54.000Z",
-        "license": null,
-        "repository_sha": "711dce8099e91ed3096078588d0ec61779fbe17b",
+        "last_modified": "2026-12-28T15:01:25.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d97378149489e0015487d2b2d6ca6f2e874b5d33",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/canonical-formulas-v1",
-        "last_modified": "2026-12-24T13:24:10.000Z",
-        "license": null,
-        "repository_sha": "a5898caf88288aa3e30720e47df89b71eefe7302",
+        "last_modified": "2026-12-28T15:01:55.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "0c86e1be65657bf559118c0f868d3ae7546cbab6",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/certified-puzzles-frontier-bank-v1",
-        "last_modified": "2026-12-24T13:24:27.000Z",
-        "license": null,
-        "repository_sha": "1a5974314075a1f94015d0714f130203b0bbd066",
+        "last_modified": "2026-12-28T15:00:45.000Z",
+        "license": "mit",
+        "repository_sha": "2229a7a9b782b1addb1377796d1bd5173cfd98f1",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/clinical-abstention-corpus-v1",
-        "last_modified": "2026-12-24T13:24:45.000Z",
-        "license": null,
-        "repository_sha": "041edcde11dd7209dcee95effad9176a4656c3ce",
+        "last_modified": "2026-12-28T15:01:56.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9a383a8fbc18b14b56fdbe22b1c85b75a9553c40",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/clinical-abstention-sft-api-v2",
-        "last_modified": "2026-12-24T13:25:16.000Z",
-        "license": null,
-        "repository_sha": "273ca19882434cc125c36acf91ddd72892f26b62",
+        "last_modified": "2026-12-28T15:00:53.000Z",
+        "license": "mit",
+        "repository_sha": "5d10e563dde8c44f3c74462b9e4394a39fabcc88",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/cookie-dpo-v1",
-        "last_modified": "2026-12-24T13:25:31.000Z",
-        "license": null,
-        "repository_sha": "a863d6df8269a95a765f361221f79573aed5dc19",
+        "last_modified": "2026-12-28T15:01:57.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ce6c3cf02ba5de638e752281bb87486e83886b8e",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/cram-sudoku-extreme",
-        "last_modified": "2026-12-24T13:25:47.000Z",
-        "license": null,
-        "repository_sha": "1e306353386675d91d94eecbc0141d6474777dba",
+        "last_modified": "2026-12-28T15:02:11.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "a96950acf911b73a67f433b67e1a5dc597e1a39f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/cram-sudoku-extreme-sft-v1",
-        "last_modified": "2026-12-24T13:26:04.000Z",
-        "license": null,
-        "repository_sha": "fae9b8c01335d758a6d40428609aa3f8708dd688",
+        "last_modified": "2026-12-28T15:02:24.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9908c4fc229666e44b9fd7690689c44e1fc66b11",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/creativity-sft-api-v2",
-        "last_modified": "2026-12-24T13:26:19.000Z",
-        "license": null,
-        "repository_sha": "be7cdf07e5b0edb27cb9a854712e5d41f671d049",
+        "last_modified": "2026-12-28T15:00:54.000Z",
+        "license": "mit",
+        "repository_sha": "c44e8720ab73934e6448f44ef78dc4e90e826ee6",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/creativity-sft-v1",
-        "last_modified": "2026-12-24T13:26:38.000Z",
-        "license": null,
-        "repository_sha": "c3ad0c3aaab6dd7fb3a52a4f4b4e384f4db3ab9d",
+        "last_modified": "2026-12-28T15:02:25.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3bb1ccc03aabbb20ddc94c9ba030a10f269e1f92",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/distill-runs",
-        "last_modified": "2026-12-24T13:26:53.000Z",
-        "license": null,
-        "repository_sha": "6920788ff65a5ff155071dc7d7051f5033282485",
+        "last_modified": "2026-12-28T15:02:36.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "aee07864745ac6709af1636baced5c759e292222",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/doctrine-abstention-dpo-v1",
-        "last_modified": "2026-12-24T13:27:08.000Z",
-        "license": null,
-        "repository_sha": "dec92492737b16687c6340122b96c5c28c7ee4ae",
+        "last_modified": "2026-12-28T15:02:37.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "56649d34f541ea620bac3d85e93174c810469741",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/doctrine-abstention-dpo-v2",
-        "last_modified": "2026-12-24T13:27:23.000Z",
-        "license": null,
-        "repository_sha": "e5152c91254c0e24f39de35b367dc312a4a50d4a",
+        "last_modified": "2026-12-28T15:02:37.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d43fda79027241819ebbb8e33110370ee3934365",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/doctrine-corpus-v2",
-        "last_modified": "2026-12-24T13:27:39.000Z",
-        "license": null,
-        "repository_sha": "15a25a6c594180c3c7d6004bc482131fad9bcdfd",
+        "last_modified": "2026-12-28T15:02:47.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "e6fd0b23e2d3c25819b20e865010bc01644db640",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/doctrine-v10-v11",
-        "last_modified": "2026-12-24T13:27:54.000Z",
-        "license": null,
-        "repository_sha": "71409ac8b5f4db44d8b82bf26ad15bab090e67c1",
+        "last_modified": "2026-12-28T15:02:48.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "1e9d80a4d4ef81adfbbbb8a40d7d412f058bd873",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/energy-attested-runs",
-        "last_modified": "2026-12-24T13:28:09.000Z",
-        "license": null,
-        "repository_sha": "7cd6c62b0bbdd0e156df6f67b2f25978e452f2e3",
+        "last_modified": "2026-12-28T15:03:48.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "1293d1f9e5e7a55705303d0f778fc670ff9c2bda",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/estate-graph",
-        "last_modified": "2026-12-24T13:28:24.000Z",
-        "license": null,
-        "repository_sha": "f8bb3eec73bac7c42d9e2ad70297bf3ea812aff8",
+        "last_modified": "2026-12-28T15:04:18.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "06e81e2d1a43da214617141b5fac5f6955a6d822",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/estate-knowledge-corpus-v1",
-        "last_modified": "2026-12-24T13:28:39.000Z",
-        "license": null,
-        "repository_sha": "945d53f7958a0623f695c97341d359c79c186b05",
+        "last_modified": "2026-12-28T15:04:19.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ff164db9577cd5c20c8f08bf6672e90c663026a5",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/estate-receipts-index",
-        "last_modified": "2026-12-21T19:32:05.000Z",
-        "license": null,
-        "repository_sha": "18b531c0539ef4cfde27e4b499afa5ca8e6bd971",
+        "last_modified": "2026-12-28T15:04:32.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "efcc8aa854d33a53896d70e8bc34bf30b9df641c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/estate-release-cards",
-        "last_modified": "2026-12-24T13:28:54.000Z",
-        "license": null,
-        "repository_sha": "65fd6faafff198d8e793d38946ca2d1ccaf1f2c6",
+        "last_modified": "2026-12-28T15:04:46.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "41d620a3f5d113d0f2d0ea8231fb3294dcb67f72",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/estate-telemetry",
-        "last_modified": "2026-12-24T13:29:11.000Z",
-        "license": null,
-        "repository_sha": "2fa825bdcd077e15d7989c450e8dfaa1863dba7b",
+        "last_modified": "2026-12-28T15:04:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "5cecfa808f4213379c2371b77aa949226ad6e13e",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/flagship55-sft-v1",
-        "last_modified": "2026-12-24T13:29:26.000Z",
-        "license": null,
-        "repository_sha": "0ea5684e1f809ed6b204bc185ed5b9a9831bbabf",
+        "last_modified": "2026-12-28T15:10:11.000Z",
+        "license": "other",
+        "repository_sha": "ce8397c3e8010bc1378836afa4f3cd3ba87a4ad7",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/formula-proving-ground",
-        "last_modified": "2026-12-24T13:29:42.000Z",
-        "license": null,
-        "repository_sha": "97720e93682b24770ab3baea6d765a27aab7fef9",
+        "last_modified": "2026-12-28T15:05:17.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d4ef2b46c42b3211c7862f0f48b2af641bea36a2",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/free-energy-reasoning-sft-v1",
-        "last_modified": "2026-12-24T13:29:57.000Z",
-        "license": null,
-        "repository_sha": "8c4dd6e1f85cc404f59cb85581afe7562b66402e",
+        "last_modified": "2026-12-28T15:05:17.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "50d37687b25fa9e3d2492ac977c002c3f063560f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-54-runs",
-        "last_modified": "2026-12-24T13:30:12.000Z",
+        "last_modified": "2026-12-29T00:04:36.000Z",
         "license": "apache-2.0",
-        "repository_sha": "13cb4b9384dbf03bdf110a46fecbcc191ea03cde",
+        "repository_sha": "0f731318b9fca1ec806d94ba32e618f5fe2595ca",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-54-v2-receipts",
-        "last_modified": "2026-12-24T13:30:27.000Z",
-        "license": null,
-        "repository_sha": "9f52512dc4ed86ea6af5f76feba168a4543faf04",
+        "last_modified": "2026-12-28T15:05:26.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "7d3622057988af62a264ca5e3d58d34536e0387b",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-55-runs",
-        "last_modified": "2026-12-24T13:30:42.000Z",
-        "license": null,
-        "repository_sha": "04bb9e72358dd2f00b273d23ceda8defdaede44b",
+        "last_modified": "2026-12-28T15:05:33.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d2ed1bded21068153bae1b55ea67b908ce67a9dc",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-mix-v5-all-estates",
-        "last_modified": "2026-12-24T13:30:58.000Z",
-        "license": null,
-        "repository_sha": "b5658574913ebbd233fb81d40b5c5c18db815df5",
+        "last_modified": "2026-12-28T15:05:34.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "c5b528e72b0b043687f13cc2895ad0d780bd82b3",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-mix-v6-rebalanced",
-        "last_modified": "2026-12-24T13:31:15.000Z",
-        "license": null,
-        "repository_sha": "501ec597b477deb4375b24ddd0366937d6c10857",
+        "last_modified": "2026-12-28T15:05:40.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "afa657a96bc48496bdba6c7755a6522c40e62b91",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/frontier-rewards",
-        "last_modified": "2026-12-24T13:31:34.000Z",
-        "license": null,
-        "repository_sha": "9d6959dd2d6921c021aa02721b7c3950d2bc9de8",
+        "last_modified": "2026-12-28T15:05:46.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "a8ff5ffe20ed6a51e22a09a5113fb9dc5a7c811d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-agent-bench",
-        "last_modified": "2026-12-24T13:31:49.000Z",
-        "license": null,
-        "repository_sha": "4c23cee62e4642079beeccf8e978cc5acb22f9af",
+        "last_modified": "2026-12-28T15:05:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "74afae5f20f1489dc0cb875aa93fd53add2f2c15",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-distill-4b-sft-v3",
-        "last_modified": "2026-12-24T13:32:34.000Z",
-        "license": null,
-        "repository_sha": "8a8095424a7138b154d7071c9a63f88d0d51a3f1",
+        "last_modified": "2026-12-28T14:54:33.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "4430285d15d98556ef1cc042c6c894aa2cdb987a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
-        "last_modified": "2026-12-24T13:32:49.000Z",
-        "license": null,
-        "repository_sha": "bfa51b1ab780740834d7ce7f5f4b76f22dff3d55",
+        "last_modified": "2026-12-28T15:05:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f57a88c458d4998f0d3d264f8782c2dedf0e070f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-distill-sft-v1",
-        "last_modified": "2026-12-24T13:33:04.000Z",
-        "license": null,
-        "repository_sha": "1942a5705e454b3918870ca98250ce16e1996910",
+        "last_modified": "2026-12-28T15:06:18.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "bd422252d8bd69bad0051d217e231d5b8e529aea",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-grounded-sft-v1",
-        "last_modified": "2026-12-24T13:33:19.000Z",
-        "license": null,
-        "repository_sha": "017c69f7e059641fb33ea0b609db5a5e64e0633b",
+        "last_modified": "2026-12-28T15:06:19.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "8dc5906d3042430aac012abda06006d4de719d25",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/governed-receipts-bench",
-        "last_modified": "2026-12-24T13:33:34.000Z",
-        "license": null,
-        "repository_sha": "62c00cf1048fc0081b6b98225ff15e924d8f1360",
-        "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
-      },
-      {
-        "gated": false,
-        "id": "SZLHOLDINGS/governed-sft-mix-v2",
-        "last_modified": "2026-12-24T13:33:53.000Z",
-        "license": null,
-        "repository_sha": "233796457989074f2585dd45f462003fd992c333",
+        "last_modified": "2026-12-28T15:06:19.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d4a32f1fb385dc77cd53801bbcb6db0068e8b6a8",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/high-value-systems-corpus-v1",
-        "last_modified": "2026-12-24T13:34:08.000Z",
-        "license": null,
-        "repository_sha": "5a45c94f5f094f1270f82f315268f22ca5d5d395",
+        "last_modified": "2026-12-28T15:10:42.000Z",
+        "license": "other",
+        "repository_sha": "61a8336da85a0cadacd0496ee04f03b13a6614be",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/k-verify-benchmark-v1",
-        "last_modified": "2026-12-24T13:34:23.000Z",
-        "license": null,
-        "repository_sha": "361684fe39557cddc25d057bd0a67d6b628dd6a4",
+        "last_modified": "2026-12-28T15:00:55.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "89ea63e279134f18999f1756b4de3f46a7a98654",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/kamachikuna",
-        "last_modified": "2026-12-24T13:34:39.000Z",
-        "license": null,
-        "repository_sha": "960fd368b268708b069a39556f87e76d9797d36e",
+        "last_modified": "2026-12-28T15:06:26.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "657515b85d4fa53e7737d984200a7e170c90938e",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
-        "last_modified": "2026-12-24T13:34:54.000Z",
-        "license": null,
-        "repository_sha": "af746350b82b7fe7fb5be5e7494e43f079393f4e",
+        "last_modified": "2026-12-28T15:06:32.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "6168bd721185575d47b36f36aeabcba2464c3f2a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-heritage-eval-v1",
-        "last_modified": "2026-12-24T13:35:09.000Z",
-        "license": null,
-        "repository_sha": "a369d1fbdb5c253d0336e35f927595d03a72d257",
+        "last_modified": "2026-12-28T15:07:02.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "471f81deb429dcd8bc722234d229d8188f3b8084",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-scholar-eval-v1",
-        "last_modified": "2026-12-24T13:35:24.000Z",
-        "license": null,
-        "repository_sha": "2f1fc5bd7eafa9050d0c1bc02c6418e7bd040f92",
+        "last_modified": "2026-12-28T15:07:33.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ac2d4e13af9259ca19ea43e37ea5d1ff8a1a6a12",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-scholar-runs",
-        "last_modified": "2026-12-21T19:27:33.000Z",
-        "license": null,
-        "repository_sha": "4ffc10df75eaa5b518180eca316ef15ffa944ed7",
+        "last_modified": "2026-12-28T15:07:42.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "2bc30d1b8b2f2ae5f0b7b390d111786a9de546d2",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-scholars-corpus-v1",
-        "last_modified": "2026-12-24T13:35:40.000Z",
-        "license": null,
-        "repository_sha": "9f1b6541005470b5b07dc3a1a5c5f2dd6fb4a739",
+        "last_modified": "2026-12-28T15:11:13.000Z",
+        "license": "other",
+        "repository_sha": "98746371ce90b66cc60a0233cc061478c82468bc",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-scholars-sft-v1",
-        "last_modified": "2026-12-24T13:35:55.000Z",
-        "license": null,
-        "repository_sha": "fbbd749219d2afb98dc16f5b744ed33bd2e4c702",
+        "last_modified": "2026-12-28T15:08:12.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "a007e761a7861b1d6522080f2bd17c8c15378487",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-scholars-sft-v2",
-        "last_modified": "2026-12-24T13:36:13.000Z",
-        "license": null,
-        "repository_sha": "c3e98bd961606df0fe1fed4a0ebe8db5c96dc5b0",
+        "last_modified": "2026-12-28T15:01:05.000Z",
+        "license": "mit",
+        "repository_sha": "8900bb395cc942d7be7c2f05f21a033605b3ac89",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-structure-eval-v1",
-        "last_modified": "2026-12-24T13:36:28.000Z",
-        "license": null,
-        "repository_sha": "8ec64aba39725aa710680fabf69385455bdef761",
+        "last_modified": "2026-12-28T15:08:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "986fdc9ed34ea70cfb80e2251ab31e77d19815a6",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-structure-sft-v1",
-        "last_modified": "2026-12-24T13:36:44.000Z",
-        "license": null,
-        "repository_sha": "622938cb40763f4c76b920829f4b8d21d34143c0",
+        "last_modified": "2026-12-28T15:11:44.000Z",
+        "license": "other",
+        "repository_sha": "cc1d2812b1cf9d28bcbf9105c0bcf5130a1703e7",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-structure-sft-v2",
-        "last_modified": "2026-12-24T13:37:00.000Z",
-        "license": null,
-        "repository_sha": "8986aaa18a40011cb0691281bb8de9d23666109f",
+        "last_modified": "2026-12-28T15:12:15.000Z",
+        "license": "other",
+        "repository_sha": "efe51478e8392cc7c7a7bd4619ea7dc703a563b7",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-structure-sft-v3",
-        "last_modified": "2026-12-24T13:37:15.000Z",
-        "license": null,
-        "repository_sha": "f23b2f1343209056d276738d5a2f9eecd47e0807",
+        "last_modified": "2026-12-28T15:01:06.000Z",
+        "license": "mit",
+        "repository_sha": "1c5e4fd8ee5308b811f7c3dc95efc43a0091482c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-v2-abstention-curriculum",
-        "last_modified": "2026-12-24T13:37:30.000Z",
-        "license": null,
-        "repository_sha": "4eeeeb8d306676fea38ce12c09bf82ae1aea548a",
+        "last_modified": "2026-12-28T15:08:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f1a5c27278f39c2c7f6dcf93af1085a977f5e2d4",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-yachay-research-v0",
-        "last_modified": "2026-12-24T13:37:45.000Z",
-        "license": null,
-        "repository_sha": "fc563f3c0fdda9da2f45ce5ea1b355a0fa3c37e7",
+        "last_modified": "2026-12-28T15:08:47.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "d658cfb6f360fbc2eac5bdf535367bfe8c0c9d8e",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/killinchu-osint-corpus",
-        "last_modified": "2026-12-27T05:22:38.000Z",
+        "last_modified": "2026-12-29T02:28:54.000Z",
         "license": "other",
-        "repository_sha": "13f8f90ef3a31465eca80640d44d119f4dcf3092",
+        "repository_sha": "77a6a4cf2f2b78684673efafeccea1e1278cd4db",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/killinchu-osint-sft-api-v1",
-        "last_modified": "2026-12-24T13:38:00.000Z",
-        "license": null,
-        "repository_sha": "15774de520e8bad0e1bebc2291b31348953eb782",
+        "last_modified": "2026-12-28T15:09:18.000Z",
+        "license": "mit",
+        "repository_sha": "cde46934831445d1b33626fad6982617d7acad40",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-invariants-sft-v1",
-        "last_modified": "2026-12-24T13:38:15.000Z",
-        "license": null,
-        "repository_sha": "b7fb15281514d52ab49a634ff6be9de0064f175b",
+        "last_modified": "2026-12-28T15:09:49.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "aa74401eed01b72981427a2f168a1284759ef4cb",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-math-sft-v1",
-        "last_modified": "2026-12-24T13:38:30.000Z",
-        "license": null,
-        "repository_sha": "a882b2e0fe2092c1c015ec294c69071939ac8f4e",
+        "last_modified": "2026-12-28T15:09:49.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "c2cc5ab5fa088a825a0ede8e03eba1d5048af892",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-math-sft-v2",
-        "last_modified": "2026-12-24T13:38:45.000Z",
-        "license": null,
-        "repository_sha": "8f3b64d03bc8e5db4bebc47a4604a0ebd524659d",
+        "last_modified": "2026-12-28T15:09:50.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "bc7ef61b9301b678ee2ddb00e8254730843797ca",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-proof-corpus-v1",
-        "last_modified": "2026-12-24T13:39:00.000Z",
-        "license": null,
-        "repository_sha": "587f7f48036cbaedff2a726ccd81413299f9a205",
+        "last_modified": "2026-12-28T15:09:51.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "69a10bed89c0753e12c7d44b42a47531282f749a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-proofs-v1",
-        "last_modified": "2026-12-24T13:39:16.000Z",
-        "license": null,
-        "repository_sha": "9e3d72f20747dd21a1a5aca918cd371fca0d9b0e",
+        "last_modified": "2026-12-28T15:10:08.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "91140b80a25307f6789a6105f164098e84730141",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lean-theorem-tree",
-        "last_modified": "2026-12-24T13:39:31.000Z",
-        "license": null,
-        "repository_sha": "855ea4b1cda95a17108bbe188afc01637f80e32f",
+        "last_modified": "2026-12-28T14:54:34.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "eb36693322aa0c0f3be2d2d6fe239e7e343b7f8d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/lutar-axioms-sft-v1",
-        "last_modified": "2026-12-24T13:40:01.000Z",
-        "license": null,
-        "repository_sha": "5fef8dcffe1bc98d48ae9cc67a0e955e5d336418",
+        "last_modified": "2026-12-28T15:12:17.000Z",
+        "license": "other",
+        "repository_sha": "a428ce157e3eb14421f9ea5c267f38465ef6c3eb",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/materials-frontier-sft-v1",
-        "last_modified": "2026-12-24T13:40:16.000Z",
-        "license": null,
-        "repository_sha": "34030c9b3347f0314592ea2b01d080b70db3bb66",
+        "last_modified": "2026-12-28T15:12:48.000Z",
+        "license": "other",
+        "repository_sha": "efd62757d0c28ec2be6697276993e96ca1b8f3c5",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/measurement-honesty-v1",
-        "last_modified": "2026-12-24T13:40:31.000Z",
-        "license": null,
-        "repository_sha": "fe8cdbc51e0672847d8ed879d652c1bb83f8e6ce",
+        "last_modified": "2026-12-28T15:10:23.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "047180868b5d7c297084ae27c08673c72cf42b67",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/mesh-liveness",
-        "last_modified": "2026-12-24T13:40:46.000Z",
-        "license": null,
-        "repository_sha": "c3bdfbc8d9a1877cb81a51098a18f162be555bf9",
+        "last_modified": "2026-12-28T15:10:23.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "fa2a47fba0d42a206c9bb1f1c4bfd766a328c9e3",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/model-bom",
-        "last_modified": "2026-12-24T13:41:01.000Z",
-        "license": null,
-        "repository_sha": "33b5aff3f7eb8d4f8083dd9a9b00360e5eda1e62",
+        "last_modified": "2026-12-28T15:10:54.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "080b79ebd16c36e34b4a6cda2ae054649f255d6f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/model-eval-receipts",
-        "last_modified": "2026-12-21T19:34:34.000Z",
+        "last_modified": "2026-12-28T23:02:03.000Z",
         "license": "apache-2.0",
-        "repository_sha": "9035c1fa13a7ea64b95c560880c5c50336db6593",
+        "repository_sha": "86c374f703c2fe5b50eff87aa1c44b7a5490650a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/muhu-methodology-sft-v2",
-        "last_modified": "2026-12-24T13:41:46.000Z",
-        "license": null,
-        "repository_sha": "5c31f21679bd2bfbd75a39a371dffecf0d43e44e",
+        "last_modified": "2026-12-28T15:01:07.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "54b744f6cb71100ee6b87d7edfa1648601ce5ecd",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/muhu-methodology-sft-v3",
-        "last_modified": "2026-12-24T13:42:01.000Z",
-        "license": null,
-        "repository_sha": "a18d586be250923eac3acaa3edd75a389b75bd4d",
+        "last_modified": "2026-12-28T15:01:21.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "87160b3b3492a6a77e735352c6867bd81588c1be",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
-        "last_modified": "2026-12-24T13:42:20.000Z",
-        "license": null,
-        "repository_sha": "4a3caf018b53d6136a55f41a618cee7c463cb23d",
+        "last_modified": "2026-12-28T15:10:55.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "489c8bbbedcaafbc08c9b95daf41104abdd1edab",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/ouroboros-arxiv-preprint",
-        "last_modified": "2026-12-24T13:42:35.000Z",
-        "license": null,
-        "repository_sha": "287140ecbf16914adc3726b2e88438574b6b4c3e",
+        "last_modified": "2026-12-28T15:10:56.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "b46ef426f6e3ab42600b6210b54f179fb0797f2a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/papers-sft-v1",
-        "last_modified": "2026-12-24T13:42:59.000Z",
-        "license": null,
-        "repository_sha": "f29dd143064d3d26f40f7d3b2dfc84113e1e1819",
+        "last_modified": "2026-12-28T15:01:35.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "9b39fcf28c2546b1b66cb355501a811acdb12d73",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/physics-bench-micro",
-        "last_modified": "2026-12-24T13:43:44.000Z",
-        "license": null,
-        "repository_sha": "98af3c1ffa7aec8d4fc191a2dfde01386947d2ec",
+        "last_modified": "2026-12-28T15:11:06.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "5d95f0313e259022ff855e73f33679319129dbec",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/physics-curriculum-train",
-        "last_modified": "2026-12-24T13:44:00.000Z",
-        "license": null,
-        "repository_sha": "b18523db0699090a9d54338ba9ee3483a2801aa9",
+        "last_modified": "2026-12-28T15:11:37.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "5b17a6ca37fd34ec3b1869d204f831a404ee36a1",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/physics-tutor-sft-api-v1",
-        "last_modified": "2026-12-24T13:44:27.000Z",
-        "license": null,
-        "repository_sha": "31e8bc875fb4f084b4e9ef15b3cec3243334d975",
+        "last_modified": "2026-12-28T15:02:06.000Z",
+        "license": "mit",
+        "repository_sha": "afe97cf84047e79b4095ab9efbdb41f1b4b92648",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/prime-principle",
-        "last_modified": "2026-12-24T13:44:42.000Z",
-        "license": null,
-        "repository_sha": "48ca3ae59217ae67e649a3b3a44968221584eac6",
+        "last_modified": "2026-12-28T15:11:46.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "b0089e170059f5e075f43b9ba121080e55744230",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/provenance-native-corpus-v1",
-        "last_modified": "2026-12-24T13:44:57.000Z",
-        "license": null,
-        "repository_sha": "91c787f73c742d0a64cb98ef0a6a67041218af0a",
+        "last_modified": "2026-12-28T21:50:38.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "857f9f6402d1f039ccad70f074117cb36b574e4c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/proving-ground-54h-mesh",
-        "last_modified": "2026-12-24T13:45:29.000Z",
-        "license": null,
-        "repository_sha": "73fd4c7469abdc42382d7d8c4973d618338b88f9",
+        "last_modified": "2026-12-28T15:12:28.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "b396e25fee26a336d8630ff0c55320ffda029cee",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/puriq-market-data",
-        "last_modified": "2026-12-24T13:45:44.000Z",
-        "license": null,
-        "repository_sha": "de3611775d7ae58bb009ecac71df688a5c1e4882",
+        "last_modified": "2026-12-28T15:02:08.000Z",
+        "license": "other",
+        "repository_sha": "f89f24a77e5049bdfdfd6e483919e655c2368950",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -1964,130 +1967,106 @@
       },
       {
         "gated": false,
-        "id": "SZLHOLDINGS/rag-corpus-v2",
-        "last_modified": "2026-12-24T13:46:54.000Z",
-        "license": null,
-        "repository_sha": "05703e6adb768fa792630986ac442a0265155059",
-        "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
-      },
-      {
-        "gated": false,
         "id": "SZLHOLDINGS/readiness-runs",
-        "last_modified": "2026-12-27T05:14:17.000Z",
+        "last_modified": "2026-12-29T02:23:34.000Z",
         "license": "apache-2.0",
-        "repository_sha": "1e9d30abebe413363d8086f2bf02b7440c9edc41",
+        "repository_sha": "aadf139fcdd2b0edbeecee2569f69505ce27e197",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/receipt-of-doubt-math-unanswerables-v1",
-        "last_modified": "2026-12-24T13:48:37.000Z",
-        "license": null,
-        "repository_sha": "41e4388fae67e6d65b08ecc6e77c7a62721f8bb6",
+        "last_modified": "2026-12-28T15:12:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "912d4a473ccf67bb3d97d17ed66693e5e2417f48",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/receipted-unsloth",
-        "last_modified": "2026-12-24T13:48:52.000Z",
-        "license": null,
-        "repository_sha": "554ad6182f0c4ae9d589e46158d8ca64ce109506",
+        "last_modified": "2026-12-28T15:12:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "1c8c19293f0ae560a21f7fe42b3ea06acd0169db",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/release-assets",
-        "last_modified": "2026-12-24T13:49:08.000Z",
-        "license": null,
-        "repository_sha": "073761ecbb09c0c309358702df4d6eee59075150",
+        "last_modified": "2026-12-28T15:12:40.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ee5cfa3415707abb8888eff3bd9a8841243b46d6",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/ring-curriculum-v1",
-        "last_modified": "2026-12-24T13:49:23.000Z",
-        "license": null,
-        "repository_sha": "ed19edae71b596d5ac0c7148892f6bbb8b121954",
+        "last_modified": "2026-12-28T15:12:41.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "203fda65dcb50f52133ff90a993dec7bf15ed294",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/ring-curriculum-v3",
-        "last_modified": "2026-12-24T13:49:54.000Z",
-        "license": null,
-        "repository_sha": "9cbd216b2904e3d2ea87c23a0b3e830d56fd9d63",
+        "last_modified": "2026-12-28T15:12:50.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3ff2bcd23eb6c480565ef6da81bf01b9ca3a5a19",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/ring-ouro-curriculum-v1",
-        "last_modified": "2026-12-24T13:50:09.000Z",
-        "license": null,
-        "repository_sha": "1d5d0f02ce5736964089d1c72e9356cccfa7ed2a",
+        "last_modified": "2026-12-28T15:12:59.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "2b3c87b7d9a6dfe072a15b6b2560147e75716875",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/sorry-discharge-challenges-v1",
-        "last_modified": "2026-12-24T13:50:24.000Z",
-        "license": null,
-        "repository_sha": "315f57bd3ce58211a84240f868ab65f7569fef75",
+        "last_modified": "2026-12-28T15:13:00.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "ed2cf9d0bd9bf6dc4376ff10e6df50e751e3ea03",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/specialized-domains-corpus-v1",
-        "last_modified": "2026-12-24T13:50:42.000Z",
-        "license": null,
-        "repository_sha": "248304e95832dae6f1c3a84b32fc9577833e453a",
+        "last_modified": "2026-12-28T15:12:49.000Z",
+        "license": "other",
+        "repository_sha": "115fe709faf725ccd5f2fd5313a41e980522654c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/stack400-runs",
-        "last_modified": "2026-12-21T19:32:24.000Z",
-        "license": null,
-        "repository_sha": "1b3478fabdaf476122c52caa3354048c708d4ee1",
+        "last_modified": "2026-12-28T15:13:10.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "cdd136cb7d5d74eb1da9842ca0fd790d6d3f8fe8",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-1-doctrine-sft",
-        "last_modified": "2026-12-24T13:51:27.000Z",
-        "license": null,
-        "repository_sha": "27a3d60c15effcaa04b38bc403cec53bc43788c6",
+        "last_modified": "2026-12-28T15:13:10.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "1a141d0e746cbe518948389a0cd343c0cf3ea70d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-agentic-reflex-v1",
-        "last_modified": "2026-12-21T19:32:07.000Z",
-        "license": null,
-        "repository_sha": "6fb621a496ab5e6fd92799a21312796043f174f5",
+        "last_modified": "2026-12-28T15:13:20.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "4d1e9447cd21689e7ce46a323471b1af6f8e538a",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-artifacts",
-        "last_modified": "2026-12-24T13:51:43.000Z",
-        "license": null,
-        "repository_sha": "f50c3d5f8ace65a0cf24ab4d19db208407102573",
-        "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
-      },
-      {
-        "gated": false,
-        "id": "SZLHOLDINGS/szl-distill-abstention-v3-calib",
-        "last_modified": "2026-12-24T13:52:44.000Z",
-        "license": null,
-        "repository_sha": "f544bd16182eab017f841c0988d3722d02cb3d75",
-        "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
-      },
-      {
-        "gated": false,
-        "id": "SZLHOLDINGS/szl-distill-v4-calib",
-        "last_modified": "2026-12-24T13:52:58.000Z",
-        "license": null,
-        "repository_sha": "a0bc29b932dce864c607ba31b57b16615ffda07c",
+        "last_modified": "2026-12-28T15:13:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "08470d989346d70be783710a8b33ed62fa55118d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2101,17 +2080,17 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-estate-graph",
-        "last_modified": "2026-12-24T13:53:13.000Z",
-        "license": null,
-        "repository_sha": "321a24991982b8dc937d594f4efd78bbd8c185b6",
+        "last_modified": "2026-12-28T15:13:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "02e35e9b1e76a6c8facb8e711cb597e423b3513c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-evidence",
-        "last_modified": "2026-12-24T13:53:29.000Z",
-        "license": null,
-        "repository_sha": "f9d653c21a3e03c3f7f66bbe6dc865466479f027",
+        "last_modified": "2026-12-28T15:13:36.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "435815c86d931ae66408c0005b9350f57be90f66",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2133,33 +2112,33 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-frontier-evaluation-receipts",
-        "last_modified": "2026-12-24T13:53:46.000Z",
-        "license": null,
-        "repository_sha": "18436e74d818d4ce7c56b4e494e4e4a7c0dc03ed",
+        "last_modified": "2026-12-28T15:13:42.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "465c6a5931ddbe58f4e69fac7f48b6e9eb6542dc",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-frontier-openprob-mix-v1",
-        "last_modified": "2026-12-24T13:54:01.000Z",
-        "license": null,
-        "repository_sha": "f80db431180891bc5079ae9ac94e68780ba95614",
+        "last_modified": "2026-12-28T15:02:37.000Z",
+        "license": "other",
+        "repository_sha": "5641a06fe57d162241c4cddb6e929b2515485196",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-frontier-sft-mix-v2",
-        "last_modified": "2026-12-24T13:54:16.000Z",
-        "license": null,
-        "repository_sha": "20b10fa3be15da395814d37c24e411f4c5bd8619",
+        "last_modified": "2026-12-28T15:13:49.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9a1e852435053939e096a376219abacfdee7fe5f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-frontier-sft-mix-v4",
-        "last_modified": "2026-12-24T13:54:46.000Z",
-        "license": null,
-        "repository_sha": "7d0fa4169d34f234b05822adbdd6323046f1435d",
+        "last_modified": "2026-12-28T15:12:50.000Z",
+        "license": "other",
+        "repository_sha": "f0a46c9aa63c0a02c63f92f20509eb15da37ee02",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2181,25 +2160,25 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-marketing-factbase",
-        "last_modified": "2026-12-24T13:55:00.000Z",
-        "license": null,
-        "repository_sha": "abdb544a718c74caa6932a043e1a06494134fe59",
+        "last_modified": "2026-12-28T15:14:19.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f9351878059ece31894ee550cc104fb2c436a375",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-open-problems-v1",
-        "last_modified": "2026-12-24T13:55:18.000Z",
-        "license": null,
-        "repository_sha": "b48b0b30bcadc51d99ff2312c2dea926629bf3de",
+        "last_modified": "2026-12-28T15:02:38.000Z",
+        "license": "other",
+        "repository_sha": "6454fa4d9e4ebcfb7f5c3c5e80c9626ec8e57cfd",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-org-infra",
-        "last_modified": "2026-12-24T13:55:33.000Z",
-        "license": null,
-        "repository_sha": "163436779ed3490a60dae751fe220d76d47a63e9",
+        "last_modified": "2026-12-28T15:14:28.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f9d96c7bf5070807ae83519b539fe74becd49a6d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2213,25 +2192,25 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-quant-abstention-sft-v1",
-        "last_modified": "2026-12-24T13:56:03.000Z",
-        "license": null,
-        "repository_sha": "4b9572ab7a2a4cbd5dc100fcc57e7eb7c2e9c45b",
+        "last_modified": "2026-12-28T15:14:37.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "882d4e96df8255e642afa125fe60645cbe5f59eb",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-quant-sft-v1",
-        "last_modified": "2026-12-24T13:56:20.000Z",
-        "license": null,
-        "repository_sha": "6de8f875c7204fec35e1991bb5ae4b36fb944de2",
+        "last_modified": "2026-12-28T15:14:54.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "75bb8e8cdcf37cc54ef965e5df5315a39559510c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-science-forum-corpus",
-        "last_modified": "2026-12-24T13:56:35.000Z",
-        "license": null,
-        "repository_sha": "a4e8bde695e2aa607447c00c75b37a2cf3cb71cd",
+        "last_modified": "2026-12-28T15:14:55.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "8a041300e278b76d176bebe4b189bf117d6b0156",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2245,25 +2224,25 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-second-brain-inrepo",
-        "last_modified": "2026-12-24T13:56:50.000Z",
-        "license": null,
-        "repository_sha": "16b21e4369a6b57555b82498a7cc4c03faf3d8a5",
+        "last_modified": "2026-12-28T15:03:08.000Z",
+        "license": "other",
+        "repository_sha": "bf0708f687aebd6ac7aed654d4a4fedf4df3d3af",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-seismic-review-state",
-        "last_modified": "2026-12-24T13:57:05.000Z",
-        "license": null,
-        "repository_sha": "e1391b48d41f5ab4886de09da40c7fcfd655b48c",
+        "last_modified": "2026-12-28T15:14:55.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f7477663ab1639419f0f6a6bf317cb87ad48444c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-skills-ci-evidence",
-        "last_modified": "2026-12-24T13:57:20.000Z",
-        "license": null,
-        "repository_sha": "a3ed11952be69564898e138125ed456e24ab39f4",
+        "last_modified": "2026-12-28T15:14:56.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "1a89cf91928a1ac5ddb437441b3effdee7b42761",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2277,25 +2256,25 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-training-receipts",
-        "last_modified": "2026-12-24T13:57:35.000Z",
-        "license": null,
-        "repository_sha": "41745e6cf007cfd7fedd0f43a9be0008f1e2fd35",
+        "last_modified": "2026-12-28T15:03:24.000Z",
+        "license": "other",
+        "repository_sha": "8202bf78cbb154f4aefcfc3d5656b0d4b11a5a88",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-x402-seller-card",
-        "last_modified": "2026-12-24T13:57:50.000Z",
-        "license": null,
-        "repository_sha": "85ff7a416b03b7313babe6044325a9d484aeb118",
+        "last_modified": "2026-12-28T15:03:25.000Z",
+        "license": "mit",
+        "repository_sha": "a209af2157c9f5349a688aaebd545eabef30bf0d",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/test-results",
-        "last_modified": "2026-12-24T13:58:05.000Z",
-        "license": null,
-        "repository_sha": "2de186fa8aad3ad536ba35686b2da331c9b76608",
+        "last_modified": "2026-12-28T15:14:57.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "51d449ce01100c26156add3a0dd5b490e47ba693",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2309,17 +2288,17 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/thesis-formula-index",
-        "last_modified": "2026-12-24T13:58:35.000Z",
-        "license": null,
-        "repository_sha": "b731c2205a0806693b6ddcb37f9d37350d168f05",
+        "last_modified": "2026-12-28T15:14:57.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "52ca6d94df7025522babd502cf72119db3ebfb70",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/thesis-v18-formal-verification",
-        "last_modified": "2026-12-24T13:58:50.000Z",
-        "license": null,
-        "repository_sha": "e1c2e2d9929724583dcab1b41c7078b78f3e61b4",
+        "last_modified": "2026-12-28T15:15:18.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "5e4750789a466d7ff953e6de4d1bd2c7b9916532",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2333,121 +2312,121 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/uds-governance-receipts",
-        "last_modified": "2026-12-24T13:59:19.000Z",
-        "license": null,
-        "repository_sha": "fda86689cf31dee3a6b75e54d70f558065684b13",
+        "last_modified": "2026-12-28T23:05:58.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "a97b37c9c2cdcce0681211b9af1c7bef13c4ea99",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/uds-spans-receipts",
-        "last_modified": "2026-12-24T13:59:34.000Z",
-        "license": null,
-        "repository_sha": "d63896100fe1c4589fbd56d6c68ced1775fdf650",
+        "last_modified": "2026-12-28T23:05:53.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "fa56939c5a3a0030e499d59e4b07ac64e2ba7f71",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/unified-corpus-v2",
-        "last_modified": "2026-12-24T14:00:04.000Z",
-        "license": null,
-        "repository_sha": "671ba63dcef6afeb8e4dc7474718abef26f1ea0f",
+        "last_modified": "2026-12-28T15:15:36.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "8d573123f020ae6922bc9ee7c01dcfc5b885a289",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/verticals-sft-v1",
-        "last_modified": "2026-12-24T14:00:34.000Z",
-        "license": null,
-        "repository_sha": "b2aedf2a2ba5fff8d249b393c545114406a06713",
+        "last_modified": "2026-12-28T15:16:07.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3fab956cff280dd0f0824d7b08bd5e029ae63861",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/vgl-repro-cd-20261116",
-        "last_modified": "2026-12-24T14:00:49.000Z",
-        "license": null,
-        "repository_sha": "dca84341914896d659f7b9a23b5036edd2d41bfa",
+        "last_modified": "2026-12-28T15:16:07.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "f40a8cfb36964801cbf9241d7d771adb3f8410b2",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
-        "last_modified": "2026-12-24T14:01:04.000Z",
-        "license": null,
-        "repository_sha": "aecb52f44f5f65d9c777a057bbd89784e4dad085",
+        "last_modified": "2026-12-28T15:16:29.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "3c387dff55511ce71034ff075c1db8c20f3e62ed",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
-        "last_modified": "2026-12-24T14:01:19.000Z",
-        "license": null,
-        "repository_sha": "61a6c37f52364bf96719654eb3ad81e8b5f81efa",
+        "last_modified": "2026-12-28T15:03:26.000Z",
+        "license": "mit",
+        "repository_sha": "df3987cf5a262b361d1b639aca37962c43501ada",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/vgl-triang-20261116",
-        "last_modified": "2026-12-24T14:02:04.000Z",
-        "license": null,
-        "repository_sha": "c8c25f323a287129e12b217a73f79a6ccc356b7e",
+        "last_modified": "2026-12-28T15:16:30.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "dd12fdd70089fe7c0b765cdeb9b896c33d0d41f1",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/w29-runs",
-        "last_modified": "2026-12-24T14:02:49.000Z",
-        "license": null,
-        "repository_sha": "14d1ac372ae5bdb15b9a2f974e29133280876459",
+        "last_modified": "2026-12-28T15:16:31.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "13be7cb0928822c215e671f1bb74764d671e5011",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/why-we-lead",
-        "last_modified": "2026-12-24T14:03:03.000Z",
-        "license": null,
-        "repository_sha": "83a9f5732acf952f576d09ed449b80a671baf6d7",
+        "last_modified": "2026-12-28T15:16:31.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "29f099dd4075162c8e29e4f473e5f267b9720036",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/wink-observatory-data",
-        "last_modified": "2026-12-27T05:20:51.000Z",
+        "last_modified": "2026-12-29T02:29:25.000Z",
         "license": "cc-by-4.0",
-        "repository_sha": "b682569188433499bd6628d65d8c66d465610b5e",
+        "repository_sha": "84e4db89a883d4d418efb3490d02a4386e9678ad",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/world-science-sft-api-v1",
-        "last_modified": "2026-12-24T14:03:33.000Z",
-        "license": null,
-        "repository_sha": "6784cf5a74a5204b02d461f61ffa85155ec15bbd",
+        "last_modified": "2026-12-28T15:16:32.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "9bce9398e2b8048289cbd6dc96a36bcc512f2b97",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/world-science-sft-v1",
-        "last_modified": "2026-12-24T14:03:54.000Z",
-        "license": null,
-        "repository_sha": "613d61077d70f675a400c8626ca0593899f55c00",
+        "last_modified": "2026-12-28T15:16:54.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "2a166fc65b9930cddc17896b4ce9f2baa283af95",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/x402-protocol-sft-v1",
-        "last_modified": "2026-12-24T14:04:09.000Z",
-        "license": null,
-        "repository_sha": "a88bb7872fe9b237249b207ba1a7430639d12ff9",
+        "last_modified": "2026-12-28T15:16:55.000Z",
+        "license": "apache-2.0",
+        "repository_sha": "0553bf7c62858c1e53e29d9e43cabb726e55fa58",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/yuyay-v3-axis-labels-v1",
-        "last_modified": "2026-12-24T14:04:27.000Z",
-        "license": null,
-        "repository_sha": "1e777bcd9e6b490409b974051b7b91b25bcd805b",
+        "last_modified": "2026-12-28T15:17:23.000Z",
+        "license": "cc-by-4.0",
+        "repository_sha": "f039ecb2cf7cc3308dcfb3e987f174fd252cf07c",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       }
     ],
@@ -2504,9 +2483,9 @@
         "gated": false,
         "hub_url": "https://huggingface.co/kernels/SZLHOLDINGS/szl-formulas",
         "id": "SZLHOLDINGS/szl-formulas",
-        "last_modified": "2026-12-16T07:28:48.000Z",
+        "last_modified": "2026-12-29T01:19:23.000Z",
         "license": "apache-2.0",
-        "repository_sha": "8ff8d23f6ec18362c1ef2caa8c701c86d64d74d3",
+        "repository_sha": "130ef341630b1df55d91f6b3f7266026a64ff5d0",
         "source_observation": "PUBLIC_HF_KERNEL_REPOSITORY_OBSERVED",
         "supported_driver_families": [
           "cpu"
@@ -2588,9 +2567,9 @@
         "gated": false,
         "hub_url": "https://huggingface.co/kernels/SZLHOLDINGS/szl-ouroboros",
         "id": "SZLHOLDINGS/szl-ouroboros",
-        "last_modified": "2026-12-15T00:30:16.000Z",
+        "last_modified": "2026-12-29T01:19:24.000Z",
         "license": "apache-2.0",
-        "repository_sha": "4648aae26c0fc5052e9f2a3860421573e36b9c90",
+        "repository_sha": "01ead13756f021e0abe0b25ca97d219c7c3757ce",
         "source_observation": "PUBLIC_HF_KERNEL_REPOSITORY_OBSERVED",
         "supported_driver_families": [
           "cpu"
@@ -2612,9 +2591,9 @@
         "gated": false,
         "hub_url": "https://huggingface.co/kernels/SZLHOLDINGS/szl-receipt-attn",
         "id": "SZLHOLDINGS/szl-receipt-attn",
-        "last_modified": "2026-12-15T04:07:08.000Z",
+        "last_modified": "2026-12-29T01:18:54.000Z",
         "license": "apache-2.0",
-        "repository_sha": "c67cb7813a8bb1e7414f5ceb9d0e40b9e5310320",
+        "repository_sha": "19b9c0f3c9a381570512e2acef043c62c9227fd3",
         "source_observation": "PUBLIC_HF_KERNEL_REPOSITORY_OBSERVED",
         "supported_driver_families": [
           "cpu"
@@ -2845,11 +2824,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
-        "last_modified": "2026-12-25T23:45:47.000Z",
+        "last_modified": "2026-12-28T21:23:38.000Z",
         "library_name": "transformers",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "ef4846e52ee8b9a9e4d2014a1339fb14781e54c8",
+        "repository_sha": "271875c2751425ed91a1169cf92dadcd079ef9c1",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -2895,11 +2874,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/SZL-Khipu-1.5B-abstain",
-        "last_modified": "2026-12-24T13:54:55.000Z",
+        "last_modified": "2026-12-28T21:23:43.000Z",
         "library_name": "llama.cpp",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "4c2a9d841dcb98da9d951cb1885af850da1c5a64",
+        "repository_sha": "9a33939dd7cce13a8093e0e55667d19f9b3af001",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3115,21 +3094,21 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/a11oy-code-r1-candidate",
-        "last_modified": "2026-12-21T19:16:34.000Z",
+        "last_modified": "2026-12-28T21:23:54.000Z",
         "library_name": "peft",
         "license": "other",
         "pipeline_tag": "text-generation",
-        "repository_sha": "49d15a7aa285dd03b32bc9d600c8a40d1c19c460",
+        "repository_sha": "8c5aa5fcb801af96f33b887139a0cf263e1d699b",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/a11oy-r1",
-        "last_modified": "2026-12-21T19:16:34.000Z",
+        "last_modified": "2026-12-28T21:23:57.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "03b2b5524322990bc854f0fb4a6bd6f2027bb32e",
+        "repository_sha": "a5f049fa1f3da41c5edc3810d502ac3320fe2eee",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3195,11 +3174,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/chaski-5050",
-        "last_modified": "2026-12-21T19:16:36.000Z",
+        "last_modified": "2026-12-28T21:23:45.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "e30be3e6fc7fd47d1feafe0998cf0b8286dd3365",
+        "repository_sha": "845e5e8d7813ba2f3da842e076e4128bf211c551",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3225,11 +3204,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/chaski-r2",
-        "last_modified": "2026-12-21T19:16:36.000Z",
+        "last_modified": "2026-12-28T21:23:47.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "f78451fb03f74ab58e3a7cad8fb6bad2462645ba",
+        "repository_sha": "225dd89f0ed2d26fae48933178766d020e840b2f",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3305,11 +3284,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
-        "last_modified": "2026-12-21T19:16:40.000Z",
+        "last_modified": "2026-12-28T21:23:40.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "d5a0496fcf450fa43407261376af57c3d86c770e",
+        "repository_sha": "d3557a0b62602fe5577f90d6f08a503e92e9eab7",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3325,11 +3304,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/khipu-r3",
-        "last_modified": "2026-12-21T19:16:40.000Z",
+        "last_modified": "2026-12-28T21:23:50.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "b7e30c0d417a8b1ca3544102a50eb6b92e655bb8",
+        "repository_sha": "a2e5f8f6be89d59e99ca8c102c1c541653f78177",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3415,41 +3394,41 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
-        "last_modified": "2026-12-24T13:55:13.000Z",
+        "last_modified": "2026-12-28T21:49:27.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "45e6f258677ea9376fd0821e5150011a62b3fde5",
+        "repository_sha": "44a878204d3370a26021c86456f8fc41f44b5716",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
-        "last_modified": "2026-12-24T13:55:08.000Z",
+        "last_modified": "2026-12-28T21:49:28.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "01ab907da9e2a55f5ca9a679a409184972d007d4",
+        "repository_sha": "fd67b7a4d839f48b3f3e92d5f64d8b954dc85530",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
-        "last_modified": "2026-12-24T13:55:14.000Z",
+        "last_modified": "2026-12-28T21:49:28.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "b9fc5ffbda7d4981baa66ba04400265d7de0327b",
+        "repository_sha": "f3363cdfdff46e7d52618e6452dece5edd534b66",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
-        "last_modified": "2026-12-24T13:55:10.000Z",
+        "last_modified": "2026-12-28T21:49:30.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "3d3f2e62f832969656496b1ed5dddbe3d192a71d",
+        "repository_sha": "660661d19aca828a1de90144f5205134cd8c8221",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3485,21 +3464,21 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
-        "last_modified": "2026-12-21T19:16:49.000Z",
+        "last_modified": "2026-12-28T21:23:55.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "3eee706777400fcb722ce015f65843df479be4fd",
+        "repository_sha": "2826af3ef54003da37b94e8c8f6db1f0ced54880",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
         "gated": false,
         "id": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
-        "last_modified": "2026-12-21T19:16:49.000Z",
+        "last_modified": "2026-12-28T21:23:56.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "cb2bf890b08fbe6feb2491606c8a1fec402acee9",
+        "repository_sha": "7b74c39aab65204d808a882ffd97d54bacf88172",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3665,11 +3644,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-khipu",
-        "last_modified": "2026-12-26T20:01:59.000Z",
+        "last_modified": "2026-12-28T19:04:05.000Z",
         "library_name": "numpy",
         "license": "apache-2.0",
         "pipeline_tag": null,
-        "repository_sha": "4c95f49c929439b037bf5b9e26aea91133e755a0",
+        "repository_sha": "58e5ef8e5058364ced75260e52860333746a3115",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3775,11 +3754,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
-        "last_modified": "2026-12-21T19:16:59.000Z",
+        "last_modified": "2026-12-28T21:23:48.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "7b3f932675763293258e3c1807da7f83ccd3b053",
+        "repository_sha": "0d47210d5cf261ee55a038a1fb5e36a2b9525a72",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3835,11 +3814,11 @@
       {
         "gated": false,
         "id": "SZLHOLDINGS/willay-r1",
-        "last_modified": "2026-12-21T19:17:03.000Z",
+        "last_modified": "2026-12-28T21:23:42.000Z",
         "library_name": "peft",
         "license": "apache-2.0",
         "pipeline_tag": "text-generation",
-        "repository_sha": "2fddc1f6d0b52adf4b006f83bd7304ac6a230a57",
+        "repository_sha": "8cd4a9f0b995d916caff8fcd9f989f29003d5c80",
         "source_observation": "PUBLIC_HF_REPOSITORY_OBSERVED"
       },
       {
@@ -3878,18 +3857,18 @@
         "canonical_live_url": "https://szlholdings-a11oy.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/a11oy",
         "id": "SZLHOLDINGS/a11oy",
-        "last_modified": "2026-12-27T00:24:33.000Z",
+        "last_modified": "2026-12-29T02:31:02.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "36dd4fe3aab3b4b0d1e501a1a4f89000457471d1",
+        "repository_sha": "7d46b4ff27a76f4f11619c3273a8c559f5ecc5fd",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/a11oy",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "36dd4fe3aab3b4b0d1e501a1a4f89000457471d1",
-          "stage": "RUNNING"
+          "repository_revision_state": "DIFFERS_FROM_REPOSITORY_HEAD",
+          "runtime_sha": "fe9fbceb828c36b7eb2c9876a979d7a6d76dd6e4",
+          "stage": "RUNNING_APP_STARTING"
         },
         "sdk": "docker",
         "title": "a11oy \u2014 Command Center"
@@ -4038,17 +4017,17 @@
         "canonical_live_url": "https://szlholdings-counsel.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/counsel",
         "id": "SZLHOLDINGS/counsel",
-        "last_modified": "2026-12-26T18:39:27.000Z",
+        "last_modified": "2026-12-28T03:58:33.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "3a87db22797043d4263e6b512a61ab1624486836",
+        "repository_sha": "ed37f394024794f065eaf5e1c416f7befcab007d",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/counsel",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "3a87db22797043d4263e6b512a61ab1624486836",
+          "runtime_sha": "ed37f394024794f065eaf5e1c416f7befcab007d",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4158,10 +4137,10 @@
         "canonical_live_url": "https://szlholdings-estate-ops-dashboard.static.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/estate-ops-dashboard",
         "id": "SZLHOLDINGS/estate-ops-dashboard",
-        "last_modified": "2026-12-25T19:10:31.000Z",
+        "last_modified": "2026-12-29T02:03:14.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "05e5d2ffcebe5aae3912c9832d3a2ee66ffb611e",
+        "repository_sha": "c2414d500a341e0e05333b992e16aa11bcac1909",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/estate-ops-dashboard",
           "hardware": null,
@@ -4178,10 +4157,10 @@
         "canonical_live_url": "https://szlholdings-estate-release-heatmap.static.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/estate-release-heatmap",
         "id": "SZLHOLDINGS/estate-release-heatmap",
-        "last_modified": "2026-12-12T00:55:29.000Z",
+        "last_modified": "2026-12-29T02:03:19.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "4e36cc938624cc2b835d1fd8869ea806455edf02",
+        "repository_sha": "8708478fe6bbe379f2328385ac0bcf2eb0c742a5",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/estate-release-heatmap",
           "hardware": null,
@@ -4218,17 +4197,17 @@
         "canonical_live_url": "https://szlholdings-finance.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/finance",
         "id": "SZLHOLDINGS/finance",
-        "last_modified": "2026-12-26T18:42:51.000Z",
+        "last_modified": "2026-12-28T03:59:16.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "5a3481addb54584e5eee9521ba35ee0250d3c797",
+        "repository_sha": "1d649c12f5836c09334b26a97b00fbe2d49e6d5f",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/finance",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "5a3481addb54584e5eee9521ba35ee0250d3c797",
+          "runtime_sha": "1d649c12f5836c09334b26a97b00fbe2d49e6d5f",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4498,17 +4477,17 @@
         "canonical_live_url": "https://szlholdings-killinchu.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/killinchu",
         "id": "SZLHOLDINGS/killinchu",
-        "last_modified": "2026-12-25T19:22:13.000Z",
+        "last_modified": "2026-12-28T23:04:36.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "49dd732d6e25b6eb4d6326c385399d0b7a829456",
+        "repository_sha": "fd947ebc3b43ddae81c275132e1bab020015a484",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/killinchu",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "49dd732d6e25b6eb4d6326c385399d0b7a829456",
+          "runtime_sha": "fd947ebc3b43ddae81c275132e1bab020015a484",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4578,17 +4557,17 @@
         "canonical_live_url": "https://szlholdings-lyte.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/lyte",
         "id": "SZLHOLDINGS/lyte",
-        "last_modified": "2026-12-27T00:24:07.000Z",
+        "last_modified": "2026-12-28T19:43:34.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "48835c80a2c079572f42351d3e4c597ca7b00faf",
+        "repository_sha": "d7444551cf3988af8238e95028d8b867a317ceb3",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/lyte",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "48835c80a2c079572f42351d3e4c597ca7b00faf",
+          "runtime_sha": "d7444551cf3988af8238e95028d8b867a317ceb3",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4758,17 +4737,17 @@
         "canonical_live_url": "https://szlholdings-sentra.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/sentra",
         "id": "SZLHOLDINGS/sentra",
-        "last_modified": "2026-12-26T18:40:12.000Z",
+        "last_modified": "2026-12-28T03:59:45.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "0dcb87969808a632971ff7e2b087eb5ee5855226",
+        "repository_sha": "5f60a0f0c3255b32089c6a41a91351de1e857d0d",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/sentra",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "0dcb87969808a632971ff7e2b087eb5ee5855226",
+          "runtime_sha": "5f60a0f0c3255b32089c6a41a91351de1e857d0d",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4858,17 +4837,17 @@
         "canonical_live_url": "https://szlholdings-szl-command-center.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-command-center",
         "id": "SZLHOLDINGS/szl-command-center",
-        "last_modified": "2026-12-26T23:46:42.000Z",
+        "last_modified": "2026-12-29T02:12:57.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "b209721fab6043473f978dca907b2bf637b7e877",
+        "repository_sha": "a2b7945f5316dcd6a7cc449e8dca412526179aaa",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-command-center",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "b209721fab6043473f978dca907b2bf637b7e877",
+          "runtime_sha": "a2b7945f5316dcd6a7cc449e8dca412526179aaa",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -4898,17 +4877,17 @@
         "canonical_live_url": "https://szlholdings-szl-constellation.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-constellation",
         "id": "SZLHOLDINGS/szl-constellation",
-        "last_modified": "2026-12-12T16:19:48.000Z",
+        "last_modified": "2026-12-28T19:14:08.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "7aeec45d003b37204d0eb06c6aa35bb949941ecd",
+        "repository_sha": "fc869b1cfcf94316bb93d0246c59d3f841aae0b7",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-constellation",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "7aeec45d003b37204d0eb06c6aa35bb949941ecd",
+          "runtime_sha": "fc869b1cfcf94316bb93d0246c59d3f841aae0b7",
           "stage": "RUNNING"
         },
         "sdk": "gradio",
@@ -5044,12 +5023,12 @@
         "repository_sha": "d7ceb37eafaf2d3f906036e807d88056570562fe",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-energy-ledger",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "d7ceb37eafaf2d3f906036e807d88056570562fe",
-          "stage": "RUNNING"
+          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
+          "runtime_sha": null,
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL Estate Energy Ledger"
@@ -5098,17 +5077,17 @@
         "canonical_live_url": "https://szlholdings-szl-frontier.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-frontier",
         "id": "SZLHOLDINGS/szl-frontier",
-        "last_modified": "2026-12-27T00:31:27.000Z",
+        "last_modified": "2026-12-29T01:54:16.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "36a8d4b5f598f0060e562e26fb304ffccc8aa5d5",
+        "repository_sha": "bea66385f155ba82b1f0ba3e8351252839d9d9bb",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-frontier",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "36a8d4b5f598f0060e562e26fb304ffccc8aa5d5",
+          "runtime_sha": "bea66385f155ba82b1f0ba3e8351252839d9d9bb",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5124,12 +5103,12 @@
         "repository_sha": "d83560c538b353872d059d8c25cfb343e00799b9",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-frontier-deck",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
           "runtime_sha": "d83560c538b353872d059d8c25cfb343e00799b9",
-          "stage": "RUNNING"
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL Frontier Deck"
@@ -5158,17 +5137,17 @@
         "canonical_live_url": "https://szlholdings-szl-khipu.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/szl-khipu",
         "id": "SZLHOLDINGS/szl-khipu",
-        "last_modified": "2026-12-26T20:02:04.000Z",
+        "last_modified": "2026-12-28T19:04:14.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "3158290047449ad216c068bdd7a161f600df1983",
+        "repository_sha": "fb3f51dbb20477e58f0811be05ed28fcce9f4d5d",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-khipu",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "3158290047449ad216c068bdd7a161f600df1983",
+          "runtime_sha": "fb3f51dbb20477e58f0811be05ed28fcce9f4d5d",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5184,12 +5163,12 @@
         "repository_sha": "17bf7fb6300959dd59fbed63d85ae97dc1117cb5",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-marketing",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
           "runtime_sha": "17bf7fb6300959dd59fbed63d85ae97dc1117cb5",
-          "stage": "RUNNING"
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL-MARKETING-1.1 Governed Fact Factory"
@@ -5244,12 +5223,12 @@
         "repository_sha": "36fb7189005f15c3d787a775ed2d01b2e85582d8",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-muhu-frontier",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "36fb7189005f15c3d787a775ed2d01b2e85582d8",
-          "stage": "RUNNING"
+          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
+          "runtime_sha": null,
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "MUHU | Research Methodology Frontier"
@@ -5264,12 +5243,12 @@
         "repository_sha": "a6a86ac89991aa2afc129a599523fcf9f7fe0829",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-provenance-pitch",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "a6a86ac89991aa2afc129a599523fcf9f7fe0829",
-          "stage": "RUNNING"
+          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
+          "runtime_sha": null,
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL Provenance Pitch"
@@ -5304,12 +5283,12 @@
         "repository_sha": "917ffe20f5820384163e6d1ffab7bbd571c806d9",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/szl-receipt-constellation",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "917ffe20f5820384163e6d1ffab7bbd571c806d9",
-          "stage": "RUNNING"
+          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
+          "runtime_sha": null,
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL Receipt Constellation (3D)"
@@ -5498,17 +5477,17 @@
         "canonical_live_url": "https://szlholdings-terra.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/terra",
         "id": "SZLHOLDINGS/terra",
-        "last_modified": "2026-12-26T18:39:03.000Z",
+        "last_modified": "2026-12-28T03:58:12.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "c94d7fe92803af96c7180e8104e8f0950cda87ab",
+        "repository_sha": "ad6d066495f2ead22b6bff63c63bedaa515da9d6",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/terra",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "c94d7fe92803af96c7180e8104e8f0950cda87ab",
+          "runtime_sha": "ad6d066495f2ead22b6bff63c63bedaa515da9d6",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5538,17 +5517,17 @@
         "canonical_live_url": "https://szlholdings-the-grid.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/the-grid",
         "id": "SZLHOLDINGS/the-grid",
-        "last_modified": "2026-12-14T07:08:55.000Z",
+        "last_modified": "2026-12-28T19:11:10.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "823d59183175918940b03b5157051c3d0a4235e3",
+        "repository_sha": "bc801a3844a9634b596f51bb78cac8b062b8fe2b",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/the-grid",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "823d59183175918940b03b5157051c3d0a4235e3",
+          "runtime_sha": "bc801a3844a9634b596f51bb78cac8b062b8fe2b",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5558,10 +5537,10 @@
         "canonical_live_url": "https://szlholdings-trace-receipts.static.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/trace-receipts",
         "id": "SZLHOLDINGS/trace-receipts",
-        "last_modified": "2026-12-14T09:26:03.000Z",
+        "last_modified": "2026-12-29T02:03:22.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "30e48ce44392ae241ac044a25dd0a2d7917a9543",
+        "repository_sha": "7d21a10b9d2ebbe4e9c40103e80b94817bd86465",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/trace-receipts",
           "hardware": null,
@@ -5584,12 +5563,12 @@
         "repository_sha": "b0f7f56e887c07cbdeb5f0dce5b27abe00fb5d7f",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/training-ledger-explorer",
-          "hardware": "cpu-basic",
+          "hardware": null,
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
-          "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "b0f7f56e887c07cbdeb5f0dce5b27abe00fb5d7f",
-          "stage": "RUNNING"
+          "repository_revision_state": "RUNTIME_SHA_NOT_REPORTED",
+          "runtime_sha": null,
+          "stage": "SLEEPING"
         },
         "sdk": "docker",
         "title": "SZL Training Ledger Explorer"
@@ -5618,17 +5597,17 @@
         "canonical_live_url": "https://szlholdings-vertical-services.hf.space/",
         "hub_url": "https://huggingface.co/spaces/SZLHOLDINGS/vertical-services",
         "id": "SZLHOLDINGS/vertical-services",
-        "last_modified": "2026-12-27T00:23:34.000Z",
+        "last_modified": "2026-12-28T23:24:26.000Z",
         "license": "apache-2.0",
         "listing": "AUTHOR_LIST_API",
-        "repository_sha": "366257e0fea315cf221739338f06e0d33bc5617c",
+        "repository_sha": "aafa799e6b89dd88d293f597d3c10b02572c97a6",
         "runtime": {
           "evidence_url": "https://huggingface.co/api/spaces/SZLHOLDINGS/vertical-services",
           "hardware": "cpu-basic",
           "interpretation": "PROVIDER_REPORTED_STAGE_NOT_QUALITY_OR_FRESHNESS",
           "observation_state": "SPACE_API_OBSERVED",
           "repository_revision_state": "MATCHES_REPOSITORY_HEAD",
-          "runtime_sha": "366257e0fea315cf221739338f06e0d33bc5617c",
+          "runtime_sha": "aafa799e6b89dd88d293f597d3c10b02572c97a6",
           "stage": "RUNNING"
         },
         "sdk": "docker",
@@ -5698,7 +5677,9 @@
   },
   "schema": "szl.public-hf-inventory/v5",
   "spaces_by_runtime_stage": {
-    "RUNNING": 92
+    "RUNNING": 84,
+    "RUNNING_APP_STARTING": 1,
+    "SLEEPING": 7
   },
   "special_spaces": [
     "SZLHOLDINGS/README"
