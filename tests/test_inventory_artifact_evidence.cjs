@@ -28,12 +28,13 @@ function fixtures() {
     classes:{TRAINED_WEIGHTS:'Fully trained production model'}};
   return {inventory,contract,row};
 }
-async function render({inventory,contract}) {
+async function render({inventory,contract}, inspect) {
   const root=new Element('main');
   const document={getElementById:id=>id==='inventory-cards'?root:null,createElement:tag=>new Element(tag)};
   const fetch=async url=>({ok:true,json:async()=>url==='/public-inventory.json'?inventory:contract});
   vm.runInNewContext(code,{document,fetch,Date,Promise,Set,Number,Object,Array,isFinite});
   await new Promise(resolve=>setImmediate(resolve));
+  if (inspect) inspect(root);
   return root.textContent;
 }
 test('valid exact observation is descriptive, not training',async()=>{
@@ -95,4 +96,40 @@ print(json.dumps({"inventory":inventory,"contract":contract}))
   const out=await render(actual);
   assert.match(out,/ARTIFACT CANDIDATES/);assert.match(out,/1 candidate filenames/);
   assert.doesNotMatch(out,/TRAINED_WEIGHTS|Fully trained/);
+});
+
+test('kernel and collection cards use public paths and keep item details out of the page', async()=>{
+  const f=fixtures();
+  f.inventory.resources.kernels=[{id:'SZLHOLDINGS/fast-kernel',supported_driver_families:['cpu','cuda'],
+    repository_sha:REV,hub_url:'https://example.invalid/wrong'}];
+  f.inventory.resources.collections=[{slug:'SZLHOLDINGS/reading-list',title:'Reading list',
+    item_count:1,items:[{id:'never-print-members'}]}];
+  function links(el){return [el.href,...el.children.flatMap(links)].filter(Boolean);}
+  const out=await render(f,root=>{
+    const actual=links(root);
+    assert.equal(actual.filter(url=>url==='https://huggingface.co/kernels/SZLHOLDINGS/fast-kernel').length,1);
+    assert.equal(actual.filter(url=>url==='https://huggingface.co/collections/SZLHOLDINGS/reading-list').length,1);
+    assert.ok(actual.every(url=>new URL(url).origin==='https://huggingface.co'));
+  });
+  assert.match(out,/fast-kernel/);
+  assert.match(out,/cpu, cuda/);
+  assert.match(out,/Reading list/);
+  assert.match(out,/1 listed item\b/);
+  assert.doesNotMatch(out,/never-print-members/);
+});
+
+test('hidden or malformed entries do not erase the model cards',async()=>{
+  const f=fixtures();
+  f.inventory.resources.kernels=[null,{id:'SZLHOLDINGS/blocked',private:true},
+    {id:'SZLHOLDINGS/hidden',private:'true'},{id:'SZLHOLDINGS/killinchu-sample'},
+    {id:'SZLHOLDINGS/../bad'}, {id:'other/other-owner'}];
+  f.inventory.resources.collections=[{slug:'SZLHOLDINGS/private-list',title:'private list',private:true},
+    {slug:'SZLHOLDINGS/safe',title:'Killinchu sample'},{slug:'SZLHOLDINGS/list',title:'My list',item_count:-1}];
+  const out=await render(f);
+  assert.doesNotMatch(out,/blocked|hidden|killinchu|other-owner|bad|private list/i);
+  assert.match(out,/ARTIFACT CANDIDATES/);
+  assert.match(out,/Item count unavailable/);
+  f.inventory.resources.kernels={};
+  f.inventory.resources.collections=null;
+  assert.match(await render(f),/ARTIFACT CANDIDATES/);
 });
