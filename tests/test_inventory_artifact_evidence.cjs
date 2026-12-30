@@ -106,9 +106,10 @@ test('kernel and collection cards use public paths and keep item details out of 
     item_count:1,items:[{id:'never-print-members'}]}];
   function links(el){return [el.href,...el.children.flatMap(links)].filter(Boolean);}
   const out=await render(f,root=>{
-    assert.ok(links(root).includes('https://huggingface.co/kernels/SZLHOLDINGS/fast-kernel'));
-    assert.ok(links(root).includes('https://huggingface.co/collections/SZLHOLDINGS/reading-list'));
-    assert.ok(!links(root).some(url=>url.includes('example.invalid')));
+    const actual=links(root);
+    assert.equal(actual.filter(url=>url==='https://huggingface.co/kernels/SZLHOLDINGS/fast-kernel').length,1);
+    assert.equal(actual.filter(url=>url==='https://huggingface.co/collections/SZLHOLDINGS/reading-list').length,1);
+    assert.ok(actual.every(url=>new URL(url).origin==='https://huggingface.co'));
   });
   assert.match(out,/fast-kernel/);
   assert.match(out,/cpu, cuda/);
