@@ -1,10 +1,10 @@
 {
   "canonical_membership_source": {
     "counts": {
-      "datasets": 156,
+      "datasets": 155,
       "kernels": 14,
       "models": 123,
-      "spaces": 92
+      "spaces": 91
     },
     "historical_portfolio_contract_replaced": false,
     "historical_snapshots": [
@@ -14,7 +14,7 @@
       }
     ],
     "model_quality_inferred": false,
-    "observed_at": "2026-12-29T01:56:30Z",
+    "observed_at": "2026-12-29T03:49:20Z",
     "production_authorization": false,
     "retained_source_path": "/estate/canonical-hf-manifest.json",
     "runtime_readiness_inferred": false,
@@ -38,11 +38,11 @@
       "visibility": "public-only"
     },
     "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-    "source_git_blob": "af713a343e4eb758700ffb2c4e668a67c9817f43",
+    "source_git_blob": "a23c26809bb59e80fbac721462f143676102dfd7",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "3d83151e262dd044a92b1630b22079cb172256b7",
-    "source_sha256": "ae9ae6ad35ad2ad605e6fe5f9fce28ebfbfe6febfee12b9406faba4c88088771"
+    "source_revision": "ad4d43ef8657ba1a5f1d8d4944afa13fe5634e57",
+    "source_sha256": "636d2f606612966f9d012420e055c344490dd63b4399f1c6ec06b484300bbbf2"
   },
   "claim_boundaries": {
     "collections_and_buckets": "OUTSIDE_REPOSITORY_MEMBERSHIP_SCOPE",
@@ -54,12 +54,12 @@
   "counts": {
     "buckets": 1,
     "collections": 22,
-    "datasets_public": 156,
+    "datasets_public": 155,
     "kernels": 14,
     "models": 123,
-    "public_resources_total": 408,
-    "repository_membership_total": 385,
-    "spaces_public": 92
+    "public_resources_total": 406,
+    "repository_membership_total": 383,
+    "spaces_public": 91
   },
   "evidence_class": "SNAPSHOT",
   "freshness": {
@@ -125,16 +125,14 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T02:32:44Z",
+  "observed_at": "2026-12-29T05:32:56Z",
   "observed_date": "2026-12-29",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "schema": "szl.hf-current/v2",
   "source": "/public-inventory.json",
-  "source_content_sha256": "c72fadbd9dad52434b9159bd52feb84e93deb4812506356892be55687c570390",
+  "source_content_sha256": "22e87943b667686cf9f688a17bae874572789d1f3a50e4bf4ba774100360e987",
   "spaces_by_runtime_stage": {
-    "RUNNING": 84,
-    "RUNNING_APP_STARTING": 1,
-    "SLEEPING": 7
+    "RUNNING": 91
   }
 }
