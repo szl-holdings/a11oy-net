@@ -83,6 +83,7 @@
 
   function hubUrl(kind, id) {
     var base = "https://huggingface.co/";
+    if (kind === "KERNEL") base += "kernels/";
     if (kind === "DATASET") base += "datasets/";
     if (kind === "SPACE") base += "spaces/";
     if (kind === "COLLECTION") return "https://huggingface.co/collections/" + id;
@@ -296,6 +297,54 @@
       });
   }
 
+  // These namespaces are independent of the model classification contract.
+  // Only use the public organization and a single repository/collection slug.
+  function visibleListing(item, id) {
+    return isPublicRow(item) && (item.private === undefined || item.private === false) &&
+      typeof id === "string" && /^SZLHOLDINGS\/[A-Za-z0-9_][A-Za-z0-9._-]*$/.test(id) &&
+      !isWithheld(id);
+  }
+
+  function kernelCards(rows) {
+    return rows.filter(function (item) {
+      return visibleListing(item, item && item.id);
+    }).map(function (item) {
+      var fields = [];
+      var revision = shortSha(item.repository_sha);
+      if (revision) fields.push("sha " + revision);
+      if (typeof item.license === "string" && item.license) fields.push("license " + item.license);
+      var drivers = Array.isArray(item.supported_driver_families)
+        ? item.supported_driver_families.filter(function (v) { return typeof v === "string" && v.trim(); })
+        : [];
+      return card({
+        eyebrow: "KERNEL",
+        title: shortName(item.id),
+        description: drivers.length ? "Listed driver families · " + drivers.join(", ") : "Driver information unavailable.",
+        metrics: fields,
+        label: "SNAPSHOT",
+        href: hubUrl("KERNEL", item.id)
+      });
+    });
+  }
+
+  function collectionCards(rows) {
+    return rows.filter(function (item) {
+      return visibleListing(item, item && item.slug) &&
+        typeof item.title === "string" && item.title.trim() && !isWithheld(item.title);
+    }).map(function (item) {
+      var count = item.item_count;
+      return card({
+        eyebrow: "COLLECTION",
+        title: item.title,
+        description: Number.isSafeInteger(count) && count >= 0
+          ? count + (count === 1 ? " listed item" : " listed items") : "Item count unavailable.",
+        metrics: [],
+        label: "SNAPSHOT",
+        href: hubUrl("COLLECTION", item.slug)
+      });
+    });
+  }
+
   function bucketCards(inventory) {
     return (inventory.resources.buckets || [])
       .filter(function (item) { return isPublicRow(item) && !isWithheld(item.id); })
@@ -396,6 +445,13 @@
       "Artifact candidates are dated filename observations; training, evaluation and runtime require separate evidence.",
       modelCards(inventory, contract)
     ));
+    if (Array.isArray(inventory.resources.kernels)) {
+      root.appendChild(group(
+        "Kernels",
+        "The snapshot records repository metadata. Hardware compatibility and benchmark results require separate tests.",
+        kernelCards(inventory.resources.kernels)
+      ));
+    }
     root.appendChild(group(
       "Datasets",
       "Listing metadata only. A listed URL is location; it is never quality, safety, or data rights.",
@@ -406,6 +462,13 @@
       "Provider-reported stage captured in the dated snapshot, not a live probe from this document. The browser atlas below stays models, datasets, collections, and buckets.",
       spaceCards(inventory)
     ));
+    if (Array.isArray(inventory.resources.collections)) {
+      root.appendChild(group(
+        "Collections",
+        "Open a collection on the Hub to explore its contents. Item counts reflect the snapshot date.",
+        collectionCards(inventory.resources.collections)
+      ));
+    }
     root.appendChild(group(
       "Buckets",
       "Object and byte totals walked from the public bucket tree endpoint in the same capture.",
