@@ -1,7 +1,7 @@
 {
   "canonical_membership_source": {
     "counts": {
-      "datasets": 155,
+      "datasets": 156,
       "kernels": 14,
       "models": 123,
       "spaces": 91
@@ -14,7 +14,7 @@
       }
     ],
     "model_quality_inferred": false,
-    "observed_at": "2026-12-29T03:49:20Z",
+    "observed_at": "2026-12-30T04:25:57Z",
     "production_authorization": false,
     "retained_source_path": "/estate/canonical-hf-manifest.json",
     "runtime_readiness_inferred": false,
@@ -38,11 +38,11 @@
       "visibility": "public-only"
     },
     "scope_sha256": "1c5be22ba143edc12239f4acd86a5ce424af12e8d10bca577490796c3bcdd461",
-    "source_git_blob": "a23c26809bb59e80fbac721462f143676102dfd7",
+    "source_git_blob": "4ed2d0bb76b6b4c167cf5d3b314d197d0bd3897d",
     "source_path": "docs/huggingface-ecosystem-manifest.json",
     "source_repository": "szl-holdings/a11oy",
-    "source_revision": "ad4d43ef8657ba1a5f1d8d4944afa13fe5634e57",
-    "source_sha256": "636d2f606612966f9d012420e055c344490dd63b4399f1c6ec06b484300bbbf2"
+    "source_revision": "be2a44f8e7ab10862f3a08e6a17d1198ef52d645",
+    "source_sha256": "bec36b6db572dceb5ae7171d4e96aa774a055f4eee4a9ce00c2e5cd94b930a70"
   },
   "claim_boundaries": {
     "collections_and_buckets": "OUTSIDE_REPOSITORY_MEMBERSHIP_SCOPE",
@@ -53,12 +53,12 @@
   },
   "counts": {
     "buckets": 1,
-    "collections": 22,
-    "datasets_public": 155,
+    "collections": 23,
+    "datasets_public": 156,
     "kernels": 14,
     "models": 123,
-    "public_resources_total": 406,
-    "repository_membership_total": 383,
+    "public_resources_total": 408,
+    "repository_membership_total": 384,
     "spaces_public": 91
   },
   "evidence_class": "SNAPSHOT",
@@ -125,13 +125,13 @@
     }
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T05:32:56Z",
-  "observed_date": "2026-12-29",
+  "observed_at": "2026-12-30T05:25:04Z",
+  "observed_date": "2026-12-30",
   "organization": "SZLHOLDINGS",
   "private_assets": "NOT_OBSERVED",
   "schema": "szl.hf-current/v2",
   "source": "/public-inventory.json",
-  "source_content_sha256": "22e87943b667686cf9f688a17bae874572789d1f3a50e4bf4ba774100360e987",
+  "source_content_sha256": "9821e4e4d195794f664aa1a5f1dbe56a93703f3a196eb02788c92e4d005980fc",
   "spaces_by_runtime_stage": {
     "RUNNING": 91
   }
