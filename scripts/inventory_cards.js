@@ -277,8 +277,9 @@
       .map(function (item) {
         var runtime = item.runtime || {};
         var reach = item.root_observation || {};
+        var stage = typeof runtime.stage === "string" && runtime.stage.trim() ? runtime.stage : null;
         var metrics = [];
-        if (runtime.stage) metrics.push("stage " + runtime.stage);
+        if (stage) metrics.push("stage " + stage);
         if (reach.state) {
           metrics.push("root " + reach.state + (reach.http_status ? " " + reach.http_status : ""));
         }
@@ -287,11 +288,11 @@
         return card({
           eyebrow: ["SPACE", item.sdk || null].filter(Boolean).join(" · "),
           title: shortName(item.id),
-          description: runtime.interpretation
+          description: stage
             ? "Provider-reported stage in the dated snapshot: reachability only, never quality or freshness."
             : "Public Hub Space listing. No runtime stage was captured for this row in the snapshot.",
           metrics: metrics,
-          label: runtime.stage ? "REPORTED" : "UNAVAILABLE",
+          label: stage ? "REPORTED" : "UNAVAILABLE",
           href: hubUrl("SPACE", item.id)
         });
       });
