@@ -133,3 +133,51 @@ test('hidden or malformed entries do not erase the model cards',async()=>{
   f.inventory.resources.collections=null;
   assert.match(await render(f),/ARTIFACT CANDIDATES/);
 });
+
+test('space stage without interpretation remains honestly reported',async()=>{
+  const f=fixtures();
+  f.inventory.resources.spaces=[{id:'SZLHOLDINGS/stage-only',repository_sha:REV,runtime:{stage:'RUNNING'}}];
+  const out=await render(f);
+  assert.match(out,/stage RUNNING/);
+  assert.match(out,/Provider-reported stage in the dated snapshot/);
+  assert.doesNotMatch(out,/No runtime stage was captured/);
+});
+test('space interpretation without stage does not claim reported stage',async()=>{
+  const f=fixtures();
+  f.inventory.resources.spaces=[{id:'SZLHOLDINGS/annotation-only',repository_sha:REV,runtime:{interpretation:'snapshot'}}];
+  const out=await render(f);
+  assert.match(out,/No runtime stage was captured/);
+  assert.doesNotMatch(out,/Provider-reported stage in the dated snapshot/);
+});
+test('space invalid stage is unavailable rather than fabricated',async()=>{
+  const f=fixtures();
+  f.inventory.resources.spaces=[{id:'SZLHOLDINGS/nonstring-stage',repository_sha:REV,runtime:{stage:123,interpretation:'snapshot'}}];
+  const out=await render(f);
+  assert.match(out,/No runtime stage was captured/);
+  assert.doesNotMatch(out,/stage 123|Provider-reported stage in the dated snapshot/);
+});
+test('space valid stage with interpretation retains reachability-only boundary',async()=>{
+  const f=fixtures();
+  f.inventory.resources.spaces=[{id:'SZLHOLDINGS/reported-stage',repository_sha:REV,runtime:{stage:'RUNNING',interpretation:'reachability only'}}];
+  const out=await render(f);
+  assert.match(out,/stage RUNNING/);
+  assert.match(out,/reachability only, never quality or freshness/);
+});
+
+test('backend-generated Space without stage renders unavailable end-to-end', async()=>{
+  const {execFileSync}=require('node:child_process');
+  const generator=path.join(__dirname,'../scripts/generate_hf_inventory.py');
+  const py=`
+import importlib.util,json,sys
+spec=importlib.util.spec_from_file_location("gen",sys.argv[1])
+g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+item={"id":"SZLHOLDINGS/generated-space","sha":"a"*40,"sdk":"gradio","runtime":{}}
+print(json.dumps(g.space_row(item,False)))
+`;
+  const f=fixtures();
+  f.inventory.resources.spaces=[JSON.parse(execFileSync('python3',['-c',py,generator],{encoding:'utf8'}))];
+  assert.equal(f.inventory.resources.spaces[0].runtime.observation_state,'STAGE_NOT_REPORTED');
+  const out=await render(f);
+  assert.match(out,/No runtime stage was captured/);
+  assert.doesNotMatch(out,/Provider-reported stage in the dated snapshot/);
+});
