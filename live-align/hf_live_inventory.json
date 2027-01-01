@@ -3,6 +3,7 @@
     "dataset:SZLHOLDINGS/szl-energy-mcp",
     "dataset:SZLHOLDINGS/szl-formulas",
     "dataset:SZLHOLDINGS/szl-govsign",
+    "dataset:SZLHOLDINGS/szl-publications-index",
     "dataset:SZLHOLDINGS/thesis-corpus-v18",
     "space:SZLHOLDINGS/receiptagent-v3-gguf-demo"
   ],
@@ -13,7 +14,7 @@
     "runtime_stage": "HUB_REPORTED_STAGE_ONLY_NOT_A_HEALTH_PROBE"
   },
   "counts": {
-    "datasets": 155,
+    "datasets": 156,
     "kernels": 14,
     "models": 123,
     "spaces": 91
@@ -28,7 +29,7 @@
     },
     {
       "field": "datasets",
-      "live_public": 155,
+      "live_public": 156,
       "site": 38,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
@@ -49,7 +50,7 @@
     },
     {
       "field": "datasets",
-      "live_public": 155,
+      "live_public": 156,
       "site": 30,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
@@ -91,7 +92,7 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T05:32:56Z",
+  "observed_at": "2027-01-01T05:26:56Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
@@ -143,31 +144,26 @@
     "SZLHOLDINGS/szl-bench-suite",
     "SZLHOLDINGS/szl-brand-campaign",
     "SZLHOLDINGS/szl-chief-engineer",
-    "SZLHOLDINGS/szl-command-center",
     "SZLHOLDINGS/szl-command-lab",
     "SZLHOLDINGS/szl-constellation",
     "SZLHOLDINGS/szl-cosmos",
     "SZLHOLDINGS/szl-cosmos-holo",
     "SZLHOLDINGS/szl-cram-demo",
-    "SZLHOLDINGS/szl-cyber-shield",
     "SZLHOLDINGS/szl-dream-architect",
     "SZLHOLDINGS/szl-energy-hologram",
     "SZLHOLDINGS/szl-energy-ledger",
     "SZLHOLDINGS/szl-forge-lab",
     "SZLHOLDINGS/szl-foundation-confirmation",
     "SZLHOLDINGS/szl-frontier",
-    "SZLHOLDINGS/szl-frontier-deck",
     "SZLHOLDINGS/szl-infra-warden",
     "SZLHOLDINGS/szl-khipu",
     "SZLHOLDINGS/szl-marketing",
     "SZLHOLDINGS/szl-marketing-1-1",
     "SZLHOLDINGS/szl-model-inference-lab",
     "SZLHOLDINGS/szl-muhu-frontier",
-    "SZLHOLDINGS/szl-provenance-pitch",
     "SZLHOLDINGS/szl-quartet-product-plane",
     "SZLHOLDINGS/szl-receipt-constellation",
     "SZLHOLDINGS/szl-receipts-chain",
-    "SZLHOLDINGS/szl-research-council",
     "SZLHOLDINGS/szl-router-control",
     "SZLHOLDINGS/szl-safe-stack",
     "SZLHOLDINGS/szl-science-gate-studio",
@@ -189,6 +185,7 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 91
+    "RUNNING": 86,
+    "SLEEPING": 5
   }
 }
