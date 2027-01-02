@@ -3,6 +3,7 @@
     "dataset:SZLHOLDINGS/szl-energy-mcp",
     "dataset:SZLHOLDINGS/szl-formulas",
     "dataset:SZLHOLDINGS/szl-govsign",
+    "dataset:SZLHOLDINGS/szl-publications-index",
     "dataset:SZLHOLDINGS/thesis-corpus-v18",
     "space:SZLHOLDINGS/receiptagent-v3-gguf-demo"
   ],
@@ -13,7 +14,7 @@
     "runtime_stage": "HUB_REPORTED_STAGE_ONLY_NOT_A_HEALTH_PROBE"
   },
   "counts": {
-    "datasets": 155,
+    "datasets": 156,
     "kernels": 14,
     "models": 123,
     "spaces": 91
@@ -28,7 +29,7 @@
     },
     {
       "field": "datasets",
-      "live_public": 155,
+      "live_public": 156,
       "site": 38,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "estate.json"
@@ -49,7 +50,7 @@
     },
     {
       "field": "datasets",
-      "live_public": 155,
+      "live_public": 156,
       "site": 30,
       "site_captured_at": "2026-08-31T18:59:11Z",
       "source": "public-inventory-2026-08-31.json"
@@ -91,7 +92,7 @@
     "SZLHOLDINGS/szl-receipt-attn"
   ],
   "observation_mode": "UNAUTHENTICATED_PUBLIC_API_SNAPSHOT",
-  "observed_at": "2026-12-29T05:32:56Z",
+  "observed_at": "2027-01-02T05:24:39Z",
   "organization": "SZLHOLDINGS",
   "running_spaces": [
     "SZLHOLDINGS/README",
@@ -134,7 +135,6 @@
     "SZLHOLDINGS/measured-honesty-census",
     "SZLHOLDINGS/newton-trust-upgrade",
     "SZLHOLDINGS/nexus",
-    "SZLHOLDINGS/prove-it",
     "SZLHOLDINGS/puriq-markets",
     "SZLHOLDINGS/receiptagent-v3-gguf-demo",
     "SZLHOLDINGS/rosie",
@@ -189,6 +189,7 @@
   "schema": "szl.live-align/v2",
   "source": "/public-inventory.json",
   "spaces_by_runtime_stage": {
-    "RUNNING": 91
+    "RUNNING": 90,
+    "SLEEPING": 1
   }
 }
